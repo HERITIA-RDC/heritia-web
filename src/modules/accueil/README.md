@@ -2,7 +2,7 @@
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à Présenter HERITIA, accueillir les utilisateurs et offrir un accès rapide aux principales fonctionnalités.
+Ce module regroupe toutes les fonctionnalités liées à présenter HERITIA, accueillir les utilisateurs et offrir un accès rapide aux principales fonctionnalités.
 
 ---
 
