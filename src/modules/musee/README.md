@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Musée
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à regrouper les collections, objets historiques, œuvres et expositions numériques.
 
 ---
 
