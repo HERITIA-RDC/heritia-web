@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Passeport Culturel
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à suivre la progression culturelle de chaque utilisateur.
 
 ---
 
