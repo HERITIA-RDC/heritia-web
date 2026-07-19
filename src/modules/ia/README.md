@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module IA
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à fournir les fonctionnalités d'intelligence artificielle de HERITIA.
 
 ---
 
