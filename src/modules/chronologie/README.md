@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Chronologie
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à présenter les événements historiques de manière chronologique.
 
 ---
 
