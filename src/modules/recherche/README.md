@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Recherche
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à permettre une recherche rapide dans l'ensemble de la plateforme.
 
 ---
 
