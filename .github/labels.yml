@@ -1,0 +1,69 @@
+labels:
+
+* name: bug
+  color: "D73A4A"
+  description: "Signale un problème ou un dysfonctionnement."
+
+* name: feature
+  color: "1D76DB"
+  description: "Nouvelle fonctionnalité à développer."
+
+* name: enhancement
+  color: "A2EEEF"
+  description: "Amélioration d'une fonctionnalité existante."
+
+* name: frontend
+  color: "0E8A16"
+  description: "Tâche liée au développement Frontend."
+
+* name: backend
+  color: "FBCA04"
+  description: "Tâche liée au développement Backend."
+
+* name: database
+  color: "006B75"
+  description: "Tâche concernant la base de données."
+
+* name: ai
+  color: "5319E7"
+  description: "Tâche concernant les fonctionnalités d'intelligence artificielle."
+
+* name: design
+  color: "FF66CC"
+  description: "Tâche liée au design UI/UX."
+
+* name: documentation
+  color: "0075CA"
+  description: "Création ou mise à jour de la documentation."
+
+* name: research
+  color: "0052CC"
+  description: "Recherche documentaire ou historique."
+
+* name: testing
+  color: "C2E0C6"
+  description: "Tests, validation et assurance qualité."
+
+* name: performance
+  color: "F9D0C4"
+  description: "Optimisation des performances."
+
+* name: security
+  color: "000000"
+  description: "Sécurité, authentification ou protection des données."
+
+* name: deployment
+  color: "B60205"
+  description: "Déploiement et mise en production."
+
+* name: urgent
+  color: "D93F0B"
+  description: "Priorité élevée."
+
+* name: help wanted
+  color: "128A0C"
+  description: "Une aide supplémentaire est recherchée."
+
+* name: good first issue
+  color: "7057FF"
+  description: "Bonne première tâche pour un nouveau membre."
