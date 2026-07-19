@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Badges
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à gérer les récompenses et distinctions obtenues.
 
 ---
 
