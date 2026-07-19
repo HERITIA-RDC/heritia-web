@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Communautés
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à favoriser les échanges entre les membres de HERITIA.
 
 ---
 
