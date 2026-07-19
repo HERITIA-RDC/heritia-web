@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Administration
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à permettre la gestion et la supervision de la plateforme.
 
 ---
 
