@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Articles
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à gérer la consultation et la publication des contenus documentaires.
 
 ---
 
