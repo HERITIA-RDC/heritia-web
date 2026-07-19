@@ -2,7 +2,7 @@
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à Permettre l'exploration interactive du patrimoine historique, culturel et géographique de la RDC.
+Ce module regroupe toutes les fonctionnalités liées à permettre l'exploration interactive du patrimoine historique, culturel et géographique de la RDC.
 
 ---
 
