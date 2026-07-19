@@ -1,8 +1,8 @@
-# Module <Nom du module>
+# Module Expéditions
 
 ## 📖 Description
 
-Ce module regroupe toutes les fonctionnalités liées à <description du module>.
+Ce module regroupe toutes les fonctionnalités liées à proposer des parcours interactifs de découverte du patrimoine.
 
 ---
 
