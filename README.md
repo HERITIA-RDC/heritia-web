@@ -1,75 +1,130 @@
-# React + TypeScript + Vite
+# HERITIA Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Frontend officiel de la plateforme HERITIA.
 
-Currently, two official plugins are available:
+HERITIA est une plateforme numérique dédiée à la découverte, la préservation et la valorisation du patrimoine culturel de la République Démocratique du Congo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Ce dépôt contient l'application web officielle de HERITIA ainsi que l'ensemble de son interface utilisateur.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Objectifs
 
-## Expanding the ESLint configuration
+- Offrir une expérience utilisateur moderne, fluide et accessible.
+- Permettre l'exploration du patrimoine congolais.
+- Donner accès aux différentes fonctionnalités de la plateforme.
+- Respecter les standards définis dans le dépôt **heritia-design**.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Technologies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Le projet est développé avec les technologies suivantes :
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- Lucide Icons
+- Heroicons
+- Phosphor Icons
+- Recharts
 
+---
+
+# Structure du projet
+
+```text
+src/
+
+├── core/
+├── modules/
+├── services/
+├── shared/
+└── tests/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Modules
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Le projet est organisé autour des principaux modules fonctionnels de HERITIA.
 
+- Accueil
+- Authentification
+- Navigation
+- Exploration
+- Chronologie
+- Musée
+- Articles
+- Expéditions
+- Passeport Culturel
+- Communauté
+- Recherche
+- Gardien de la Mémoire
+- Profil
+- Administration
+
+---
+
+# Installation
+
+Cloner le dépôt :
+
+```bash
+git clone https://github.com/Heritia-RDC/heritia-web.git
 ```
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Lancer le serveur de développement :
+
+```bash
+npm run dev
+```
+
+Créer une version de production :
+
+```bash
+npm run build
+```
+
+---
+
+# Branches
+
+Le développement suit la stratégie suivante :
+
+- `main` → Production
+- `develop` → Développement principal
+- `feature/*` → Développement des fonctionnalités
+
+---
+
+# Design
+
+Toutes les interfaces de HERITIA sont conçues conformément aux standards définis dans le dépôt **heritia-design**.
+
+---
+
+# Contribution
+
+Toute contribution doit respecter :
+
+- les standards de développement ;
+- le Design System ;
+- les conventions Git du projet.
+
+---
+
+# Licence
+
+Ce projet est la propriété de l'organisation **HERITIA**.
+
+Tous droits réservés.
