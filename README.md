@@ -1,139 +1,75 @@
-# HERITIA Web
+# React + TypeScript + Vite
 
-> L'application web officielle de **HERITIA**, une plateforme numérique dédiée à la découverte, à la préservation et à la transmission du patrimoine historique et culturel de la République Démocratique du Congo.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-# 🌍 À propos
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-HERITIA Web est le point d'entrée principal de l'écosystème HERITIA.
+## React Compiler
 
-L'application permet aux utilisateurs d'explorer l'histoire de la RDC à travers une expérience moderne, interactive et accessible.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Notre objectif est de rendre le patrimoine historique et culturel plus vivant grâce aux technologies du web.
+## Expanding the ESLint configuration
 
----
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-# 🎯 Notre mission
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-Créer une plateforme qui permette à chacun de :
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-* découvrir l'histoire de la RDC ;
-* explorer les différentes cultures du pays ;
-* apprendre de manière interactive ;
-* préserver une mémoire collective ;
-* transmettre ce patrimoine aux générations futures.
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
----
-
-# ✨ Fonctionnalités principales
-
-Le projet est organisé autour de plusieurs grands modules.
-
-* 🏠 Accueil
-* 🗺️ Explorer
-* 📜 Chronologie
-* 🏛️ Musée numérique
-* 📚 Articles
-* 🧭 Expéditions
-* 🎖️ Passeport culturel
-* 🏅 Badges
-* 👥 Communautés
-* 🤖 Intelligence artificielle
-* 👤 Profil utilisateur
-* 🔎 Recherche
-* ⚙️ Administration
-
-Chaque module est développé de manière indépendante tout en respectant les standards communs de l'organisation.
-
----
-
-# 🏗️ Architecture
-
-HERITIA Web adopte une architecture modulaire afin de faciliter :
-
-* la maintenance ;
-* l'évolutivité ;
-* la collaboration entre plusieurs équipes.
-
-L'organisation détaillée est disponible dans la documentation du projet.
-
----
-
-# 🛠️ Technologies
-
-Les technologies utilisées sont définies collectivement par l'équipe et documentées dans **HERITIA Standards**.
-
-Le projet privilégie des technologies modernes, performantes et largement adoptées par la communauté.
-
----
-
-# 📂 Structure du projet
-
-```text
-src/
- ├── assets/
- ├── components/
- ├── contexts/
- ├── features/
- ├── hooks/
- ├── layouts/
- ├── lib/
- ├── pages/
- ├── routes/
- ├── services/
- ├── styles/
- ├── types/
- └── utils/
 ```
 
-Cette structure pourra évoluer avec les besoins du projet tout en restant conforme aux standards de l'organisation.
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
----
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-# 🤝 Contribution
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-Les contributions sont les bienvenues.
-
-Avant de commencer :
-
-* consultez le guide de contribution ;
-* respectez les standards de développement ;
-* créez une branche dédiée ;
-* ouvrez une Pull Request lorsque votre travail est prêt.
-
----
-
-# 📚 Documentation
-
-Toute la documentation commune est centralisée dans le repository **heritia-standards**.
-
-Vous y trouverez notamment :
-
-* les standards de développement ;
-* les guides Git & GitHub ;
-* les conventions de code ;
-* les modèles de documentation ;
-* les workflows de l'organisation.
-
----
-
-# 👥 Équipe
-
-HERITIA Web est développé par les bâtisseurs de HERITIA.
-
-Chaque membre contribue à la réalisation d'une plateforme pensée pour durer et évoluer avec le temps.
-
----
-
-# 🌱 Notre philosophie
-
-Nous croyons qu'un logiciel ne se limite pas à son code.
-
-Nous construisons une plateforme qui raconte une histoire, transmet un patrimoine et crée un lien entre les générations.
-
-Chaque fonctionnalité développée contribue à cette mission.
-
----
-
-> **Construire HERITIA, c'est contribuer à préserver la mémoire d'un peuple grâce au numérique.**
+```
