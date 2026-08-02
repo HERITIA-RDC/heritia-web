@@ -1,4 +1,4 @@
-# HERITIA Web
+# HERITIA 
 
 > Frontend officiel de la plateforme HERITIA.
 
