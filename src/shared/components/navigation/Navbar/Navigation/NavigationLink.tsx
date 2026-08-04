@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/shared/components/ui/Badge";
 import { cn } from "@/shared/utils/cn";
 
-import type { NavbarNavigationItem } from "../navbar.types";
+import type { NavbarMenuConfig } from "../config/config.types";
 
 interface NavigationLinkProps {
-  item: NavbarNavigationItem;
+  item: NavbarMenuConfig;
 
   active?: boolean;
 
@@ -18,9 +18,6 @@ interface NavigationLinkProps {
 
 /**
  * Lien officiel de navigation HERITIA.
- *
- * Inspiré des navigations Apple, Stripe,
- * Linear et Notion.
  */
 export function NavigationLink({
   item,
@@ -50,8 +47,8 @@ export function NavigationLink({
         py-3
         px-3
 
-        font-semibold
         text-[15px]
+        font-semibold
 
         text-slate-700
 
@@ -65,10 +62,7 @@ export function NavigationLink({
         focus-visible:ring-emerald-500
         focus-visible:ring-offset-2
         `,
-        active &&
-          `
-          text-emerald-700
-          `,
+        active && "text-emerald-700",
         item.disabled &&
           `
           pointer-events-none
@@ -77,7 +71,6 @@ export function NavigationLink({
         className,
       )}
     >
-      {/* Contenu du lien */}
       <span
         className="
           relative
@@ -89,14 +82,14 @@ export function NavigationLink({
         <span>{item.label}</span>
 
         {item.badge && (
-          <Badge
-            size="sm"
-            variant={item.badgeVariant}
-            shape="pill"
-          >
-            {item.badge}
-          </Badge>
-        )}
+  <Badge
+    size="sm"
+    variant={item.badge.variant ?? "neutral"}
+    shape="pill"
+  >
+    {item.badge.label}
+  </Badge>
+)}
 
         {hasDropdown && (
           <ChevronDown
@@ -105,24 +98,19 @@ export function NavigationLink({
               h-4
               w-4
 
+              text-slate-500
+
               transition-transform
               duration-300
 
-              text-slate-500
-
-              group-hover:text-emerald-600
-
               group-hover:rotate-180
+              group-hover:text-emerald-600
               `,
-              active &&
-                `
-                text-emerald-600
-                `,
+              active && "text-emerald-600",
             )}
           />
         )}
 
-        {/* Underline */}
         <span
           className={cn(
             `
@@ -132,16 +120,14 @@ export function NavigationLink({
             left-0
 
             h-0.5
-
             w-full
+
+            origin-left
+            scale-x-0
 
             rounded-full
 
             bg-emerald-600
-
-            origin-left
-
-            scale-x-0
 
             transition-transform
             duration-300
@@ -149,10 +135,7 @@ export function NavigationLink({
 
             group-hover:scale-x-100
             `,
-            active &&
-              `
-              scale-x-100
-              `,
+            active && "scale-x-100",
           )}
         />
       </span>

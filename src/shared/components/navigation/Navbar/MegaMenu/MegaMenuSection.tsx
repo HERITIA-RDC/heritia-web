@@ -1,72 +1,70 @@
-import { cn } from "@/shared/utils/cn";
+import { Link } from "react-router-dom";
 
-import { MegaMenuCard } from "./MegaMenuCard";
-import { MegaMenuColumn } from "./MegaMenuColumn";
+import { MegaMenuItem } from "./MegaMenuItem";
 
-import type { MegaMenuCardProps } from "./MegaMenuCard";
-import type { MegaMenuColumnProps } from "./MegaMenuColumn";
+import type {
+  NavbarMegaMenuFooter,
+  NavbarMegaMenuSection,
+} from "../config/config.types";
 
-export interface MegaMenuSectionProps {
-  columns: MegaMenuColumnProps[];
+interface MegaMenuSectionProps {
+  section?: NavbarMegaMenuSection;
 
-  card?: MegaMenuCardProps;
-
-  className?: string;
+  footer?: NavbarMegaMenuFooter;
 }
 
-/**
- * Section complète d'un MegaMenu.
- *
- * Organise les colonnes et la carte premium.
- */
 export function MegaMenuSection({
-  columns,
-  card,
-  className,
+  section,
+  footer,
 }: MegaMenuSectionProps) {
-  return (
-    <section
-      className={cn(
-        `
-        grid
-        gap-8
-
-        lg:grid-cols-[1fr_320px]
-
-        xl:grid-cols-[1fr_360px]
-        `,
-        className,
-      )}
-    >
-      {/* Colonnes */}
-
-      <div
+  if (footer) {
+    return (
+      <Link
+        to={footer.href}
         className="
-          grid
-          gap-6
+          text-sm
+          font-semibold
 
-          sm:grid-cols-2
+          text-emerald-700
 
-          lg:grid-cols-3
+          transition-colors
 
-          xl:grid-cols-4
+          hover:text-emerald-800
         "
       >
-        {columns.map((column) => (
-          <MegaMenuColumn
-            key={column.title}
-            {...column}
+        {footer.label} →
+      </Link>
+    );
+  }
+
+  if (!section) return null;
+
+  return (
+    <section>
+      <h3
+        className="
+          mb-4
+
+          text-xs
+          font-bold
+
+          uppercase
+          tracking-widest
+
+          text-slate-400
+        "
+      >
+        {section.title}
+      </h3>
+
+      <div className="flex flex-col gap-2">
+        {section.items.map((item) => (
+          <MegaMenuItem
+            key={item.id}
+            item={item}
           />
         ))}
       </div>
-
-      {/* Carte Premium */}
-
-      {card && (
-        <aside>
-          <MegaMenuCard {...card} />
-        </aside>
-      )}
     </section>
   );
 }

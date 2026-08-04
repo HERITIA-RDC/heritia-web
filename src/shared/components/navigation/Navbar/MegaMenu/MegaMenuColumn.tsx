@@ -1,75 +1,37 @@
-import { cn } from "@/shared/utils/cn";
+import { MegaMenuSection } from "./MegaMenuSection";
 
-import { MegaMenuItem } from "./MegaMenuItem";
+import type { NavbarMegaMenuColumn } from "../config/config.types";
 
-import type { MegaMenuItemProps } from "./MegaMenuItem";
-
-export interface MegaMenuColumnProps {
-  title?: string;
-
-  items: MegaMenuItemProps[];
-
-  className?: string;
+interface MegaMenuColumnProps {
+  column: NavbarMegaMenuColumn;
 }
 
-/**
- * Colonne d'un MegaMenu.
- *
- * Affiche une série de MegaMenuItem.
- */
 export function MegaMenuColumn({
-  title,
-  items,
-  className,
+  column,
 }: MegaMenuColumnProps) {
   return (
     <div
-      className={cn(
-        `
+      className="
         flex
-        min-w-0
-        flex-1
+        min-w-60
         flex-col
-        `,
-        className,
-      )}
+        gap-5
+
+        border-r
+        border-slate-200
+
+        pr-6
+
+        last:border-r-0
+        last:pr-0
+      "
     >
-      {title && (
-        <h3
-          className="
-            mb-4
-
-            px-3
-
-            text-xs
-
-            font-bold
-
-            uppercase
-
-            tracking-widest
-
-            text-slate-500
-          "
-        >
-          {title}
-        </h3>
-      )}
-
-      <div
-        className="
-          flex
-          flex-col
-          gap-1
-        "
-      >
-        {items.map((item) => (
-          <MegaMenuItem
-            key={item.href}
-            {...item}
-          />
-        ))}
-      </div>
+      {column.sections.map((section) => (
+        <MegaMenuSection
+          key={section.id}
+          section={section}
+        />
+      ))}
     </div>
   );
 }

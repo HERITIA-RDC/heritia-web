@@ -1,96 +1,55 @@
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Badge } from "@/shared/components/ui/Badge";
-import { cn } from "@/shared/utils/cn";
 
-import type { BadgeProps } from "@/shared/components/ui/Badge";
+import type { NavbarMegaMenuItem } from "../config/config.types";
 
-export interface MegaMenuItemProps {
-  title: string;
-
-  description?: string;
-
-  href: string;
-
-  icon?: LucideIcon;
-
-  badge?: string;
-
-  badgeVariant?: BadgeProps["variant"];
-
-  disabled?: boolean;
-
-  external?: boolean;
-
-  className?: string;
+interface MegaMenuItemProps {
+  item: NavbarMegaMenuItem;
 }
 
-/**
- * Élément de navigation d'un MegaMenu.
- */
 export function MegaMenuItem({
-  title,
-  description,
-  href,
-  icon: Icon,
-  badge,
-  badgeVariant = "neutral",
-  disabled = false,
-  external = false,
-  className,
+  item,
 }: MegaMenuItemProps) {
+  const Icon = item.icon;
+
   return (
     <Link
-      to={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      aria-disabled={disabled}
-      className={cn(
-        `
+      to={item.href}
+      className="
         group
 
         flex
         items-start
-        gap-3
+        gap-4
 
         rounded-2xl
 
         p-3
 
         transition-all
-        duration-200
+        duration-300
 
-        hover:bg-slate-50
-
-        focus-visible:outline-none
-        focus-visible:ring-2
-        focus-visible:ring-emerald-500
-        focus-visible:ring-offset-2
-        `,
-        disabled &&
-          `
-          pointer-events-none
-          opacity-50
-        `,
-        className,
-      )}
+        hover:bg-emerald-50
+      "
     >
       {Icon && (
         <div
           className="
-            mt-0.5
-
             flex
-            h-10
-            w-10
+
+            h-11
+            w-11
+
+            shrink-0
 
             items-center
             justify-center
 
             rounded-xl
 
-            bg-emerald-50
+            bg-slate-100
 
             transition-colors
 
@@ -98,63 +57,75 @@ export function MegaMenuItem({
           "
         >
           <Icon
-            size={18}
-            className="text-emerald-700"
-          />
+  className="
+    h-5
+    w-5
+   text-slate-600
+
+    transition-colors
+    duration-300
+
+    group-hover:text-emerald-700
+  "
+/>
         </div>
       )}
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span
+          <h4
             className="
               text-sm
               font-semibold
-              text-slate-900
+
+              text-slate-800
+
+              transition-colors
+
+              group-hover:text-emerald-700
             "
           >
-            {title}
-          </span>
+            {item.title}
+          </h4>
 
-          {badge && (
+          {item.badge && (
             <Badge
               size="sm"
-              variant={badgeVariant}
+              variant={item.badge.variant}
               shape="pill"
             >
-              {badge}
+              {item.badge.label}
             </Badge>
           )}
         </div>
 
-        {description && (
+        {item.description && (
           <p
             className="
               mt-1
 
-              line-clamp-2
-
               text-xs
-
-              leading-relaxed
+              leading-5
 
               text-slate-500
             "
           >
-            {description}
+            {item.description}
           </p>
         )}
       </div>
 
       <ChevronRight
-        size={16}
         className="
           mt-1
+
+          h-4
+          w-4
 
           text-slate-300
 
           transition-all
-          duration-200
+          duration-300
 
           group-hover:translate-x-1
           group-hover:text-emerald-600

@@ -1,164 +1,188 @@
-import { ArrowRight, type LucideIcon } from "lucide-react";
+// MegaMenu/MegaMenuCard.tsx
+
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { Button } from "@/shared/components/ui/Button";
-import { Badge } from "@/shared/components/ui/Badge";
-import { cn } from "@/shared/utils/cn";
+import type { NavbarFeaturedCard } from "../config/config.types";
 
-import type { BadgeProps } from "@/shared/components/ui/Badge";
-
-export interface MegaMenuCardProps {
-  title: string;
-
-  description: string;
-
-  href: string;
-
-  image?: string;
-
-  icon?: LucideIcon;
-
-  badge?: string;
-
-  badgeVariant?: BadgeProps["variant"];
-
-  cta?: string;
-
-  className?: string;
+interface MegaMenuCardProps {
+  card: NavbarFeaturedCard;
 }
 
-/**
- * Carte premium affichée dans un MegaMenu.
- */
 export function MegaMenuCard({
-  title,
-  description,
-  href,
-  image,
-  icon: Icon,
-  badge,
-  badgeVariant = "heritage",
-  cta = "Explorer",
-  className,
+  card,
 }: MegaMenuCardProps) {
+  const Icon = card.icon;
+
   return (
-    <div
-      className={cn(
-        `
+    <aside
+      className="
+        relative
+
         flex
-        h-full
+        min-h-50
         flex-col
+        justify-between
 
         overflow-hidden
 
-        rounded-3xl
+        rounded-2xl
 
-        border
-        border-slate-200
+        bg-linear-to-br
+        from-emerald-700
+        via-emerald-600
+        to-green-500
 
-        bg-white
+        p-8
 
-        shadow-sm
-
-        transition-all
-        duration-300
-
-        hover:shadow-lg
-        `,
-        className,
-      )}
+        text-white
+      "
     >
+      {/* Glow */}
       <div
         className="
-          relative
-          h-44
-          overflow-hidden
-          bg-slate-100
+          absolute
+
+          -right-20
+          -top-20
+
+          h-56
+          w-56
+
+          rounded-full
+
+          bg-white/10
+
+          blur-3xl
         "
-      >
-        {image ? (
-          <img
-            src={image}
-            alt={title}
+      />
+
+      <div
+        className="
+          absolute
+
+          -bottom-16
+          -left-16
+
+          h-48
+          w-48
+
+          rounded-full
+
+          bg-white/10
+
+          blur-3xl
+        "
+      />
+
+      {/* Content */}
+      <div className="relative z-10">
+        {card.eyebrow && (
+          <span
             className="
-              h-full
-              w-full
-              object-cover
-              transition-transform
-              duration-500
-              hover:scale-105
-            "
-          />
-        ) : (
-          <div
-            className="
-              flex
-              h-full
-              items-center
-              justify-center
-              bg-linear-to-br
-              from-emerald-50
-              to-emerald-100
+              inline-flex
+
+              rounded-full
+
+              bg-white/15
+
+              px-3
+              py-1
+
+              text-xs
+              font-semibold
+
+              uppercase
+              tracking-widest
             "
           >
-            {Icon && (
-              <Icon
-                size={42}
-                className="text-emerald-700"
-              />
-            )}
+            {card.eyebrow}
+          </span>
+        )}
+
+        {Icon && (
+          <div
+            className="
+              mt-8
+
+              flex
+              h-16
+              w-16
+
+              items-center
+              justify-center
+
+              rounded-2xl
+
+              bg-white/15
+
+              backdrop-blur-sm
+            "
+          >
+            <Icon className="h-8 w-8" />
           </div>
         )}
 
-        {badge && (
-          <div className="absolute left-4 top-4">
-            <Badge
-              variant={badgeVariant}
-              shape="pill"
-            >
-              {badge}
-            </Badge>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col p-6">
         <h3
           className="
-            text-lg
+            mt-8
+
+            text-3xl
             font-bold
-            text-slate-900
+            leading-tight
           "
         >
-          {title}
+          {card.title}
         </h3>
 
         <p
           className="
-            mt-3
-            flex-1
+            mt-5
+
             text-sm
-            leading-relaxed
-            text-slate-600
+            leading-7
+
+            text-emerald-50/90
           "
         >
-          {description}
+          {card.description}
         </p>
-
-        <Button
-          asChild
-          className="mt-6 w-full"
-        >
-          <Link to={href}>
-            {cta}
-
-            <ArrowRight
-              size={18}
-              className="ml-2"
-            />
-          </Link>
-        </Button>
       </div>
-    </div>
+
+      {/* CTA */}
+      <div className="relative z-10 mt-10">
+        <Link
+          to={card.href}
+          className="
+            inline-flex
+
+            items-center
+            gap-3
+
+            rounded-xl
+
+            bg-white
+
+            px-5
+            py-3
+
+            text-sm
+            font-semibold
+
+            text-emerald-700
+
+            transition-all
+            duration-300
+
+            hover:translate-x-1
+            hover:shadow-xl
+          "
+        >
+          {card.buttonLabel}
+
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </aside>
   );
 }
