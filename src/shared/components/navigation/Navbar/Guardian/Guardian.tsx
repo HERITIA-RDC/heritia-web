@@ -1,5 +1,5 @@
 import {
-  Bot,
+  Compass,
   Sparkles,
 } from "lucide-react";
 
@@ -8,7 +8,6 @@ import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
 interface GuardianProps {
-
   online?: boolean;
 
   unreadMessages?: number;
@@ -18,46 +17,77 @@ interface GuardianProps {
   className?: string;
 
   onClick?: () => void;
+
+  /**
+   * Version compacte utilisée sur mobile et tablette.
+   * Affiche uniquement l'icône.
+   */
+  compact?: boolean;
 }
 
 /**
- * Assistant officiel HERITIA.
+ * Esprit Sage — guide culturel interactif de HERITIA.
  */
 export function Guardian({
-
   online = true,
-
   unreadMessages = 0,
-
   isThinking = false,
-
   className,
-
   onClick,
+  compact = false,
 }: GuardianProps) {
-
   return (
-
     <Button
       variant="ghost"
       rounded="pill"
       onClick={onClick}
+      aria-label="Ouvrir l'Esprit Sage"
+      title="Esprit Sage"
       className={cn(
-        "relative h-11 gap-2 px-4",
+        "relative",
+        compact
+          ? `
+            h-10
+            w-10
+            p-0
+          `
+          : `
+            h-11
+            gap-2
+            px-4
+          `,
         className,
       )}
     >
-
       <div className="relative">
-
-        <Bot
+        <Compass
           className={cn(
-            "h-5 w-5",
+            "transition-colors duration-200",
+            compact
+              ? "h-5 w-5"
+              : "h-5 w-5",
             online
               ? "text-emerald-600"
               : "text-slate-400",
           )}
         />
+
+        {isThinking && (
+          <Sparkles
+            className="
+              absolute
+              -right-2
+              -top-2
+
+              h-3
+              w-3
+
+              animate-pulse
+
+              text-amber-500
+            "
+          />
+        )}
 
         {online && (
           <span
@@ -65,44 +95,76 @@ export function Guardian({
               absolute
               -bottom-0.5
               -right-0.5
+
               h-2.5
               w-2.5
+
               rounded-full
+
               border-2
               border-white
+
               bg-emerald-500
             "
           />
         )}
-
       </div>
 
-      <span className="font-medium">
-        Gardien
-      </span>
+      {!compact && (
+        <>
 
-      {isThinking && (
-        <Sparkles
+          {isThinking && (
+            <Sparkles
+              className="
+                h-4
+                w-4
+
+                animate-pulse
+
+                text-amber-500
+              "
+            />
+          )}
+
+          {unreadMessages > 0 && (
+            <Badge
+              size="sm"
+              variant="danger"
+              shape="pill"
+            >
+              {unreadMessages}
+            </Badge>
+          )}
+        </>
+      )}
+
+      {compact && unreadMessages > 0 && (
+        <span
           className="
+            absolute
+            -right-0.5
+            -top-0.5
+
+            flex
             h-4
-            w-4
-            animate-pulse
-            text-amber-500
+            min-w-4
+            items-center
+            justify-center
+
+            rounded-full
+
+            bg-red-500
+
+            px-1
+
+            text-[9px]
+            font-bold
+            text-white
           "
-        />
-      )}
-
-      {unreadMessages > 0 && (
-        <Badge
-          size="sm"
-          variant="danger"
-          shape="pill"
         >
-          {unreadMessages}
-        </Badge>
+          {unreadMessages > 9 ? "9+" : unreadMessages}
+        </span>
       )}
-
     </Button>
-
   );
 }

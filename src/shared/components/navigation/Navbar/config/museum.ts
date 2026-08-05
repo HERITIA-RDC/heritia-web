@@ -112,9 +112,5 @@ export const museumMenu: NavbarMenuConfig = {
       ],
     },
   ],
-    footer: {
-      label: "Entrer dans le musée",
-      href: "/museum",
-    },
   },
 };

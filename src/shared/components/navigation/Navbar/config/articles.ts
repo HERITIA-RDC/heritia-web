@@ -111,9 +111,5 @@ export const articlesMenu: NavbarMenuConfig = {
       ],
     },
   ],
-    footer: {
-      label: "Tous les articles",
-      href: "/articles",
-    },
   },
 };

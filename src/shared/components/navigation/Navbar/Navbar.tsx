@@ -5,6 +5,7 @@ import { NavbarProvider } from "./navbar.context";
 import { NavbarCenter } from "./NavbarCenter";
 import { NavbarLeft } from "./NavbarLeft";
 import { NavbarRight } from "./NavbarRight";
+import { SearchOverlay } from "./Search";
 
 interface NavbarProps {
   className?: string;
@@ -35,29 +36,38 @@ export function Navbar({
         )}
       >
         <div
-          className="
-            mx-auto
+  className="
+    mx-auto
 
-            flex
+    flex
+    min-w-0
+    w-full
 
-            h-20
+    h-20
 
-            max-w-screen-2xl
+    max-w-screen-2xl
 
-            items-center
+    items-center
+    justify-between
 
-            justify-between
+    gap-4
 
-            px-6
-          "
-        >
-          <NavbarLeft />
+    px-4
+    sm:px-5
+    lg:px-6
+    xl:px-8
+    2xl:px-10
+  "
+>
+  <NavbarLeft />
 
-          <NavbarCenter />
+  <NavbarCenter />
 
-          <NavbarRight />
-        </div>
+  <NavbarRight />
+</div>
       </header>
+
+      <SearchOverlay />
     </NavbarProvider>
   );
 }

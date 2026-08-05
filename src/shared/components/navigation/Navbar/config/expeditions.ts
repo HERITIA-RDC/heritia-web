@@ -22,7 +22,7 @@ export const expeditionsMenu: NavbarMenuConfig = {
 
     featured: {
       eyebrow: "Mission",
-      title: "Votre prochaine aventure",
+      title: "Vos aventures",
       description:
         "Explorez, apprenez et gagnez de nouveaux badges.",
       icon: Compass,
@@ -104,9 +104,5 @@ export const expeditionsMenu: NavbarMenuConfig = {
     },
   ],
 
-    footer: {
-      label: "Toutes les expéditions",
-      href: "/expeditions",
-    },
   },
 };

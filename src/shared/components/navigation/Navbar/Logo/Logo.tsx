@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import jeu from "@/assets/images/logo.png";
+import jeu from "@/assets/images/logo-Herita3.ico";
 import { cn } from "@/shared/utils/cn";
 
 interface LogoProps {
@@ -44,8 +44,6 @@ export function Logo({
     justify-center
     overflow-hidden
     rounded-xl
-    bg-white
-    shadow-sm
   "
 >
   <img

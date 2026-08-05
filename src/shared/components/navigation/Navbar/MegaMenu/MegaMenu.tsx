@@ -18,90 +18,225 @@ export function MegaMenu({
   menu,
   open,
 }: MegaMenuProps) {
+  const hasFeatured = Boolean(menu.featured);
+
   return (
     <AnimatePresence>
       {open && (
-       <motion.div
-  initial={{
-    opacity: 0,
-    y: 12,
-  }}
-  animate={{
-    opacity: 1,
-    y: 0,
-  }}
-  exit={{
-    opacity: 0,
-    y: 12,
-  }}
-  transition={{
-    duration: 0.22,
-  }}
-  className="
-    fixed
+        <motion.div
+          initial={{
+            opacity: 0,
+            y: 10,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          exit={{
+            opacity: 0,
+            y: 10,
+          }}
+          transition={{
+            duration: 0.22,
+            ease: "easeOut",
+          }}
+          className="
+            fixed
 
-    left-1/2
-    top-22
+            left-1/2
+            top-22
 
-    z-50
+            z-50
 
-    w-[calc(100vw-64px)]
-    max-w-375
+            w-[calc(100vw-32px)]
+            sm:w-[calc(100vw-48px)]
+            lg:w-[calc(100vw-64px)]
 
-    -translate-x-1/2
+            max-w-375
 
-    overflow-hidden
+            -translate-x-1/2
 
-    rounded-3xl
+            overflow-hidden
 
-   bg-white/97
+            rounded-3xl
 
-backdrop-blur-xl
+            border
+            border-slate-200/80
 
-border
-border-slate-200/80
+            bg-white/97
 
-shadow-[0_24px_60px_rgba(15,23,42,0.12)]
-  "
->
-         <div
-           className="
-            grid
-            grid-cols-[360px_1fr]
-             gap-6
-            p-6
-          max-h-[calc(100vh-130px)] ">
+            shadow-[0_24px_60px_rgba(15,23,42,0.12)]
 
-            {/* Featured Card */}
+            backdrop-blur-xl
+          "
+        >
+          {/* =================================================
+              HEADER
+          ================================================= */}
+          <div
+            className="
+              border-b
+              border-slate-200/70
 
-            {menu.featured && (
-              <MegaMenuCard
-                card={menu.featured}
-              />
-            )}
+              px-6
+              py-5
 
-            {/* Colonnes */}
+              sm:px-7
+              sm:py-5
 
-            <div
-              className="
-                grid
+              lg:px-8
+              lg:py-6
+            "
+          >
+            <div className="max-w-3xl">
+              <h2
+                className="
+                  text-lg
+                  font-bold
+                  tracking-tight
+                  text-slate-900
 
-                auto-cols-fr
+                  sm:text-xl
+                "
+              >
+                {menu.title}
+              </h2>
 
-                grid-flow-col
+              <p
+                className="
+                  mt-1.5
 
-                gap-8
-              "
-            >
-              {menu.columns.map((column) => (
-                <MegaMenuColumn
-                  key={column.id}
-                  column={column}
-                />
-              ))}
+                  max-w-2xl
+
+                  text-sm
+                  leading-6
+
+                  text-slate-500
+                "
+              >
+                {menu.description}
+              </p>
             </div>
           </div>
 
+          {/* =================================================
+              CONTENT
+          ================================================= */}
+          <div
+            className="
+              max-h-[calc(100vh-190px)]
+
+              overflow-y-auto
+              overscroll-contain
+
+              px-5
+              py-5
+
+              sm:px-6
+              sm:py-6
+
+              lg:px-7
+              lg:py-7
+            "
+          >
+            {/* =================================================
+                FEATURED + COLUMNS
+            ================================================= */}
+            <div
+              className={
+                hasFeatured
+                  ? `
+                    grid
+
+                    grid-cols-1
+
+                    gap-6
+
+                    lg:grid-cols-[280px_minmax(0,1fr)]
+
+                    xl:grid-cols-[320px_minmax(0,1fr)]
+                  `
+                  : `
+                    flex
+                    w-full
+                    flex-col
+                  `
+              }
+            >
+              {/* Featured */}
+              {menu.featured && (
+                <div
+                  className="
+                    min-w-0
+                  "
+                >
+                  <MegaMenuCard
+                    card={menu.featured}
+                  />
+                </div>
+              )}
+
+              {/* =================================================
+                  COLUMNS
+              ================================================= */}
+              <div
+  className="
+    flex
+    w-full
+    min-w-0
+
+    flex-col
+
+    lg:flex-row
+    lg:items-stretch
+  "
+>
+  {menu.columns.map((column, index) => (
+    <div
+      key={column.id}
+      className={`
+        min-w-0
+        flex-1
+
+        py-2
+
+        lg:px-6
+        lg:py-0
+
+        ${
+          index < menu.columns.length - 1
+            ? `
+              lg:border-r
+              lg:border-slate-200/70
+            `
+            : ""
+        }
+
+        ${
+          index === 0
+            ? "lg:pl-0"
+            : ""
+        }
+
+        ${
+          index === menu.columns.length - 1
+            ? "lg:pr-0"
+            : ""
+        }
+      `}
+    >
+      <MegaMenuColumn
+        column={column}
+      />
+    </div>
+  ))}
+</div>
+            </div>
+          </div>
+
+          {/* =================================================
+              FOOTER
+          ================================================= */}
           {menu.footer && (
             <div
               className="
@@ -110,13 +245,17 @@ shadow-[0_24px_60px_rgba(15,23,42,0.12)]
                 justify-between
 
                 border-t
+                border-slate-200/70
 
-                border-slate-200
+                bg-slate-50/80
 
-                bg-slate-50
+                px-6
+                py-4
 
-                px-8
-                py-5
+                sm:px-7
+                sm:py-5
+
+                lg:px-8
               "
             >
               <MegaMenuSection

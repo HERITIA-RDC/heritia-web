@@ -17,6 +17,8 @@ interface UserMenuProps {
 
   avatar?: string;
 
+  compact?: boolean;
+
   className?: string;
 }
 
@@ -27,6 +29,7 @@ export function UserMenu({
   name = "Invité",
   role = "Visiteur",
   avatar,
+  compact = false,
   className,
 }: UserMenuProps) {
   return (
@@ -35,22 +38,41 @@ export function UserMenu({
         <Button
           variant="ghost"
           rounded="pill"
+          aria-label={`Menu utilisateur : ${name}`}
           className={cn(
             `
-            h-11
-            gap-3
-            border
-            border-slate-200
-            bg-white
-            px-3
-            shadow-sm
-            transition-all
-            duration-200
+              shrink-0
 
-            hover:border-slate-300
-            hover:bg-slate-50
-            hover:shadow-md
-          `,
+              border
+              border-slate-200
+
+              bg-white
+
+              shadow-sm
+
+              transition-all
+              duration-200
+
+              hover:border-slate-300
+              hover:bg-slate-50
+              hover:shadow-md
+
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-emerald-500
+            `,
+            compact
+              ? `
+                h-10
+                w-10
+                justify-center
+                px-0
+              `
+              : `
+                h-11
+                gap-3
+                px-3
+              `,
             className,
           )}
         >
@@ -59,10 +81,15 @@ export function UserMenu({
               flex
               h-8
               w-8
+              shrink-0
+
               items-center
               justify-center
+
               overflow-hidden
+
               rounded-full
+
               bg-emerald-100
             "
           >
@@ -70,51 +97,67 @@ export function UserMenu({
               <img
                 src={avatar}
                 alt={name}
-                className="h-full w-full object-cover"
+                className="
+                  h-full
+                  w-full
+                  object-cover
+                "
               />
             ) : (
               <User
-                className="h-4 w-4 text-emerald-700"
+                className="
+                  h-4
+                  w-4
+                  text-emerald-700
+                "
               />
             )}
           </div>
 
-          <div
-            className="
-              hidden
-              flex-col
-              items-start
-              leading-tight
-              lg:flex
-            "
-          >
-            <span
+          {!compact && (
+            <div
               className="
-                text-sm
-                font-semibold
-                text-slate-900
+                hidden
+                flex-col
+                items-start
+                leading-tight
+
+                2xl:flex
               "
             >
-              {name}
-            </span>
+              <span
+                className="
+                  text-sm
+                  font-semibold
+                  text-slate-900
+                "
+              >
+                {name}
+              </span>
 
-            <span
+              <span
+                className="
+                  text-xs
+                  text-slate-500
+                "
+              >
+                {role}
+              </span>
+            </div>
+          )}
+
+          {!compact && (
+            <ChevronDown
               className="
-                text-xs
-                text-slate-500
-              "
-            >
-              {role}
-            </span>
-          </div>
+                hidden
+                h-4
+                w-4
+                text-slate-400
 
-          <ChevronDown
-            className="
-              h-4
-              w-4
-              text-slate-400
-            "
-          />
+                2xl:block
+              "
+            />
+          )}
         </Button>
       </DropdownMenu.Trigger>
 

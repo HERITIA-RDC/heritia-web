@@ -84,7 +84,7 @@ export function UserMenuDropdown({
           </p>
 
           <p className="mt-1 text-sm text-slate-500">
-            Explorateur • Niveau 12
+            Explorateur • Niveau 1
           </p>
         </div>
 

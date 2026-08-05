@@ -1,4 +1,3 @@
-// @ts-ignore: allow importing config without type declarations
 import { navbarConfig } from "../navbar.config";
 import { NavigationItem } from "./NavigationItem";
 

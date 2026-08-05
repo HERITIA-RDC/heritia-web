@@ -6,13 +6,13 @@ import {
   Globe2,
   Languages,
   Landmark,
-  Music,
-  Palette,
-  Users,
-  Utensils,
   Leaf,
   Map,
+  Music,
+  Palette,
   Sparkles,
+  Users,
+  Utensils,
   Compass,
 } from "lucide-react";
 
@@ -31,181 +31,245 @@ export const explorerMenu: NavbarMenuConfig = {
     title: "Explorer la RDC",
 
     description:
-      "Découvrez les royaumes, peuples, provinces, paysages et patrimoines qui ont façonné l'histoire du Congo.",
+      "Découvrez les peuples, territoires, cultures et patrimoines qui façonnent la RDC.",
 
-    featured: {
-      eyebrow: "À découvrir",
+    columns: [
+      // =====================================================
+      // COLUMN 1 — HISTOIRE
+      // =====================================================
+      {
+        id: "history-civilizations",
 
-      title: "Commencez votre voyage culturel",
+        sections: [
+          {
+            id: "history",
 
-      description:
-        "Explorez les grandes civilisations, les personnages historiques et les lieux emblématiques de la République Démocratique du Congo.",
+            title: "Histoire & Civilisations",
 
-      icon: Compass,
+            items: [
+              {
+                id: "history",
 
-      buttonLabel: "Commencer l'exploration",
+                title: "Histoire",
 
-      href: "/explorer",
-    },
+                description:
+                  "Les grandes périodes de l'histoire du Congo.",
 
-     columns: [
-    {
-      id: "history-civilizations",
-      sections: [
-        {
-          id: "history",
-          title: "Histoire & Civilisations",
-          items: [
-            {
-              id: "history",
-              title: "Histoire",
-              description:
-                "Découvrez les grandes périodes de l'histoire du Congo.",
-              href: "/explorer/histoire",
-              icon: BookOpen,
-            },
-            {
-              id: "kingdoms",
-              title: "Royaumes",
-              description:
-                "Explorez les royaumes et civilisations qui ont façonné le Congo.",
-              href: "/explorer/royaumes",
-              icon: Crown,
-            },
-           {
-             id: "colonial-era-independence",
-             title: "Colonisation & Indépendance",
-             description:
-              "Découvrez la période coloniale et les événements qui ont conduit à l'indépendance du Congo.",
-              href: "/explorer/colonisation-independance",
-             icon: Landmark,
+                href: "/explorer/histoire",
+
+                icon: BookOpen,
+              },
+
+              {
+                id: "kingdoms",
+
+                title: "Royaumes",
+
+                description:
+                  "Les royaumes et civilisations du Congo.",
+
+                href: "/explorer/royaumes",
+
+                icon: Crown,
+              },
+
+              {
+                id: "colonial-era-independence",
+
+                title: "Colonisation & Indépendance",
+
+                description:
+                  "De la période coloniale à l'indépendance.",
+
+                href: "/explorer/colonisation-independance",
+
+                icon: Landmark,
+              },
+            ],
+          },
+        ],
       },
-          ],
-        },
-      ],
-    },
 
-    {
-      id: "people-territories",
-      sections: [
-        {
-          id: "people",
-          title: "Peuples & Territoires",
-          items: [
-            {
-              id: "peoples",
-              title: "Peuples",
-              description:
-                "Découvrez les peuples et communautés qui composent la RDC.",
-              href: "/explorer/peuples",
-              icon: Users,
-            },
-            {
-              id: "languages",
-              title: "Langues",
-              description:
-                "Explorez la diversité linguistique du patrimoine congolais.",
-              href: "/explorer/langues",
-              icon: Languages,
-            },
-            {
-              id: "geography",
-              title: "Géographie",
-              description:
-                "Découvrez les territoires, paysages et régions de la RDC.",
-              href: "/explorer/geographie",
-              icon: Map,
-            },
-          ],
-        },
-      ],
-    },
+      // =====================================================
+      // COLUMN 2 — PEUPLES & TERRITOIRES
+      // =====================================================
+      {
+        id: "people-territories",
 
-    {
-      id: "culture-heritage",
-      sections: [
-        {
-          id: "culture",
-          title: "Culture & Patrimoine",
-          items: [
-            {
-              id: "traditions",
-              title: "Traditions",
-              description:
-                "Découvrez les pratiques et traditions transmises à travers les générations.",
-              href: "/explorer/traditions",
-              icon: Sparkles,
-            },
-            {
-              id: "music",
-              title: "Musique & Danse",
-              description:
-                "Découvrez les rythmes, danses et expressions musicales du Congo.",
-              href: "/explorer/musique",
-              icon: Music,
-            },
-            {
-              id: "gastronomy",
-              title: "Gastronomie",
-              description:
-                "Explorez les saveurs et traditions culinaires congolaises.",
-              href: "/explorer/gastronomie",
-              icon: Utensils,
-            },
-          ],
-        },
-      ],
-    },
+        sections: [
+          {
+            id: "people",
 
-    {
-      id: "heritage-discovery",
-      sections: [
-        {
-          id: "heritage",
-          title: "Patrimoine",
-          items: [
-            {
-              id: "heritage",
-              title: "Patrimoine",
-              description:
-                "Découvrez les trésors matériels et immatériels de la RDC.",
-              href: "/explorer/patrimoine",
-              icon: Landmark,
-            },
-            {
-              id: "cultures",
-              title: "Cultures",
-              description:
-                "Explorez la diversité culturelle qui constitue notre identité.",
-              href: "/explorer/cultures",
-              icon: Globe2,
-            },
-            {
-              id: "arts",
-              title: "Arts",
-              description:
-                "Explorez les formes artistiques qui racontent notre identité.",
-              href: "/explorer/arts",
-              icon: Palette,
-            },
-            {
-              id: "nature",
-              title: "Nature",
-              description:
-                "Explorez la richesse naturelle et la biodiversité du Congo.",
-              href: "/explorer/nature",
-              icon: Leaf,
-            },
-          ],
-        },
-      ],
-    },
-  ],
+            title: "Peuples & Territoires",
 
-    footer: {
-      label: "Explorer tout HERITIA",
+            items: [
+              {
+                id: "peoples",
 
-      href: "/explorer",
-    },
+                title: "Peuples",
+
+                description:
+                  "Les peuples et communautés de la RDC.",
+
+                href: "/explorer/peuples",
+
+                icon: Users,
+              },
+
+              {
+                id: "languages",
+
+                title: "Langues",
+
+                description:
+                  "La diversité linguistique congolaise.",
+
+                href: "/explorer/langues",
+
+                icon: Languages,
+              },
+
+              {
+                id: "geography",
+
+                title: "Géographie",
+
+                description:
+                  "Territoires, régions et paysages de la RDC.",
+
+                href: "/explorer/geographie",
+
+                icon: Map,
+              },
+            ],
+          },
+        ],
+      },
+
+      // =====================================================
+      // COLUMN 3 — CULTURE
+      // =====================================================
+      {
+        id: "culture-heritage",
+
+        sections: [
+          {
+            id: "culture",
+
+            title: "Culture & Patrimoine",
+
+            items: [
+              {
+                id: "traditions",
+
+                title: "Traditions",
+
+                description:
+                  "Pratiques et traditions transmises aux générations.",
+
+                href: "/explorer/traditions",
+
+                icon: Sparkles,
+              },
+
+              {
+                id: "music",
+
+                title: "Musique & Danse",
+
+                description:
+                  "Rythmes, danses et expressions musicales.",
+
+                href: "/explorer/musique",
+
+                icon: Music,
+              },
+
+              {
+                id: "gastronomy",
+
+                title: "Gastronomie",
+
+                description:
+                  "Saveurs et traditions culinaires congolaises.",
+
+                href: "/explorer/gastronomie",
+
+                icon: Utensils,
+              },
+            ],
+          },
+        ],
+      },
+
+      // =====================================================
+      // COLUMN 4 — PATRIMOINE & NATURE
+      // =====================================================
+      {
+        id: "heritage-discovery",
+
+        sections: [
+          {
+            id: "heritage",
+
+            title: "Patrimoine & Nature",
+
+            items: [
+              {
+                id: "heritage",
+
+                title: "Patrimoine",
+
+                description:
+                  "Les trésors matériels et immatériels de la RDC.",
+
+                href: "/explorer/patrimoine",
+
+                icon: Landmark,
+              },
+
+              {
+                id: "cultures",
+
+                title: "Cultures",
+
+                description:
+                  "La diversité culturelle et notre identité.",
+
+                href: "/explorer/cultures",
+
+                icon: Globe2,
+              },
+
+              {
+                id: "arts",
+
+                title: "Arts",
+
+                description:
+                  "Les formes artistiques qui racontent notre histoire.",
+
+                href: "/explorer/arts",
+
+                icon: Palette,
+              },
+
+              {
+                id: "nature",
+
+                title: "Nature",
+
+                description:
+                  "Biodiversité et richesses naturelles du Congo.",
+
+                href: "/explorer/nature",
+
+                icon: Leaf,
+              },
+            ],
+          },
+        ],
+      },
+    ],
   },
 };

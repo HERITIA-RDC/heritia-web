@@ -34,6 +34,7 @@ import { Grid } from "@/shared/components/layout/Grid";
 import { Checkbox } from "@/shared/components/ui/Checkbox";
 import { Textarea } from "@/shared/components/ui/Textarea/Textarea";
 import { Navbar } from "@/shared/components/navigation/Navbar/Navbar";
+import { Footer } from "@/shared/components/navigation/Footer";
 
 
 export default function Playground() {
@@ -974,6 +975,7 @@ export default function Playground() {
 />
 
       </Container>
-    </Section></>
+      
+    </Section><Footer /></>
   );
 }

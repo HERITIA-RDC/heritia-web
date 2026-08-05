@@ -114,9 +114,5 @@ export const chronologyMenu: NavbarMenuConfig = {
       },
     ],
 
-    footer: {
-      label: "Voir toute la chronologie",
-      href: "/chronology",
-    },
   },
 };

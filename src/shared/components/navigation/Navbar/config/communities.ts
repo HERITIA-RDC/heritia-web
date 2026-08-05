@@ -104,9 +104,5 @@ export const communitiesMenu: NavbarMenuConfig = {
     },
   ],
 
-    footer: {
-      label: "Voir toutes les communautés",
-      href: "/communities",
-    },
   },
 };

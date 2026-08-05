@@ -1,11 +1,11 @@
 import { Search as SearchIcon } from "lucide-react";
 
 import { Input } from "@/shared/components/ui/Input";
-
 import { cn } from "@/shared/utils/cn";
 
-interface SearchProps {
+import { useNavbar } from "../use-navbar";
 
+interface SearchProps {
   placeholder?: string;
 
   shortcut?: string;
@@ -19,56 +19,105 @@ interface SearchProps {
 
 /**
  * Barre de recherche officielle de la Navbar HERITIA.
+ *
+ * Desktop / Laptop / Tablet
+ *
+ * La barre ouvre le SearchOverlay global.
  */
 export function Search({
-
   placeholder = "Rechercher...",
-
   shortcut = "⌘K",
-
   className,
-
   onClick,
-
   onFocus,
 }: SearchProps) {
+  const { setSearchOpen } = useNavbar();
+
+  function openSearch() {
+    setSearchOpen(true);
+
+    onClick?.();
+  }
+
+  function handleFocus() {
+    setSearchOpen(true);
+
+    onFocus?.();
+  }
 
   return (
+    <div
+      className={cn(
+        `
+        relative
 
-    <div className={cn("relative w-full max-w-md", className)}>
+        w-full
+        max-w-55
+        xl:max-w-57.5
+        2xl:max-w-xs
 
+        shrink-0
+        `,
+        className,
+      )}
+    >
       <Input
         readOnly
         rounded="pill"
         placeholder={placeholder}
-        leftIcon={<SearchIcon size={18} />}
-        onClick={onClick}
-        onFocus={onFocus}
-        className="cursor-pointer pr-14"
+        leftIcon={
+          <SearchIcon
+            size={17}
+          />
+        }
+        onClick={openSearch}
+        onFocus={handleFocus}
+        aria-label="Ouvrir la recherche HERITIA"
+        className="
+          cursor-pointer
+
+          pr-12
+
+          text-sm
+
+          transition-all
+          duration-200
+
+          hover:border-emerald-300
+          hover:bg-emerald-50/30
+
+          focus:border-emerald-500
+        "
       />
 
       <kbd
         className="
           pointer-events-none
+
           absolute
-          right-4
+          right-3
           top-1/2
+
           -translate-y-1/2
+
           rounded-md
+
           border
           border-slate-200
+
           bg-slate-50
-          px-2
+
+          px-1.5
           py-0.5
-          text-xs
+
+          text-[10px]
           font-medium
+
           text-slate-500
         "
       >
         {shortcut}
       </kbd>
-
     </div>
-
   );
 }

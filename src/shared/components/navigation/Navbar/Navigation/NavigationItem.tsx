@@ -1,29 +1,34 @@
 import { NavigationDropdown } from "./NavigationDropdown";
 import { NavigationLink } from "./NavigationLink";
 
-import type { NavbarNavigationItem } from "../navbar.types";
+import type { NavbarMenuConfig } from "../config/config.types";
 
 interface NavigationItemProps {
-  item: NavbarNavigationItem;
+  item: NavbarMenuConfig;
 
   active?: boolean;
+
+  className?: string;
+
+  onClick?: () => void;
 }
 
 /**
- * Élément de navigation.
- *
- * Choisit automatiquement entre un lien simple
- * ou un déclencheur de MegaMenu.
+ * Décide automatiquement si un élément
+ * est un simple lien ou un MegaMenu.
  */
 export function NavigationItem({
   item,
   active = false,
+  className,
+  onClick,
 }: NavigationItemProps) {
   if (item.megaMenu) {
     return (
       <NavigationDropdown
         item={item}
-        active={active}
+        className={className}
+        onClick={onClick}
       />
     );
   }
@@ -32,6 +37,8 @@ export function NavigationItem({
     <NavigationLink
       item={item}
       active={active}
+      className={className}
+      onClick={onClick}
     />
   );
 }

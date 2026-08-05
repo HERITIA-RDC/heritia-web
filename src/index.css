@@ -214,3 +214,24 @@ body {
   html {
     @apply font-sans;}}
 
+.guardian-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.35) transparent;
+}
+
+.guardian-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.guardian-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.guardian-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.3);
+  border-radius: 9999px;
+}
+
+.guardian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
