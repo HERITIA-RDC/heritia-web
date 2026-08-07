@@ -35,9 +35,55 @@ import { Checkbox } from "@/shared/components/ui/Checkbox";
 import { Textarea } from "@/shared/components/ui/Textarea/Textarea";
 import { Navbar } from "@/shared/components/navigation/Navbar/Navbar";
 import { Footer } from "@/shared/components/navigation/Footer";
+import { WeeklyTreasure, type WeeklyTreasureData } from "@/shared/components/WeeklyTreasure/WeeklyTreasure";
+import royaumeKongoImage from "@/assets/images/royaume-kongo.jpg";
+import { EmptyState, SearchEmptyState } from "@/shared/components/feedback/EmptyState/EmptyState";
+import { useState } from "react";
+import { Loader } from "@/shared/components/feedback/Loader/Loader";
+import { Toast } from "@/shared/components/feedback/Toast/Toast";
+import { Timeline, TimelineItem } from "@/shared/components/data-display/Timeline/Timeline";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/shared/components/data-display/Accordion/Accordion";
 
+
+const weeklyTreasure: WeeklyTreasureData = {
+  id: "royaume-kongo",
+
+  title: "Le Royaume Kongo",
+
+  description:
+    "L’un des plus puissants royaumes d’Afrique centrale, qui a joué un rôle majeur dans les échanges et la diplomatie de la région.",
+
+  image: royaumeKongoImage,
+
+  category: {
+    label: "Chronologie",
+  },
+
+  readingTime: "8 min de lecture",
+
+  period: "XIVᵉ siècle",
+
+  summary:
+    "Découvrez l’histoire du Royaume Kongo, son organisation politique, ses échanges commerciaux et son influence sur l’Afrique centrale avant la colonisation.",
+
+  quickInfo: [
+    "Bas-Congo",
+    "XIVᵉ siècle",
+    "8 min de lecture",
+  ],
+
+  href: "/chronologie/royaume-kongo",
+};
 
 export default function Playground() {
+    const [searchQuery, setSearchQuery] = useState("");
+    function handleStart() {
+  console.log("Starting exploration...");
+}
+
+function handleReset() {
+  setSearchQuery("");
+}
   return (
     <>
     <Navbar />
@@ -180,6 +226,22 @@ export default function Playground() {
     </div>
 
   </div>
+
+  <WeeklyTreasure
+        treasure={weeklyTreasure}
+        onDiscover={(treasure) => {
+          console.log(
+            "Découvrir :",
+            treasure.href,
+          );
+        }}
+        onFavorite={(treasure) => {
+          console.log(
+            "Favori :",
+            treasure.id,
+          );
+        }}
+      />
 
   {/* Tailles */}
 
@@ -813,6 +875,23 @@ export default function Playground() {
       ))}
     </Grid>
   </div>
+  <EmptyState
+  title="Aucune expédition pour le moment"
+  description="Votre voyage à travers la mémoire congolaise commence ici."
+  action={{
+    label: "Commencer une expédition",
+    onClick: handleStart,
+  }}
+/>
+<SearchEmptyState
+  query={searchQuery}
+  onReset={handleReset}
+/>
+<EmptyState
+  variant="locked"
+  title="Cette exploration est encore verrouillée"
+  description="Continuez votre voyage pour découvrir ce fragment de notre mémoire."
+/>
 
   {/* Grid avec Grid.Item */}
   <div>
@@ -973,7 +1052,123 @@ export default function Playground() {
   label="Filled"
   variant="filled"
 />
+<Loader />
+<Loader variant="compact" />
+<Loader
+  variant="inline"
+  label="Chargement..."
+/>
+<Loader label="Ouverture des archives…" />
+<Loader label="Préparation de l'expédition…" />
+<Loader label="Révélation du fragment…" />
+<Loader label="Consultation de la mémoire…" />
+<Toast
+  variant="success"
+  title="Fragment découvert"
+  description="Vous venez de découvrir un nouveau chapitre de l'histoire du Royaume Kongo."
+  onClose={() => {}}
+/>
+<Toast
+  variant="info"
+  title="Nouvelle expédition disponible"
+  description="Une nouvelle exploration vient d'être ajoutée à votre parcours."
+  onClose={() => {}}
+/>
+<Toast
+  variant="warning"
+  title="Exploration incomplète"
+  description="Certaines connaissances de cette expédition restent encore à découvrir."
+  onClose={() => {}}
+/>
+<Toast
+  variant="error"
+  title="Impossible de charger la mémoire"
+  description="Une erreur est survenue pendant la récupération des connaissances."
+  onClose={() => {}}
+/>
 
+    <Timeline>
+      <TimelineItem
+        date="1390"
+        category="Origines"
+        title="Naissance du Royaume Kongo"
+        description="
+          Une nouvelle puissance politique
+          commence à prendre forme au cœur
+          de l'Afrique centrale.
+        "
+        status="completed"
+      />
+
+      <TimelineItem
+        date="1482"
+        category="Rencontre"
+        title="Arrivée des Portugais"
+        description="
+          Un nouveau chapitre commence dans
+          l'histoire du royaume.
+        "
+        status="current"
+      />
+
+      <TimelineItem
+        date="XVIe siècle"
+        category="Expansion"
+        title="Le royaume à son apogée"
+        description="
+          Découvrez les territoires, les peuples
+          et les structures qui composent le royaume.
+        "
+        status="upcoming"
+      />
+
+      <TimelineItem
+        date="À découvrir"
+        category="Mémoire"
+        title="La suite de l'histoire"
+        status="locked"
+      />
+    </Timeline>
+
+    <Accordion>
+  <AccordionItem value="kingdom">
+    <AccordionTrigger>
+      Le Royaume Kongo
+    </AccordionTrigger>
+
+    <AccordionContent>
+      Découvrez son organisation politique,
+      ses territoires, ses échanges et son
+      héritage culturel.
+    </AccordionContent>
+  </AccordionItem>
+
+  <AccordionItem value="culture">
+    <AccordionTrigger>
+      Culture et traditions
+    </AccordionTrigger>
+
+    <AccordionContent>
+      Explorez les pratiques culturelles
+      associées aux différents peuples.
+    </AccordionContent>
+  </AccordionItem>
+
+  <AccordionItem
+    value="secret"
+    locked
+  >
+    <AccordionTrigger>
+      Fragment oublié
+    </AccordionTrigger>
+
+    <AccordionContent>
+      Ce fragment sera révélé lorsque
+      certaines conditions d'exploration
+      seront remplies.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
       </Container>
       
     </Section><Footer /></>
