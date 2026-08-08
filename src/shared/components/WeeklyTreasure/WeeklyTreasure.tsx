@@ -97,6 +97,12 @@ export function WeeklyTreasure({
         bg-[#063f32]
 
         shadow-[0_18px_50px_rgba(6,63,50,0.18)]
+         mx-auto
+         w-[90%]
+         max-w-7xl
+
+         lg:w-[82%]
+         xl:w-[80%]
         `,
         className,
       )}
@@ -114,7 +120,7 @@ export function WeeklyTreasure({
 
           lg:grid-cols-[0.95fr_1.15fr_0.72fr]
 
-          min-h-[21rem]
+          min-h-84
         "
       >
         {/* ===================================================
@@ -124,7 +130,7 @@ export function WeeklyTreasure({
         <div
           className="
             relative
-            min-h-[21rem]
+            min-h-84
 
             overflow-hidden
           "
@@ -153,7 +159,7 @@ export function WeeklyTreasure({
               absolute
               inset-0
 
-              bg-gradient-to-t
+              bg-linear-to-t
               from-[#063f32]/45
               via-transparent
               to-transparent
@@ -170,7 +176,7 @@ export function WeeklyTreasure({
 
               w-[48%]
 
-              bg-gradient-to-r
+              bg-linear-to-r
               from-transparent
               via-[#063f32]/55
               to-[#063f32]
