@@ -23,12 +23,45 @@ import {
 import { Alert } from "@/shared/components/feedback/Alert/Alert";
 import { Tabs } from "@/shared/components/data-display/Tabs";
 import { Badge } from "@/shared/components/ui/Badge";
+import { Menu } from "@/shared/components/navigation/Menu";
+import {
+  Breadcrumb,
+} from "@/shared/components/navigation/Breadcrumb";
+const items = [
+  {
+    label: "Explorer",
+    description: "Découvrez le patrimoine",
+    icon: Compass,
+    active: true,
+  },
+  {
+    label: "Chronologie",
+    description: "Voyagez à travers le temps",
+    icon: History,
+  },
+  {
+    label: "Expéditions",
+    description: "Partez à l'aventure",
+    icon: Map,
+  },
+  {
+    label: "Articles",
+    description: "Approfondissez vos connaissances",
+    icon: BookOpen,
+    badge: "Nouveau",
+  },
+];
 import {
   Globe,
   Landmark,
   Users,
   ScrollText,
+  BookOpen,
+  Compass,
+  History,
+  Map,
 } from "lucide-react";
+
 
 import { Grid } from "@/shared/components/layout/Grid";
 import { Checkbox } from "@/shared/components/ui/Checkbox";
@@ -43,6 +76,7 @@ import { Loader } from "@/shared/components/feedback/Loader/Loader";
 import { Toast } from "@/shared/components/feedback/Toast/Toast";
 import { Timeline, TimelineItem } from "@/shared/components/data-display/Timeline/Timeline";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/shared/components/data-display/Accordion/Accordion";
+import { Page } from "@/shared/components/layout/Page/Page";
 
 
 const weeklyTreasure: WeeklyTreasureData = {
@@ -1169,7 +1203,54 @@ function handleReset() {
     </AccordionContent>
   </AccordionItem>
 </Accordion>
+<Menu
+  title="Votre exploration"
+  items={items}
+/>
+<Breadcrumb
+        items={[
+          {
+            label: "Explorer",
+            icon: Compass,
+          },
+          {
+            label: "Chronologie",
+            icon: History,
+          },
+          {
+            label: "Royaume Kongo",
+            current: true,
+          },
+        ]}
+      />
+
       </Container>
+      <Page
+      breadcrumb={
+        <Breadcrumb
+          items={[
+            {
+              label: "Explorer",
+              icon: Compass,
+              current: true,
+            },
+          ]}
+        />
+      }
+      eyebrow="Votre voyage commence ici"
+      title="Explorer le patrimoine"
+      description="
+        Parcourez les peuples, les royaumes,
+        les traditions et les grandes périodes
+        qui ont façonné la mémoire congolaise.
+      "
+    >
+      {/* Contenu de la page */}
+
+      <div>
+        Les cartes d'exploration arrivent ici.
+      </div>
+    </Page>
       
     </Section><Footer /></>
   );
