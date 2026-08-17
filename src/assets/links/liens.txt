@@ -1,0 +1,8 @@
+http://localhost:5173/
+http://localhost:5173/auth
+http://localhost:5173/auth/login
+http://localhost:5173/auth/register
+http://localhost:5173/auth/verify-email
+http://localhost:5173/auth/first-login
+http://localhost:5173/auth/personalization
+http://localhost:5173/auth/account-created
