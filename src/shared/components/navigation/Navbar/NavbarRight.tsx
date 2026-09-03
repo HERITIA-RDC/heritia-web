@@ -3,6 +3,7 @@ import {
   GuardianPanel,
 } from "./Guardian";
 
+import { useNavigate } from "react-router-dom";
 import { MobileNavigation } from "./MobileNavigation";
 import { Notifications } from "./Notifications";
 import { Passport } from "./Passport";
@@ -18,6 +19,7 @@ import { useNavbar } from "./use-navbar";
 import { useAuth } from "@/shared/auth";
 
 export function NavbarRight() {
+
   const {
     guardianOpen,
     setGuardianOpen,
@@ -34,6 +36,12 @@ export function NavbarRight() {
   function handleGuardianClose() {
     setGuardianOpen(false);
   }
+
+   const navigate = useNavigate();
+
+  const handleGetStarted = () => {
+    navigate("/auth");
+  };
 
   return (
     <>
@@ -126,7 +134,7 @@ export function NavbarRight() {
               <UserMenu compact />
             </>
           ) : (
-            <GetStartedButton />
+            <GetStartedButton onClick={handleGetStarted} />
           )}
         </div>
 
@@ -166,7 +174,7 @@ export function NavbarRight() {
               <UserMenu compact />
             </>
           ) : (
-            <GetStartedButton />
+            <GetStartedButton onClick={handleGetStarted} />
           )}
         </div>
 
@@ -216,7 +224,7 @@ export function NavbarRight() {
               <UserMenu compact />
             </>
           ) : (
-            <GetStartedButton />
+            <GetStartedButton onClick={handleGetStarted} />
           )}
         </div>
 
@@ -257,7 +265,7 @@ export function NavbarRight() {
               <UserMenu />
             </>
           ) : (
-            <GetStartedButton />
+            <GetStartedButton onClick={handleGetStarted} />
           )}
         </div>
       </div>
