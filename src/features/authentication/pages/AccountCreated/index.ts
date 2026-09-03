@@ -1,3 +1,1 @@
-export {
-  AccountCreatedPage,
-} from "./AccountCreatedPage";
+export { AccountCreatedPage } from "./AccountCreatedPage";

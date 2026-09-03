@@ -1,53 +1,286 @@
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
   LockKeyhole,
   Mail,
+  UserPlus,
   UserRound,
+  CircleX,
 } from "lucide-react";
 
+
+
 import { Button } from "@/shared/components/ui/Button/Button";
+import { Checkbox } from "@/shared/components/ui/Checkbox/Checkbox";
 import { Input } from "@/shared/components/ui/Input/Input";
 
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
 
+/* =========================================================
+   TYPES
+========================================================= */
+
 interface RegisterPageProps {
   name?: string;
+  firstName?: string;
   email?: string;
+  age?: string;
+  profile?: string;
   password?: string;
+  confirmPassword?: string;
+  acceptedTerms?: boolean;
 
   onNameChange?: (value: string) => void;
+  onFirstNameChange?: (value: string) => void;
   onEmailChange?: (value: string) => void;
+  onAgeChange?: (value: string) => void;
+  onProfileChange?: (value: string) => void;
   onPasswordChange?: (value: string) => void;
+  onConfirmPasswordChange?: (value: string) => void;
+  onAcceptedTermsChange?: (value: boolean) => void;
 
   onSubmit?: () => void;
   onLogin?: () => void;
 
   nameError?: string;
+  firstNameError?: string;
   emailError?: string;
+  ageError?: string;
+  profileError?: string;
   passwordError?: string;
+  confirmPasswordError?: string;
+  termsError?: string;
 
   isLoading?: boolean;
 }
 
+/* =========================================================
+   PROFILE OPTIONS
+========================================================= */
+
+const profileOptions = [
+  {
+    value: "eleve",
+    label: "Élève",
+  },
+  {
+    value: "etudiant",
+    label: "Étudiant(e)",
+  },
+  {
+    value: "enseignant",
+    label: "Enseignant(e) / Professeur",
+  },
+  {
+    value: "chercheur",
+    label: "Chercheur / Historien",
+  },
+  {
+    value: "archeologue",
+    label: "Archéologue",
+  },
+  {
+    value: "professionnel-patrimoine",
+    label: "Professionnel(le) du patrimoine",
+  },
+  {
+    value: "professionnel-culture",
+    label: "Professionnel(le) de la culture",
+  },
+  {
+    value: "passionne",
+    label: "Passionné(e) d'histoire et de culture",
+  },
+  {
+    value: "autre",
+    label: "Autre",
+  },
+];
+
+/* =========================================================
+   PASSWORD STRENGTH
+========================================================= */
+
+function getPasswordStrength(password: string) {
+  if (!password) {
+    return {
+      score: 0,
+      label: "Faible",
+    };
+  }
+
+  let score = 0;
+
+  if (password.length >= 8) score += 1;
+  if (password.length >= 12) score += 1;
+  if (/[a-z]/.test(password)) score += 1;
+  if (/[A-Z]/.test(password)) score += 1;
+  if (/[0-9]/.test(password)) score += 1;
+  if (/[^A-Za-z0-9]/.test(password)) score += 1;
+
+  if (score <= 2) {
+    return {
+      score: 1,
+      label: "Faible",
+    };
+  }
+
+  if (score <= 3) {
+    return {
+      score: 2,
+      label: "Moyen",
+    };
+  }
+
+  if (score <= 5) {
+    return {
+      score: 3,
+      label: "Fort",
+    };
+  }
+
+  return {
+    score: 4,
+    label: "Très fort",
+  };
+}
+
+/* =========================================================
+   COMPONENT
+========================================================= */
+
 export function RegisterPage({
-  name = "",
-  email = "",
-  password = "",
+  name,
+  firstName,
+  email,
+  age,
+  profile,
+  password,
+  confirmPassword,
+  acceptedTerms,
 
   onNameChange,
+  onFirstNameChange,
   onEmailChange,
+  onAgeChange,
+  onProfileChange,
   onPasswordChange,
+  onConfirmPasswordChange,
+  onAcceptedTermsChange,
 
   onSubmit,
   onLogin,
 
   nameError,
+  firstNameError,
   emailError,
+  ageError,
+  profileError,
   passwordError,
+  confirmPasswordError,
+  termsError,
 
   isLoading = false,
 }: RegisterPageProps) {
+  /* =========================================================
+     LOCAL FORM STATE
+  ========================================================= */
+
+  const [localName, setLocalName] = useState("");
+  const [localFirstName, setLocalFirstName] = useState("");
+  const [localEmail, setLocalEmail] = useState("");
+  const [localAge, setLocalAge] = useState("");
+  const [localProfile, setLocalProfile] = useState("");
+  const [localPassword, setLocalPassword] = useState("");
+  const [localConfirmPassword, setLocalConfirmPassword] =
+    useState("");
+  const [localAcceptedTerms, setLocalAcceptedTerms] =
+    useState(false);
+
+  /* =========================================================
+     CURRENT VALUES
+  ========================================================= */
+
+  const currentName = name ?? localName;
+  const currentFirstName = firstName ?? localFirstName;
+  const currentEmail = email ?? localEmail;
+  const currentAge = age ?? localAge;
+  const currentProfile = profile ?? localProfile;
+  const currentPassword = password ?? localPassword;
+  const currentConfirmPassword =
+    confirmPassword ?? localConfirmPassword;
+  const currentAcceptedTerms =
+    acceptedTerms ?? localAcceptedTerms;
+
+  /* =========================================================
+     PASSWORD STRENGTH
+  ========================================================= */
+
+  const passwordStrength = useMemo(
+    () => getPasswordStrength(currentPassword),
+    [currentPassword],
+  );
+
+  /* =========================================================
+     HANDLERS
+  ========================================================= */
+
+  function handleNameChange(value: string) {
+    setLocalName(value);
+    onNameChange?.(value);
+  }
+
+  function handleFirstNameChange(value: string) {
+    setLocalFirstName(value);
+    onFirstNameChange?.(value);
+  }
+
+  function handleEmailChange(value: string) {
+    setLocalEmail(value);
+    onEmailChange?.(value);
+  }
+
+  function handleAgeChange(value: string) {
+    setLocalAge(value);
+    onAgeChange?.(value);
+  }
+
+  function handleProfileChange(value: string) {
+    setLocalProfile(value);
+    onProfileChange?.(value);
+  }
+
+  function handlePasswordChange(value: string) {
+    setLocalPassword(value);
+    onPasswordChange?.(value);
+  }
+
+  function handleConfirmPasswordChange(value: string) {
+    setLocalConfirmPassword(value);
+    onConfirmPasswordChange?.(value);
+  }
+
+  function handleTermsChange(value: boolean) {
+    setLocalAcceptedTerms(value);
+    onAcceptedTermsChange?.(value);
+  }
+
+  function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+
+    onSubmit?.();
+  }
+
+  /* =========================================================
+     RENDER
+  ========================================================= */
+
   return (
     <AuthLayout>
       <div className="flex min-h-full flex-col">
@@ -69,97 +302,151 @@ export function RegisterPage({
             items-center
             justify-center
             px-4
-            py-10
+            py-8
 
             sm:px-6
-            sm:py-14
+            sm:py-12
+
+            lg:px-8
+            lg:py-14
           "
         >
-          <div className="w-full max-w-md">
+          <div
+            className="
+              w-full
+              max-w-2xl
+
+              sm:rounded-2xl
+              sm:border
+              sm:border-slate-200
+              sm:bg-white
+              sm:p-7
+              sm:shadow-sm
+
+              lg:max-w-3xl
+              lg:p-9
+            "
+          >
 
             {/* =================================================
                 INTRO
             ================================================= */}
 
-            <div className="text-center">
+<div className="text-center">
+  <div
+    className="
+      mx-auto
+      flex
+      h-11
+      w-11
+      items-center
+      justify-center
+      rounded-2xl
+      border
+      border-emerald-200/60
+      bg-emerald-50/70
+      text-emerald-700
+      shadow-sm
+    "
+  >
+    <UserPlus
+      className="h-5 w-5"
+      strokeWidth={1.8}
+    />
+  </div>
 
-              <div
-                className="
-                  mx-auto
-                  flex
-                  h-11
-                  w-11
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-emerald-50
-                  text-emerald-700
-                "
-              >
-                <UserRound className="h-5 w-5" />
-              </div>
+  <h1
+    className="
+      mt-5
+      text-2xl
+      font-bold
+      tracking-tight
+      text-slate-950
 
-              <h1
-                className="
-                  mt-5
-                  text-2xl
-                  font-bold
-                  tracking-tight
-                  text-slate-950
+      sm:text-3xl
+    "
+  >
+    Créez votre compte
+  </h1>
 
-                  sm:text-3xl
-                "
-              >
-                Créez votre compte
-              </h1>
-
-              <p
-                className="
-                  mx-auto
-                  mt-2
-                  max-w-sm
-                  text-sm
-                  leading-6
-                  text-slate-500
-                "
-              >
-                Rejoignez HERITIA et commencez votre
-                voyage à travers l'histoire et le
-                patrimoine de la République
-                Démocratique du Congo.
-              </p>
-            </div>
-
+  <p
+    className="
+      mx-auto
+      mt-2
+      max-w-sm
+      text-sm
+      leading-6
+      text-slate-500
+    "
+  >
+    Rejoignez HERITIA et commencez votre
+    voyage à travers l'histoire et le
+    patrimoine de la République
+    Démocratique du Congo.
+  </p>
+</div>
             {/* =================================================
                 FORM
             ================================================= */}
 
             <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                onSubmit?.();
-              }}
-              className="mt-8 space-y-5"
+              onSubmit={handleSubmit}
+              className="
+                mt-8
+                space-y-5
+              "
             >
 
               {/* =================================================
-                  NAME
+                  IDENTITY
               ================================================= */}
 
-              <Input
-                label="Nom complet"
-                type="text"
-                value={name}
-                placeholder="Votre nom complet"
-                onChange={(event) =>
-                  onNameChange?.(event.target.value)
-                }
-                error={nameError}
-                leftIcon={
-                  <UserRound className="h-4 w-4" />
-                }
-                required
-              />
+              <div
+                className="
+                  grid
+                  grid-cols-1
+                  gap-5
+
+                  sm:grid-cols-2
+                "
+              >
+
+                {/* NOM */}
+
+                <Input
+                  label="Nom"
+                  type="text"
+                  value={currentName}
+                  placeholder="Votre nom"
+                  onChange={(event) =>
+                    handleNameChange(
+                      event.target.value,
+                    )
+                  }
+                  error={nameError}
+                  leftIcon={
+                    <UserRound className="h-4 w-4" />
+                  }
+                />
+
+                {/* PRÉNOM */}
+
+                <Input
+                  label="Prénom"
+                  type="text"
+                  value={currentFirstName}
+                  placeholder="Votre prénom"
+                  onChange={(event) =>
+                    handleFirstNameChange(
+                      event.target.value,
+                    )
+                  }
+                  error={firstNameError}
+                  leftIcon={
+                    <UserRound className="h-4 w-4" />
+                  }
+                />
+              </div>
 
               {/* =================================================
                   EMAIL
@@ -168,55 +455,413 @@ export function RegisterPage({
               <Input
                 label="Adresse e-mail"
                 type="email"
-                value={email}
+                value={currentEmail}
                 placeholder="vous@exemple.com"
                 onChange={(event) =>
-                  onEmailChange?.(event.target.value)
+                  handleEmailChange(
+                    event.target.value,
+                  )
                 }
                 error={emailError}
                 leftIcon={
                   <Mail className="h-4 w-4" />
                 }
-                required
               />
+
+              {/* =================================================
+                  AGE + PROFILE
+              ================================================= */}
+
+              <div
+                className="
+                  grid
+                  grid-cols-1
+                  gap-5
+
+                  sm:grid-cols-[140px_1fr]
+                "
+              >
+
+                {/* AGE */}
+
+                <Input
+                  label="Âge"
+                  type="number"
+                  min={5}
+                  max={120}
+                  value={currentAge}
+                  placeholder="Âge"
+                  onChange={(event) =>
+                    handleAgeChange(
+                      event.target.value,
+                    )
+                  }
+                  error={ageError}
+                  leftIcon={
+                    <CalendarDays className="h-4 w-4" />
+                  }
+                />
+
+                {/* PROFILE */}
+
+                <div className="space-y-2">
+                  <label
+                    htmlFor="heritia-profile"
+                    className="
+                      block
+                      text-sm
+                      font-medium
+                      text-slate-900
+                    "
+                  >
+                    Votre profil
+                  </label>
+
+                  <div className="relative">
+                    <div
+                      className="
+                        pointer-events-none
+                        absolute
+                        inset-y-0
+                        left-4
+                        z-10
+                        flex
+                        items-center
+                        text-slate-500
+                      "
+                    >
+                      <BriefcaseBusiness className="h-4 w-4" />
+                    </div>
+
+                    <select
+                      id="heritia-profile"
+                      value={currentProfile}
+                      onChange={(event) =>
+                        handleProfileChange(
+                          event.target.value,
+                        )
+                      }
+                      className="
+                        h-11
+                        w-full
+                        appearance-none
+                        rounded-xl
+                        border
+                        border-slate-200
+                        bg-white
+                        pl-11
+                        pr-10
+                        text-sm
+                        text-slate-700
+                        outline-none
+                        transition-all
+                        duration-200
+
+                        focus:border-emerald-600
+                        focus:ring-2
+                        focus:ring-emerald-600/15
+
+                        data-placeholder:text-slate-400
+                      "
+                    >
+                      <option value="">
+                        Sélectionnez votre profil
+                      </option>
+
+                      {profileOptions.map(
+                        (option) => (
+                          <option
+                            key={option.value}
+                            value={option.value}
+                          >
+                            {option.label}
+                          </option>
+                        ),
+                      )}
+                    </select>
+
+                    {/* SELECT ARROW */}
+
+                    <div
+                      className="
+                        pointer-events-none
+                        absolute
+                        inset-y-0
+                        right-4
+                        flex
+                        items-center
+                        text-slate-400
+                      "
+                    >
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        className="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 7.5L10 12.5L15 7.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  {profileError && (
+                    <p
+                      className="
+                        text-sm
+                        text-red-500
+                      "
+                    >
+                      {profileError}
+                    </p>
+                  )}
+                </div>
+              </div>
 
               {/* =================================================
                   PASSWORD
               ================================================= */}
 
+              <div>
+                <Input
+                  label="Mot de passe"
+                  type="password"
+                  value={currentPassword}
+                  placeholder="Créez votre mot de passe"
+                  onChange={(event) =>
+                    handlePasswordChange(
+                      event.target.value,
+                    )
+                  }
+                  error={passwordError}
+                  leftIcon={
+                    <LockKeyhole className="h-4 w-4" />
+                  }
+                  showPasswordToggle
+                />
+
+                {/* PASSWORD STRENGTH */}
+
+                <div className="mt-3">
+
+                  <div
+                    className="
+                      flex
+                      items-center
+                      justify-between
+                      gap-4
+                    "
+                  >
+                    <span
+                      className="
+                        text-[11px]
+                        font-medium
+                        text-slate-500
+                      "
+                    >
+                      Niveau de sécurité
+                    </span>
+
+                    <span
+                      className="
+                        text-[11px]
+                        font-semibold
+                        text-slate-600
+                      "
+                    >
+                      {passwordStrength.label}
+                    </span>
+                  </div>
+
+                  <div className="mt-2 flex gap-1.5">
+                    {[1, 2, 3, 4].map(
+                      (level) => {
+                        const active =
+                          passwordStrength.score >=
+                          level;
+
+                        let color =
+                          "bg-slate-200";
+
+                        if (active) {
+                          if (level === 1) {
+                            color =
+                              "bg-red-500";
+                          } else if (
+                            level === 2
+                          ) {
+                            color =
+                              "bg-amber-500";
+                          } else if (
+                            level === 3
+                          ) {
+                            color =
+                              "bg-lime-500";
+                          } else {
+                            color =
+                              "bg-emerald-700";
+                          }
+                        }
+
+                        return (
+                          <div
+                            key={level}
+                            className={`
+                              h-1.5
+                              flex-1
+                              rounded-full
+                              transition-all
+                              duration-300
+                              ${color}
+                            `}
+                          />
+                        );
+                      },
+                    )}
+                  </div>
+
+                  <p
+                    className="
+                      mt-2
+                      text-[11px]
+                      leading-5
+                      text-slate-400
+                    "
+                  >
+                    Utilisez au moins 8 caractères,
+                    avec des majuscules, minuscules,
+                    chiffres et caractères spéciaux.
+                  </p>
+                </div>
+              </div>
+
+              {/* =================================================
+                  CONFIRM PASSWORD
+              ================================================= */}
+
               <Input
-                label="Mot de passe"
+                label="Confirmer le mot de passe"
                 type="password"
-                value={password}
-                placeholder="Créez votre mot de passe"
+                value={currentConfirmPassword}
+                placeholder="Confirmez votre mot de passe"
                 onChange={(event) =>
-                  onPasswordChange?.(
+                  handleConfirmPasswordChange(
                     event.target.value,
                   )
                 }
-                error={passwordError}
+                error={confirmPasswordError}
                 leftIcon={
                   <LockKeyhole className="h-4 w-4" />
                 }
                 showPasswordToggle
-                required
               />
 
               {/* =================================================
-                  PASSWORD INFORMATION
+    PASSWORD MATCH
+================================================= */}
+
+{currentConfirmPassword && (
+  <>
+    {currentPassword === currentConfirmPassword ? (
+      <div
+        className="
+          -mt-2
+          flex
+          items-center
+          gap-2
+          text-xs
+          font-medium
+          text-emerald-700
+        "
+      >
+        <CheckCircle2 className="h-3.5 w-3.5" />
+
+        <span>
+          Les mots de passe correspondent.
+        </span>
+      </div>
+    ) : (
+      <div
+        className="
+          -mt-2
+          flex
+          items-center
+          gap-2
+          text-xs
+          font-medium
+          text-red-600
+        "
+      >
+        <CircleX className="h-3.5 w-3.5" />
+
+        <span>
+          Les mots de passe ne correspondent pas.
+        </span>
+      </div>
+    )}
+  </>
+)}
+
+              {/* =================================================
+                  TERMS
               ================================================= */}
 
-              <p
-                className="
-                  -mt-2
-                  text-xs
-                  leading-5
-                  text-slate-400
-                "
-              >
-                Choisissez un mot de passe suffisamment
-                sécurisé pour protéger votre compte.
-              </p>
+              <div className="pt-1">
+
+                <Checkbox
+                  id="register-terms"
+                  checked={currentAcceptedTerms}
+                  onCheckedChange={(checked) =>
+                    handleTermsChange(
+                      checked === true,
+                    )
+                  }
+                  variant="success"
+                  size="sm"
+                  label={
+                    <span
+                      className="
+                        text-xs
+                        leading-5
+                        text-slate-600
+                      "
+                    >
+                      J'accepte les{" "}
+                      <button
+                        type="button"
+                        className="
+                          font-medium
+                          text-emerald-700
+                          hover:text-emerald-900
+                          hover:underline
+                        "
+                      >
+                        Conditions d'utilisation
+                      </button>{" "}
+                      et la{" "}
+                      <button
+                        type="button"
+                        className="
+                          font-medium
+                          text-emerald-700
+                          hover:text-emerald-900
+                          hover:underline
+                        "
+                      >
+                        Politique de confidentialité
+                      </button>
+                      .
+                    </span>
+                  }
+                  error={termsError}
+                />
+
+              </div>
 
               {/* =================================================
                   SUBMIT
@@ -274,24 +919,39 @@ export function RegisterPage({
             </p>
 
             {/* =================================================
-                PRIVACY
+                PRIVACY / TRUST
             ================================================= */}
 
-            <p
+            <div
               className="
                 mx-auto
                 mt-6
-                max-w-sm
+                flex
+                max-w-lg
+                items-center
+                justify-center
+                gap-2
                 text-center
                 text-[11px]
                 leading-5
                 text-slate-400
               "
             >
-              En créant votre compte, vous acceptez
-              les conditions d'utilisation et la
-              politique de confidentialité de HERITIA.
-            </p>
+              <LockKeyhole
+                className="
+                  h-3.5
+                  w-3.5
+                  shrink-0
+                "
+              />
+
+              <span>
+                Vos informations sont protégées et
+                utilisées uniquement pour améliorer
+                votre expérience sur HERITIA.
+              </span>
+            </div>
+
           </div>
         </main>
       </div>

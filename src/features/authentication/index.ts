@@ -5,30 +5,20 @@ export { VerifyEmailPage } from "./pages/VerifyEmail/VerifyEmailPage";
 export { FirstLoginPage } from "./pages/FirstLogin/FirstLoginPage";
 export { PersonalizationPage } from "./pages/Personalization/PersonalizationPage";
 export { AccountCreatedPage } from "./pages/AccountCreated/AccountCreatedPage";
-
-    export type {
-  AuthContextValue,
-  AuthFeedback,
-  AuthFeedbackType,
-  AuthProgress,
-  AuthState,
-  AuthStatus,
-  AuthStep,
-  AuthUser,
-  AccountCreationState,
-  FirstLoginData,
-  ForgotPasswordData,
-  InterestId,
-  LoginCredentials,
-  LoginResult,
-  PasswordStrength,
-  PasswordStrengthLevel,
-  PersonalizationData,
-  PersonalizationResult,
-  ProvinceId,
-  RegisterData,
-  RegisterResult,
-  ResetPasswordData,
-  VerifyEmailData,
-  VerifyEmailResult,
-} from "./types";
+export { AuthHeader } from "./components/AuthHeader";
+export { AuthLayout } from "./components/AuthLayout";
+export { InterestSelector } from "./components/InterestSelector";
+export { AuthButton } from "./components/AuthButton";
+export { AuthFeedback } from "./components/AuthFeedback";
+export { AuthInput } from "./components/AuthInput";
+export { AuthProgress } from "./components/AuthProgress";
+export { PasswordInput } from "./components/PasswordInput";
+export { PasswordStrength, calculatePasswordStrength } from "./components/PasswordStrength";
+export { SocialLogin } from "./components/SocialLogin";
+export { AuthProvider, useAuth } from "./hooks/useAuth";
+export { usePasswordStrength } from "./hooks/usePasswordStrength";
+export type { AuthAdapter } from "./hooks/useAuth";
+export * from "./types";
+export * from "./data/auth-content";
+export * from "./data/interests";
+export * from "./data/provinces";

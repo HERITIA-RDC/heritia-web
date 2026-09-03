@@ -3,15 +3,15 @@ import {
   ArrowRight,
   LockKeyhole,
   Mail,
+  UserRoundKey,
 } from "lucide-react";
 
 import { Button } from "@/shared/components/ui/Button/Button";
+import { Checkbox } from "@/shared/components/ui/Checkbox/Checkbox";
 import { Input } from "@/shared/components/ui/Input/Input";
 
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
-
-import heritiaLogo from "@/assets/images/logo-Herita-blanc.ico";
 
 interface LoginPageProps {
   email?: string;
@@ -23,6 +23,9 @@ interface LoginPageProps {
   onSubmit?: () => void;
   onRegister?: () => void;
   onForgotPassword?: () => void;
+
+  onGoogleLogin?: () => void;
+  onAppleLogin?: () => void;
 
   emailError?: string;
   passwordError?: string;
@@ -41,6 +44,9 @@ export function LoginPage({
   onRegister,
   onForgotPassword,
 
+  onGoogleLogin,
+  onAppleLogin,
+
   emailError,
   passwordError,
 
@@ -53,27 +59,27 @@ export function LoginPage({
   const [localEmail, setLocalEmail] = useState("");
   const [localPassword, setLocalPassword] = useState("");
 
+  const [rememberMe, setRememberMe] =
+    useState<boolean>(false);
+
   /*
-   * If a parent provides email/password, we use them.
-   * Otherwise, the page manages its own state.
+   * If the parent provides a value, use it.
+   * Otherwise, use the local state.
    */
   const currentEmail = email ?? localEmail;
-  const currentPassword = password ?? localPassword;
+  const currentPassword =
+    password ?? localPassword;
 
   /* =========================================================
      HANDLERS
   ========================================================= */
 
-  function handleEmailChange(
-    value: string,
-  ) {
+  function handleEmailChange(value: string) {
     setLocalEmail(value);
     onEmailChange?.(value);
   }
 
-  function handlePasswordChange(
-    value: string,
-  ) {
+  function handlePasswordChange(value: string) {
     setLocalPassword(value);
     onPasswordChange?.(value);
   }
@@ -84,6 +90,12 @@ export function LoginPage({
     event.preventDefault();
 
     onSubmit?.();
+  }
+
+  function handleRememberMeChange(
+    checked: boolean | "indeterminate",
+  ) {
+    setRememberMe(checked === true);
   }
 
   return (
@@ -107,13 +119,36 @@ export function LoginPage({
             items-center
             justify-center
             px-4
-            py-10
+            py-8
 
             sm:px-6
-            sm:py-14
+            sm:py-12
+
+            lg:px-8
+            lg:py-16
           "
         >
-          <div className="w-full max-w-md">
+
+          {/* ===================================================
+              LOGIN CARD
+          =================================================== */}
+
+          <div
+            className="
+              w-full
+              max-w-md
+
+              sm:rounded-2xl
+              sm:border
+              sm:border-slate-200/80
+              sm:bg-white
+              sm:p-8
+              sm:shadow-[0_12px_40px_rgba(15,23,42,0.06)]
+
+              lg:max-w-lg
+              lg:p-9
+            "
+          >
 
             {/* =================================================
                 INTRO
@@ -121,7 +156,9 @@ export function LoginPage({
 
             <div className="text-center">
 
-              {/* Login icon */}
+              {/* =================================================
+                  LOGIN ICON
+              ================================================= */}
 
               <div
                 className="
@@ -132,14 +169,22 @@ export function LoginPage({
                   items-center
                   justify-center
                   rounded-2xl
-                  bg-emerald-50
+                  border
+                  border-emerald-200/60
+                  bg-emerald-50/70
                   text-emerald-700
+                  shadow-sm
                 "
               >
-                <LockKeyhole className="h-5 w-5" />
+                <UserRoundKey
+                  className="h-5 w-5"
+                  strokeWidth={1.8}
+                />
               </div>
 
-              {/* Title */}
+              {/* =================================================
+                  TITLE
+              ================================================= */}
 
               <h1
                 className="
@@ -152,25 +197,24 @@ export function LoginPage({
                   sm:text-3xl
                 "
               >
-                Heureux de vous revoir
+                Connexion
               </h1>
 
-              {/* Description */}
+              {/* =================================================
+                  SUBTITLE
+              ================================================= */}
 
               <p
                 className="
-                  mx-auto
-                  mt-2
-                  max-w-sm
+                  mt-1.5
                   text-sm
                   leading-6
                   text-slate-500
                 "
               >
-                Connectez-vous à votre compte HERITIA
-                pour continuer votre exploration de
-                notre mémoire collective.
+                Bon retour parmi nous !
               </p>
+
             </div>
 
             {/* =================================================
@@ -180,7 +224,7 @@ export function LoginPage({
             <form
               onSubmit={handleSubmit}
               className="
-                mt-8
+                mt-7
                 space-y-5
               "
             >
@@ -193,7 +237,7 @@ export function LoginPage({
                 label="Adresse e-mail"
                 type="email"
                 value={currentEmail}
-                placeholder="vous@exemple.com"
+                placeholder="Entrez votre adresse e-mail"
                 onChange={(event) =>
                   handleEmailChange(
                     event.target.value,
@@ -209,55 +253,88 @@ export function LoginPage({
                   PASSWORD
               ================================================= */}
 
-              <div>
+              <Input
+                label="Mot de passe"
+                type="password"
+                value={currentPassword}
+                placeholder="Entrez votre mot de passe"
+                onChange={(event) =>
+                  handlePasswordChange(
+                    event.target.value,
+                  )
+                }
+                error={passwordError}
+                leftIcon={
+                  <LockKeyhole className="h-4 w-4" />
+                }
+                showPasswordToggle
+              />
 
-                <div
+              {/* =================================================
+                  REMEMBER ME + FORGOT PASSWORD
+              ================================================= */}
+
+              <div
+                className="
+                  flex
+                  w-full
+                  items-center
+                  justify-between
+                  gap-3
+                "
+              >
+
+                {/* Remember me */}
+
+                <Checkbox
+                  id="remember-me"
+                  checked={rememberMe}
+                  onCheckedChange={
+                    handleRememberMeChange
+                  }
+                  label="Se souvenir de moi"
+                  size="sm"
                   className="
-                    mb-2
-                    flex
-                    items-center
-                    justify-end
+                    shrink-0
+                    rounded-[5px]
+                    border-emerald-700/35
+                    bg-white
+                    text-emerald-700
+
+                    data-[state=checked]:border-emerald-700/50
+                    data-[state=checked]:bg-white
+                    data-[state=checked]:text-emerald-700
+
+                    focus-visible:ring-emerald-600/40
+                  "
+                />
+
+                {/* Forgot password */}
+
+                <button
+                  type="button"
+                  onClick={onForgotPassword}
+                  className="
+                    shrink-0
+                    text-[11px]
+                    font-medium
+                    text-emerald-700
+                    transition-colors
+
+                    hover:text-emerald-900
+                    hover:underline
+                    hover:underline-offset-4
+
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-emerald-600
+                    focus-visible:ring-offset-2
+
+                    sm:text-xs
                   "
                 >
-                  <button
-                    type="button"
-                    onClick={onForgotPassword}
-                    className="
-                      text-xs
-                      font-medium
-                      text-emerald-700
-                      transition-colors
-
-                      hover:text-emerald-900
-                      hover:underline
-                      hover:underline-offset-4
-
-                      focus-visible:outline-none
-                      focus-visible:ring-2
-                      focus-visible:ring-emerald-600
-                      focus-visible:ring-offset-2
-                    "
-                  >
-                    Mot de passe oublié ?
-                  </button>
-                </div>
-
-                <Input
-                  label="Mot de passe"
-                  type="password"
-                  value={currentPassword}
-                  placeholder="Votre mot de passe"
-                  onChange={(event) =>
-                    handlePasswordChange(
-                      event.target.value,
-                    )
-                  }
-                  error={passwordError}
-                  leftIcon={
-                    <LockKeyhole className="h-4 w-4" />
-                  }
-                  showPasswordToggle
-                />
+                  Mot de passe oublié ?
+                </button>
 
               </div>
 
@@ -278,7 +355,139 @@ export function LoginPage({
                   <ArrowRight className="h-4 w-4" />
                 )}
               </Button>
+
             </form>
+
+            {/* =================================================
+                SOCIAL DIVIDER
+            ================================================= */}
+
+            <div
+              className="
+                my-6
+                flex
+                items-center
+                gap-3
+              "
+            >
+
+              <div className="h-px flex-1 bg-slate-200" />
+
+              <span
+                className="
+                  shrink-0
+                  text-[11px]
+                  font-medium
+                  text-slate-400
+                "
+              >
+                ou continuer avec
+              </span>
+
+              <div className="h-px flex-1 bg-slate-200" />
+
+            </div>
+
+            {/* =================================================
+                SOCIAL LOGIN
+            ================================================= */}
+
+            <div
+              className="
+                flex
+                w-full
+                flex-col
+                gap-2.5
+              "
+            >
+
+              {/* =================================================
+                  GOOGLE
+              ================================================= */}
+
+              <button
+                type="button"
+                onClick={onGoogleLogin}
+                className="
+                  inline-flex
+                  h-10
+                  w-full
+                  items-center
+                  justify-center
+                  gap-2.5
+                  rounded-lg
+                  border
+                  border-slate-200
+                  bg-white
+                  px-4
+                  text-sm
+                  font-medium
+                  text-slate-700
+                  transition-all
+                  duration-200
+
+                  hover:-translate-y-0.5
+                  hover:border-slate-300
+                  hover:bg-slate-50
+                  hover:shadow
+
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-emerald-600
+                  focus-visible:ring-offset-2
+                "
+              >
+                <GoogleIcon />
+
+                <span>
+                  Continuer avec Google
+                </span>
+              </button>
+
+              {/* =================================================
+                  APPLE
+              ================================================= */}
+
+              <button
+                type="button"
+                onClick={onAppleLogin}
+                className="
+                  inline-flex
+                  h-10
+                  w-full
+                  items-center
+                  justify-center
+                  gap-2.5
+                  rounded-lg
+                  border
+                  border-slate-200
+                  bg-white
+                  px-4
+                  text-sm
+                  font-medium
+                  text-slate-700
+                  transition-all
+                  duration-200
+
+                  hover:-translate-y-0.5
+                  hover:border-slate-300
+                  hover:bg-slate-50
+                  hover:shadow
+
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-emerald-600
+                  focus-visible:ring-offset-2
+                "
+              >
+                <AppleIcon />
+
+                <span>
+                  Continuer avec Apple
+                </span>
+              </button>
+
+            </div>
 
             {/* =================================================
                 REGISTER
@@ -292,7 +501,7 @@ export function LoginPage({
                 text-slate-500
               "
             >
-              Vous n'avez pas encore de compte ?{" "}
+              Pas encore de compte ?{" "}
 
               <button
                 type="button"
@@ -323,7 +532,7 @@ export function LoginPage({
             <div
               className="
                 mx-auto
-                mt-7
+                mt-6
                 flex
                 max-w-sm
                 items-center
@@ -354,5 +563,55 @@ export function LoginPage({
         </main>
       </div>
     </AuthLayout>
+  );
+}
+
+/* =============================================================
+   GOOGLE ICON
+============================================================= */
+
+function GoogleIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0"
+    >
+      <path
+        fill="#4285F4"
+        d="M21.35 12.27c0-.71-.06-1.39-.18-2.05H12v3.88h5.24a4.48 4.48 0 0 1-1.94 2.94v2.45h3.14c1.84-1.69 2.91-4.18 2.91-7.22Z"
+      />
+
+      <path
+        fill="#34A853"
+        d="M12 21.75c2.63 0 4.84-.87 6.45-2.36l-3.14-2.45c-.87.58-1.98.92-3.31.92-2.54 0-4.69-1.72-5.46-4.03H3.3v2.53A9.75 9.75 0 0 0 12 21.75Z"
+      />
+
+      <path
+        fill="#FBBC05"
+        d="M6.54 13.83A5.86 5.86 0 0 1 6.23 12c0-.64.11-1.26.31-1.83V7.64H3.3A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.05 1.05 4.36l3.24-2.53Z"
+      />
+
+      <path
+        fill="#EA4335"
+        d="M12 6.14c1.43 0 2.72.49 3.73 1.45l2.8-2.8C16.84 3.22 14.63 2.25 12 2.25A9.75 9.75 0 0 0 3.3 7.64l3.24 2.53c.77-2.31 2.92-4.03 5.46-4.03Z"
+      />
+    </svg>
+  );
+}
+
+/* =============================================================
+   APPLE ICON
+============================================================= */
+
+function AppleIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0 fill-current"
+    >
+      <path d="M16.77 12.8c.02 2.1 1.84 2.8 1.86 2.81-.02.05-.29.99-.96 1.96-.58.84-1.18 1.67-2.13 1.69-.93.02-1.23-.55-2.3-.55-1.08 0-1.41.53-2.3.57-.92.03-1.62-.91-2.2-1.75-1.2-1.72-2.11-4.86-.88-6.99.61-1.06 1.71-1.73 2.9-1.75.91-.02 1.77.61 2.3.61.53 0 1.53-.76 2.58-.65.44.02 1.67.18 2.46 1.34-.06.04-1.47.86-1.45 2.71ZM15.08 7.68c.48-.58.81-1.39.72-2.2-.7.03-1.54.47-2.04 1.05-.45.52-.84 1.35-.73 2.14.78.06 1.57-.4 2.05-.99Z" />
+    </svg>
   );
 }

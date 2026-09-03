@@ -3,9 +3,9 @@ import {
   ArrowRight,
   MailCheck,
 } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { Button } from "@/shared/components/ui/Button/Button";
-import { Input } from "@/shared/components/ui/Input/Input";
 
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
@@ -41,6 +41,189 @@ export function VerifyEmailPage({
   isLoading = false,
   isResending = false,
 }: VerifyEmailPageProps) {
+  /* =========================================================
+     OTP CONFIGURATION
+  ========================================================= */
+
+  const OTP_LENGTH = 6;
+
+  const inputRefs = useRef<
+    Array<HTMLInputElement | null>
+  >([]);
+
+  /*
+   * Keep exactly six positions.
+   * This makes the visual state predictable even when
+   * the parent provides an incomplete code.
+   */
+  const digits = Array.from(
+    { length: OTP_LENGTH },
+    (_, index) => code[index] ?? "",
+  );
+
+  /* =========================================================
+     AUTO FOCUS
+  ========================================================= */
+
+  useEffect(() => {
+    inputRefs.current[0]?.focus();
+  }, []);
+
+  /* =========================================================
+     CODE HELPERS
+  ========================================================= */
+
+  function updateCode(
+    index: number,
+    value: string,
+  ) {
+    /*
+     * Only numbers are accepted.
+     */
+    const numericValue = value.replace(/\D/g, "");
+
+    if (!numericValue) {
+      return;
+    }
+
+    /*
+     * When a user pastes or enters multiple digits,
+     * distribute them across the remaining fields.
+     */
+    const nextDigits = [...digits];
+
+    numericValue
+      .slice(0, OTP_LENGTH - index)
+      .split("")
+      .forEach((digit, offset) => {
+        nextDigits[index + offset] = digit;
+      });
+
+    const nextCode = nextDigits.join("");
+
+    onCodeChange?.(nextCode);
+
+    /*
+     * Move focus to the next available field.
+     */
+    const nextIndex = Math.min(
+      index + numericValue.length,
+      OTP_LENGTH - 1,
+    );
+
+    inputRefs.current[nextIndex]?.focus();
+  }
+
+  function handleKeyDown(
+    index: number,
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) {
+    /*
+     * Backspace:
+     * - clear current digit if it exists
+     * - otherwise go to previous field
+     */
+    if (event.key === "Backspace") {
+      if (digits[index]) {
+        const nextDigits = [...digits];
+
+        nextDigits[index] = "";
+
+        onCodeChange?.(nextDigits.join(""));
+
+        return;
+      }
+
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus();
+
+        const nextDigits = [...digits];
+
+        nextDigits[index - 1] = "";
+
+        onCodeChange?.(nextDigits.join(""));
+      }
+
+      return;
+    }
+
+    /*
+     * Allow navigation with arrow keys.
+     */
+    if (
+      event.key === "ArrowLeft" &&
+      index > 0
+    ) {
+      inputRefs.current[index - 1]?.focus();
+    }
+
+    if (
+      event.key === "ArrowRight" &&
+      index < OTP_LENGTH - 1
+    ) {
+      inputRefs.current[index + 1]?.focus();
+    }
+  }
+
+  function handlePaste(
+    event: React.ClipboardEvent<HTMLInputElement>,
+  ) {
+    event.preventDefault();
+
+    const pastedCode = event.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, OTP_LENGTH);
+
+    if (!pastedCode) {
+      return;
+    }
+
+    onCodeChange?.(pastedCode);
+
+    const focusIndex = Math.min(
+      pastedCode.length,
+      OTP_LENGTH - 1,
+    );
+
+    inputRefs.current[focusIndex]?.focus();
+  }
+
+  /* =========================================================
+     VISUAL STATE
+  ========================================================= */
+
+  /*
+   * A valid complete code is displayed in success state.
+   *
+   * If codeError exists, the six fields switch to the
+   * failed state.
+   */
+  const isComplete =
+    code.length === OTP_LENGTH;
+
+  const otpState = codeError
+    ? "failed"
+    : isComplete
+      ? "success"
+      : "default";
+
+  /* =========================================================
+     SUBMIT
+  ========================================================= */
+
+  function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+
+    if (!isComplete) {
+      return;
+    }
+
+    onVerify?.();
+  }
+
   return (
     <AuthLayout>
       <div className="flex min-h-full flex-col">
@@ -68,13 +251,42 @@ export function VerifyEmailPage({
             sm:py-14
           "
         >
-          <div className="w-full max-w-md">
+          {/* ===================================================
+              RESPONSIVE CARD
+
+              Mobile:
+              no visible card so the page stays clean.
+
+              Tablet / Laptop:
+              bordered card creates a contained
+              authentication experience.
+          ==================================================== */}
+
+          <div
+            className="
+              w-full
+              max-w-md
+
+              sm:rounded-3xl
+              sm:border
+              sm:border-slate-200
+              sm:bg-white
+              sm:p-8
+              sm:shadow-sm
+
+              lg:p-10
+            "
+          >
 
             {/* =================================================
-                ICON
+                INTRO
             ================================================= */}
 
             <div className="text-center">
+
+              {/* =================================================
+                  ICON
+              ================================================= */}
 
               <div
                 className="
@@ -86,6 +298,7 @@ export function VerifyEmailPage({
                   justify-center
                   rounded-2xl
                   bg-emerald-50
+                  p-3
                   text-emerald-700
                 "
               >
@@ -150,38 +363,166 @@ export function VerifyEmailPage({
             ================================================= */}
 
             <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                onVerify?.();
-              }}
+              onSubmit={handleSubmit}
               className="mt-8"
             >
 
-              <Input
-                label="Code de vérification"
-                type="text"
-                value={code}
-                placeholder="Entrez votre code"
-                onChange={(event) =>
-                  onCodeChange?.(
-                    event.target.value,
-                  )
-                }
-                error={codeError}
-                helperText={
-                  !codeError
-                    ? "Entrez le code reçu dans votre boîte mail."
-                    : undefined
-                }
-                required
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
+              {/* =================================================
+                  OTP LABEL
+              ================================================= */}
+
+              <div className="text-center">
+                <p
+                  className="
+                    text-sm
+                    font-medium
+                    text-slate-900
+                  "
+                >
+                  Code de vérification
+                </p>
+
+                <p
+                  className="
+                    mt-1
+                    text-xs
+                    text-slate-400
+                  "
+                >
+                  Entrez le code reçu
+                </p>
+              </div>
+
+              {/* =================================================
+                  OTP INPUTS
+              ================================================= */}
+
+              <div
                 className="
-                  text-center
-                  tracking-[0.35em]
+                  mt-5
+                  flex
+                  items-center
+                  justify-center
+                  gap-1
+
+                  sm:gap-3
                 "
-              />
+              >
+                {digits.map((digit, index) => {
+
+                  const stateClasses =
+                    otpState === "success"
+                      ? `
+                        border-emerald-400
+                        bg-emerald-50
+                        text-emerald-800
+                        focus:border-emerald-500
+                        focus:ring-emerald-500/20
+                      `
+                      : otpState === "failed"
+                        ? `
+                          border-red-300
+                          bg-red-50
+                          text-red-700
+                          focus:border-red-500
+                          focus:ring-red-500/20
+                        `
+                        : `
+                          border-slate-200
+                          bg-white
+                          text-slate-950
+                          focus:border-emerald-500
+                          focus:ring-emerald-500/20
+                        `;
+
+                  return (
+                    <input
+                      key={index}
+                      ref={(element) => {
+                        inputRefs.current[index] =
+                          element;
+                      }}
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={1}
+                      value={digit}
+                      autoComplete={
+                        index === 0
+                          ? "one-time-code"
+                          : "off"
+                      }
+                      aria-label={`Chiffre ${index + 1}`}
+                      onChange={(event) =>
+                        updateCode(
+                          index,
+                          event.target.value,
+                        )
+                      }
+                      onKeyDown={(event) =>
+                        handleKeyDown(
+                          index,
+                          event,
+                        )
+                      }
+                      onPaste={handlePaste}
+                      className={`
+                        h-12
+                        w-12
+                        rounded-xl
+                        border
+                        text-center
+                        text-lg
+                        font-semibold
+                        outline-none
+                        transition-all
+                        duration-200
+
+                        focus:ring-4
+
+                        sm:h-12
+                        sm:w-12
+                        sm:rounded-xl
+
+                        ${stateClasses}
+                      `}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* =================================================
+                  CODE STATUS
+              ================================================= */}
+
+              {otpState === "success" && (
+                <p
+                  className="
+                    mt-3
+                    text-center
+                    text-xs
+                    font-medium
+                    text-emerald-600
+                  "
+                >
+                  Code saisi correctement.
+                </p>
+              )}
+
+              {otpState === "failed" && (
+                <p
+                  className="
+                    mt-3
+                    text-center
+                    text-xs
+                    font-medium
+                    text-red-600
+                  "
+                >
+                  {codeError ||
+                    "Le code de vérification est incorrect."}
+                </p>
+              )}
 
               {/* =================================================
                   VERIFY
@@ -191,9 +532,9 @@ export function VerifyEmailPage({
                 type="submit"
                 disabled={
                   isLoading ||
-                  !code.trim()
+                  !isComplete
                 }
-                className="mt-5 w-full"
+                className="mt-6 w-full"
               >
                 {isLoading
                   ? "Vérification..."
@@ -304,6 +645,7 @@ export function VerifyEmailPage({
               pensez à vérifier votre dossier
               spam ou courrier indésirable.
             </p>
+
           </div>
         </main>
       </div>
