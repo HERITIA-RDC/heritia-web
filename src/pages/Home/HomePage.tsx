@@ -53,13 +53,13 @@ export function Home() {
     console.log("Discover HERITIA");
   }
 
-  function handleCreateAccount() {
-    console.log("Create account");
-  }
+  // function handleCreateAccount() {
+  //   console.log("Create account");
+  // }
 
-  function handleLogin() {
-    console.log("Login");
-  }
+  // function handleLogin() {
+  //   console.log("Login");
+  // }
 
   return (
     <main className="min-h-screen bg-white">
@@ -89,8 +89,8 @@ export function Home() {
       <HeritageStats />
 
       <JoinAdventure
-        onCreateAccount={handleCreateAccount}
-        onLogin={handleLogin}
+        // onCreateAccount={handleCreateAccount}
+        // onLogin={handleLogin}
       />
     </main>
   );
