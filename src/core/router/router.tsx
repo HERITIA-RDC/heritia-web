@@ -118,10 +118,17 @@ export const router = createBrowserRouter([
     path: "/",
     element: <PublicLayout />,
   },
+
   {
     path: "/login",
     element: <LoginPage />
   },
+
+  {
+    path: "/register",
+    element: <RegisterPage />,
+  },
+  
   {
     path: "/auth",
     element: <AuthLayout />,

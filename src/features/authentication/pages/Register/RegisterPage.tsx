@@ -11,7 +11,7 @@ import {
   CircleX,
 } from "lucide-react";
 
-
+import { useNavigate } from "react-router-dom"
 
 import { Button } from "@/shared/components/ui/Button/Button";
 import { Checkbox } from "@/shared/components/ui/Checkbox/Checkbox";
@@ -29,6 +29,7 @@ interface RegisterPageProps {
   firstName?: string;
   email?: string;
   age?: string;
+  sex?: string;
   profile?: string;
   password?: string;
   confirmPassword?: string;
@@ -38,6 +39,7 @@ interface RegisterPageProps {
   onFirstNameChange?: (value: string) => void;
   onEmailChange?: (value: string) => void;
   onAgeChange?: (value: string) => void;
+  onSexChange?: (value: string) => void;
   onProfileChange?: (value: string) => void;
   onPasswordChange?: (value: string) => void;
   onConfirmPasswordChange?: (value: string) => void;
@@ -50,6 +52,7 @@ interface RegisterPageProps {
   firstNameError?: string;
   emailError?: string;
   ageError?: string;
+  sexError?: string;
   profileError?: string;
   passwordError?: string;
   confirmPasswordError?: string;
@@ -61,6 +64,25 @@ interface RegisterPageProps {
 /* =========================================================
    PROFILE OPTIONS
 ========================================================= */
+
+const sexOptions = [
+  {
+    value: "homme",
+    label: "Homme",
+  },
+  {
+    value: "femme",
+    label: "Femme",
+  },
+  {
+    value: "prefer-not-to-say",
+    label: "Vaut mieux ne pas le dire",
+  },
+  {
+    value: "autre",
+    label: "Autre",
+  },
+];
 
 const profileOptions = [
   {
@@ -106,6 +128,7 @@ const profileOptions = [
 ========================================================= */
 
 function getPasswordStrength(password: string) {
+  
   if (!password) {
     return {
       score: 0,
@@ -158,6 +181,7 @@ export function RegisterPage({
   firstName,
   email,
   age,
+  sex,
   profile,
   password,
   confirmPassword,
@@ -167,18 +191,20 @@ export function RegisterPage({
   onFirstNameChange,
   onEmailChange,
   onAgeChange,
+  onSexChange,
   onProfileChange,
   onPasswordChange,
   onConfirmPasswordChange,
   onAcceptedTermsChange,
 
   onSubmit,
-  onLogin,
+  // onLogin,
 
   nameError,
   firstNameError,
   emailError,
   ageError,
+  sexError,
   profileError,
   passwordError,
   confirmPasswordError,
@@ -186,6 +212,12 @@ export function RegisterPage({
 
   isLoading = false,
 }: RegisterPageProps) {
+
+   const navigate = useNavigate();
+
+  const onLogin = () => {
+    navigate("/login");
+  };
   /* =========================================================
      LOCAL FORM STATE
   ========================================================= */
@@ -194,6 +226,7 @@ export function RegisterPage({
   const [localFirstName, setLocalFirstName] = useState("");
   const [localEmail, setLocalEmail] = useState("");
   const [localAge, setLocalAge] = useState("");
+  const [localSex, setLocalSex] = useState("");
   const [localProfile, setLocalProfile] = useState("");
   const [localPassword, setLocalPassword] = useState("");
   const [localConfirmPassword, setLocalConfirmPassword] =
@@ -209,6 +242,7 @@ export function RegisterPage({
   const currentFirstName = firstName ?? localFirstName;
   const currentEmail = email ?? localEmail;
   const currentAge = age ?? localAge;
+  const currentSex = sex ?? localSex;
   const currentProfile = profile ?? localProfile;
   const currentPassword = password ?? localPassword;
   const currentConfirmPassword =
@@ -247,6 +281,11 @@ export function RegisterPage({
   function handleAgeChange(value: string) {
     setLocalAge(value);
     onAgeChange?.(value);
+  }
+
+  function handleSexChange(value: string) {
+    setLocalSex(value);
+    onSexChange?.(value);
   }
 
   function handleProfileChange(value: string) {
@@ -449,27 +488,7 @@ export function RegisterPage({
               </div>
 
               {/* =================================================
-                  EMAIL
-              ================================================= */}
-
-              <Input
-                label="Adresse e-mail"
-                type="email"
-                value={currentEmail}
-                placeholder="vous@exemple.com"
-                onChange={(event) =>
-                  handleEmailChange(
-                    event.target.value,
-                  )
-                }
-                error={emailError}
-                leftIcon={
-                  <Mail className="h-4 w-4" />
-                }
-              />
-
-              {/* =================================================
-                  AGE + PROFILE
+                  AGE + SEX
               ================================================= */}
 
               <div
@@ -477,11 +496,9 @@ export function RegisterPage({
                   grid
                   grid-cols-1
                   gap-5
-
-                  sm:grid-cols-[140px_1fr]
+                  sm:grid-cols-2
                 "
               >
-
                 {/* AGE */}
 
                 <Input
@@ -502,11 +519,11 @@ export function RegisterPage({
                   }
                 />
 
-                {/* PROFILE */}
+                {/* SEX */}
 
                 <div className="space-y-2">
                   <label
-                    htmlFor="heritia-profile"
+                    htmlFor="heritia-sex"
                     className="
                       block
                       text-sm
@@ -514,7 +531,7 @@ export function RegisterPage({
                       text-slate-900
                     "
                   >
-                    Votre profil
+                    Sexe
                   </label>
 
                   <div className="relative">
@@ -530,14 +547,14 @@ export function RegisterPage({
                         text-slate-500
                       "
                     >
-                      <BriefcaseBusiness className="h-4 w-4" />
+                      <UserRound className="h-4 w-4" />
                     </div>
 
                     <select
-                      id="heritia-profile"
-                      value={currentProfile}
+                      id="heritia-sex"
+                      value={currentSex}
                       onChange={(event) =>
-                        handleProfileChange(
+                        handleSexChange(
                           event.target.value,
                         )
                       }
@@ -556,19 +573,17 @@ export function RegisterPage({
                         outline-none
                         transition-all
                         duration-200
-
                         focus:border-emerald-600
                         focus:ring-2
                         focus:ring-emerald-600/15
-
                         data-placeholder:text-slate-400
                       "
                     >
                       <option value="">
-                        Sélectionnez votre profil
+                        Sélectionnez
                       </option>
 
-                      {profileOptions.map(
+                      {sexOptions.map(
                         (option) => (
                           <option
                             key={option.value}
@@ -579,8 +594,6 @@ export function RegisterPage({
                         ),
                       )}
                     </select>
-
-                    {/* SELECT ARROW */}
 
                     <div
                       className="
@@ -610,18 +623,169 @@ export function RegisterPage({
                     </div>
                   </div>
 
-                  {profileError && (
+                  {sexError && (
                     <p
                       className="
                         text-sm
                         text-red-500
                       "
                     >
-                      {profileError}
+                      {sexError}
                     </p>
                   )}
                 </div>
               </div>
+
+              {/* =================================================
+                  PROFILE
+              ================================================= */}
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="heritia-profile"
+                  className="
+                    block
+                    text-sm
+                    font-medium
+                    text-slate-900
+                  "
+                >
+                  Votre profil
+                </label>
+
+                <div className="relative">
+                  <div
+                    className="
+                      pointer-events-none
+                      absolute
+                      inset-y-0
+                      left-4
+                      z-10
+                      flex
+                      items-center
+                      text-slate-500
+                    "
+                  >
+                    <BriefcaseBusiness className="h-4 w-4" />
+                  </div>
+
+                  <select
+                    id="heritia-profile"
+                    value={currentProfile}
+                    onChange={(event) =>
+                      handleProfileChange(
+                        event.target.value,
+                      )
+                    }
+                    className="
+                      h-11
+                      w-full
+                      appearance-none
+                      rounded-xl
+                      border
+                      border-slate-200
+                      bg-white
+                      pl-11
+                      pr-10
+                      text-sm
+                      text-slate-700
+                      outline-none
+                      transition-all
+                      duration-200
+                      focus:border-emerald-600
+                      focus:ring-2
+                      focus:ring-emerald-600/15
+                      data-placeholder:text-slate-400
+                    "
+                  >
+                    <option value="">
+                      Sélectionnez votre profil
+                    </option>
+
+                    {profileOptions.map(
+                      (option) => (
+                        <option
+                          key={option.value}
+                          value={option.value}
+                        >
+                          {option.label}
+                        </option>
+                      ),
+                    )}
+                  </select>
+
+                  <div
+                    className="
+                      pointer-events-none
+                      absolute
+                      inset-y-0
+                      right-4
+                      flex
+                      items-center
+                      text-slate-400
+                    "
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 7.5L10 12.5L15 7.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                <p
+                  className="
+                    text-xs
+                    leading-5
+                    text-slate-400
+                  "
+                >
+                  Ce profil nous aide à adapter votre
+                  expérience. Vous pourrez le modifier
+                  à tout moment dans vos paramètres
+                  utilisateur.
+                </p>
+
+                {profileError && (
+                  <p
+                    className="
+                      text-sm
+                      text-red-500
+                    "
+                  >
+                    {profileError}
+                  </p>
+                )}
+              </div>
+
+              {/* =================================================
+                  EMAIL
+              ================================================= */}
+
+              <Input
+                label="Adresse e-mail"
+                type="email"
+                value={currentEmail}
+                placeholder="vous@exemple.com"
+                onChange={(event) =>
+                  handleEmailChange(
+                    event.target.value,
+                  )
+                }
+                error={emailError}
+                leftIcon={
+                  <Mail className="h-4 w-4" />
+                }
+              />
 
               {/* =================================================
                   PASSWORD

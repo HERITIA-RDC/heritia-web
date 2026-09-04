@@ -13,6 +13,8 @@ import { Input } from "@/shared/components/ui/Input/Input";
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
 
+import { useNavigate } from "react-router-dom";
+
 interface LoginPageProps {
   email?: string;
   password?: string;
@@ -41,7 +43,7 @@ export function LoginPage({
   onPasswordChange,
 
   onSubmit,
-  onRegister,
+  // onRegister,
   onForgotPassword,
 
   onGoogleLogin,
@@ -52,6 +54,11 @@ export function LoginPage({
 
   isLoading = false,
 }: LoginPageProps) {
+  const navigate = useNavigate();
+
+  const onCreateAccount = () => {
+    navigate("/register");
+  };
   /* =========================================================
      LOCAL FORM STATE
   ========================================================= */
@@ -289,24 +296,21 @@ export function LoginPage({
                 <Checkbox
                   id="remember-me"
                   checked={rememberMe}
-                  onCheckedChange={
-                    handleRememberMeChange
+                  onCheckedChange={handleRememberMeChange}
+                  label={
+                    <span
+                      className="
+                        text-xs
+                        leading-5
+                        text-slate-600
+                      "
+                    >
+                      Se souvenir de moi
+                    </span>
                   }
-                  label="Se souvenir de moi"
+                  variant="success"
                   size="sm"
-                  className="
-                    shrink-0
-                    rounded-[5px]
-                    border-emerald-700/35
-                    bg-white
-                    text-emerald-700
-
-                    data-[state=checked]:border-emerald-700/50
-                    data-[state=checked]:bg-white
-                    data-[state=checked]:text-emerald-700
-
-                    focus-visible:ring-emerald-600/40
-                  "
+                  error={undefined}
                 />
 
                 {/* Forgot password */}
@@ -505,7 +509,7 @@ export function LoginPage({
 
               <button
                 type="button"
-                onClick={onRegister}
+                onClick={onCreateAccount}
                 className="
                   font-semibold
                   text-emerald-700

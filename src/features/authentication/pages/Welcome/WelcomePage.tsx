@@ -8,15 +8,29 @@ import {
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
 
-interface WelcomePageProps {
-  onStart?: () => void;
-  onLogin?: () => void;
-}
+import { useNavigate } from "react-router-dom";
 
-export function WelcomePage({
-  onStart,
-  onLogin,
-}: WelcomePageProps) {
+// interface WelcomePageProps {
+//   onStart?: () => void;
+//   onLogin?: () => void;
+// }
+
+// export function WelcomePage({
+//   onStart,
+//   onLogin,
+// }: WelcomePageProps) {
+export function WelcomePage () {
+
+   const navigate = useNavigate();
+
+  const onStart = () => {
+    navigate("/register");
+  };
+
+  const onLogin = () => {
+    navigate("/login");
+  };
+
   return (
     <AuthLayout>
       <div className="flex min-h-full flex-col">

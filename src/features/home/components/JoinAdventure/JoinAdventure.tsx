@@ -6,11 +6,12 @@ import {
 } from "lucide-react";
 
 import foretImage from "@/assets/images/foret.jpg";
+import { useNavigate } from "react-router-dom"
 
-interface JoinAdventureProps {
-  onCreateAccount?: () => void;
-  onLogin?: () => void;
-}
+// interface JoinAdventureProps {
+//   onCreateAccount?: () => void;
+//   onLogin?: () => void;
+// }
 
 const benefits = [
   {
@@ -31,10 +32,20 @@ const benefits = [
   },
 ];
 
-export function JoinAdventure({
-  onCreateAccount,
-  onLogin,
-}: JoinAdventureProps) {
+// export function JoinAdventure({
+//   onCreateAccount,
+//   onLogin,
+// }: JoinAdventureProps) {
+export function JoinAdventure () {
+    const navigate = useNavigate();
+
+  const onCreateAccount = () => {
+    navigate("/register");
+  };
+
+  const onLogin = () => {
+    navigate("/login");
+  };
   return (
     <section
   className="
