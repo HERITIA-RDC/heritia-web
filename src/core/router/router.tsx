@@ -72,12 +72,16 @@
 /////////////////////////////////////////////////////////////////
 
 import { lazy, Suspense, type ReactNode } from "react";
-import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  Outlet,
+  useLocation,
+} from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/shared/auth";
 import { RoutePending } from "./RoutePending";
 import { UserErrorPage } from "@/features/user/components/UserErrorPage";
-
 
 import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
@@ -91,30 +95,93 @@ import {
 } from "@/features/authentication";
 import { AuthJourney } from "@/features/authentication/pages/AuthJourney";
 
-const UserLayout = lazy(() => import("@/features/user/components/UserLayout").then(module => ({ default: module.UserLayout })));
-const ProfilePage = lazy(() => import("@/features/user/pages/ProfilePage").then(module => ({ default: module.ProfilePage })));
-const PassportPage = lazy(() => import("@/features/user/pages/PassportPage").then(module => ({ default: module.PassportPage })));
-const BadgesPage = lazy(() => import("@/features/user/pages/BadgesPage").then(module => ({ default: module.BadgesPage })));
-const ExpeditionsPage = lazy(() => import("@/features/user/pages/ExpeditionsPage").then(module => ({ default: module.ExpeditionsPage })));
-const SettingsPage = lazy(() => import("@/features/user/pages/SettingsPage").then(module => ({ default: module.SettingsPage })));
-const HelpPage = lazy(() => import("@/features/user/pages/HelpPage").then(module => ({ default: module.HelpPage })));
+const UserLayout = lazy(() =>
+  import("@/features/user/components/UserLayout").then((module) => ({
+    default: module.UserLayout,
+  })),
+);
+const ProfilePage = lazy(() =>
+  import("@/features/user/pages/ProfilePage").then((module) => ({
+    default: module.ProfilePage,
+  })),
+);
+const PassportPage = lazy(() =>
+  import("@/features/user/pages/PassportPage").then((module) => ({
+    default: module.PassportPage,
+  })),
+);
+const BadgesPage = lazy(() =>
+  import("@/features/user/pages/BadgesPage").then((module) => ({
+    default: module.BadgesPage,
+  })),
+);
+const ExpeditionsPage = lazy(() =>
+  import("@/features/user/pages/ExpeditionsPage").then((module) => ({
+    default: module.ExpeditionsPage,
+  })),
+);
+const SettingsPage = lazy(() =>
+  import("@/features/user/pages/SettingsPage").then((module) => ({
+    default: module.SettingsPage,
+  })),
+);
+const HelpPage = lazy(() =>
+  import("@/features/user/pages/HelpPage").then((module) => ({
+    default: module.HelpPage,
+  })),
+);
+const ExplorerPage = lazy(() =>
+  import("@/pages/Explorer/ExplorerPage").then((module) => ({
+    default: module.ExplorerPage,
+  })),
+);
 
 function ProtectedUserSpace() {
   const { isAuthenticated, step } = useAuth();
   const location = useLocation();
-  if (!isAuthenticated) return <Navigate to="/auth/login" state={{ from: location.pathname }} replace />;
+  if (!isAuthenticated)
+    return (
+      <Navigate to="/auth/login" state={{ from: location.pathname }} replace />
+    );
   if (step && step !== "done") return <Navigate to={`/auth/${step}`} replace />;
-  return <Suspense fallback={<RoutePending />}><UserLayout /></Suspense>;
+  return (
+    <Suspense fallback={<RoutePending />}>
+      <UserLayout />
+    </Suspense>
+  );
 }
 
-function UserPage({ children, dashboard = false }: { children: ReactNode; dashboard?: boolean }) {
-  return <Suspense fallback={<RoutePending dashboard={dashboard} />}>{children}</Suspense>;
+function UserPage({
+  children,
+  dashboard = false,
+}: {
+  children: ReactNode;
+  dashboard?: boolean;
+}) {
+  return (
+    <Suspense fallback={<RoutePending dashboard={dashboard} />}>
+      {children}
+    </Suspense>
+  );
 }
 
 function PageEntrance({ children }: { children: ReactNode }) {
   const reducedMotion = useReducedMotion();
   const location = useLocation();
-  return <motion.div key={location.pathname} initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>{children}</motion.div>;
+  // Les changements de sujet conservent le même environnement Explorer.
+  const entranceKey = location.pathname.startsWith("/explorer")
+    ? "/explorer"
+    : location.pathname;
+  return (
+    <motion.div
+      key={entranceKey}
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18 }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 export const PublicLayout = () => {
@@ -123,19 +190,23 @@ export const PublicLayout = () => {
       <Navbar />
 
       <main>
-        <PageEntrance><Home /></PageEntrance>
+        <PageEntrance>
+          <Outlet />
+        </PageEntrance>
       </main>
 
       <Footer />
     </div>
   );
-}
+};
 
 function AuthLayout() {
   return (
     <div className="min-h-screen bg-white">
       <main>
-        <PageEntrance><Outlet /></PageEntrance>
+        <PageEntrance>
+          <Outlet />
+        </PageEntrance>
       </main>
     </div>
   );
@@ -145,18 +216,37 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <PublicLayout />,
+    children: [
+      { index: true, element: <Home /> },
+      {
+        path: "explorer",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <ExplorerPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "explorer/:topicSlug",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <ExplorerPage />
+          </Suspense>
+        ),
+      },
+    ],
   },
 
   {
     path: "/login",
-    element: <LoginPage />
+    element: <LoginPage />,
   },
 
   {
     path: "/register",
     element: <RegisterPage />,
   },
-  
+
   {
     path: "/auth",
     element: <AuthLayout />,
@@ -195,12 +285,54 @@ export const router = createBrowserRouter([
     element: <ProtectedUserSpace />,
     errorElement: <UserErrorPage />,
     children: [
-      { path: "/profile", element: <UserPage dashboard><ProfilePage /></UserPage> },
-      { path: "/profile/passport", element: <UserPage><PassportPage /></UserPage> },
-      { path: "/profile/badges", element: <UserPage><BadgesPage /></UserPage> },
-      { path: "/profile/expeditions", element: <UserPage><ExpeditionsPage /></UserPage> },
-      { path: "/profile/settings", element: <UserPage><SettingsPage /></UserPage> },
-      { path: "/help", element: <UserPage><HelpPage /></UserPage> },
+      {
+        path: "/profile",
+        element: (
+          <UserPage dashboard>
+            <ProfilePage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/passport",
+        element: (
+          <UserPage>
+            <PassportPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/badges",
+        element: (
+          <UserPage>
+            <BadgesPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/expeditions",
+        element: (
+          <UserPage>
+            <ExpeditionsPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/settings",
+        element: (
+          <UserPage>
+            <SettingsPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/help",
+        element: (
+          <UserPage>
+            <HelpPage />
+          </UserPage>
+        ),
+      },
     ],
   },
 ]);

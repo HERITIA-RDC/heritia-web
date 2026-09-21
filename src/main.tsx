@@ -31,16 +31,23 @@ import { router } from "../src/core/router/router";
 
 import { AuthProvider } from "@/shared/auth";
 import { ToastProvider } from "@/shared/components/feedback";
+import { NavbarProvider } from "@/shared/components/navigation/Navbar/navbar.context";
+import { JourneyProvider } from "@/features/user/contexts/JourneyContext";
+import { ExplorerProvider } from "@/features/explorer/context/ExplorerContext";
 
 import "./index.css";
 
-ReactDOM.createRoot(
-  document.getElementById("root")!,
-).render(
+ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ToastProvider>
       <AuthProvider>
-        <RouterProvider router={router} />
+        <JourneyProvider>
+          <ExplorerProvider>
+            <NavbarProvider>
+              <RouterProvider router={router} />
+            </NavbarProvider>
+          </ExplorerProvider>
+        </JourneyProvider>
       </AuthProvider>
     </ToastProvider>
   </React.StrictMode>,

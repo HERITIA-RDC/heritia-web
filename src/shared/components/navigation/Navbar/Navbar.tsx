@@ -1,7 +1,5 @@
 import { cn } from "@/shared/utils/cn";
 
-import { NavbarProvider } from "./navbar.context";
-
 import { NavbarCenter } from "./NavbarCenter";
 import { NavbarLeft } from "./NavbarLeft";
 import { NavbarRight } from "./NavbarRight";
@@ -11,11 +9,9 @@ interface NavbarProps {
   className?: string;
 }
 
-export function Navbar({
-  className,
-}: NavbarProps) {
+export function Navbar({ className }: NavbarProps) {
   return (
-    <NavbarProvider>
+    <>
       <header
         className={cn(
           `
@@ -36,7 +32,7 @@ export function Navbar({
         )}
       >
         <div
-  className="
+          className="
     mx-auto
 
     flex
@@ -59,16 +55,16 @@ export function Navbar({
     xl:px-8
     2xl:px-10
   "
->
-  <NavbarLeft />
+        >
+          <NavbarLeft />
 
-  <NavbarCenter />
+          <NavbarCenter />
 
-  <NavbarRight />
-</div>
+          <NavbarRight />
+        </div>
       </header>
 
       <SearchOverlay />
-    </NavbarProvider>
+    </>
   );
 }

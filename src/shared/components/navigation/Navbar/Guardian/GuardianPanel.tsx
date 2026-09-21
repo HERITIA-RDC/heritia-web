@@ -1,21 +1,13 @@
-import {
-  ArrowLeft,
-  Compass,
-  X,
-} from "lucide-react";
+import { ArrowLeft, Compass, X } from "lucide-react";
 
 import { useState } from "react";
+import { useExplorerContext } from "@/features/explorer/context/ExplorerContext";
 
 import { cn } from "@/shared/utils/cn";
 
-import {
-  GuardianInput,
-} from "./GuardianInput";
+import { GuardianInput } from "./GuardianInput";
 
-import {
-  GuardianMessage,
-  type GuardianMessageData,
-} from "./GuardianMessage";
+import { GuardianMessage, type GuardianMessageData } from "./GuardianMessage";
 
 import { GuardianPopover } from "./GuardianPopover";
 
@@ -26,26 +18,21 @@ interface GuardianPanelProps {
 
 type GuardianView = "welcome" | "chat";
 
-export function GuardianPanel({
-  open,
-  onClose,
-}: GuardianPanelProps) {
-  const [view, setView] =
-    useState<GuardianView>("welcome");
+export function GuardianPanel({ open, onClose }: GuardianPanelProps) {
+  const { active } = useExplorerContext();
+  const [view, setView] = useState<GuardianView>("welcome");
 
-  const [query, setQuery] =
-    useState("");
+  const [query, setQuery] = useState("");
 
-  const [messages, setMessages] =
-    useState<GuardianMessageData[]>([
-      {
-        id: "welcome",
-        role: "guardian",
-        content:
-          "Bienvenue, voyageur. Je suis l'Esprit Sage d'HERITIA. Pose-moi une question sur l'histoire, les peuples, les royaumes ou le patrimoine de la RDC.",
-        timestamp: "Maintenant",
-      },
-    ]);
+  const [messages, setMessages] = useState<GuardianMessageData[]>([
+    {
+      id: "welcome",
+      role: "guardian",
+      content:
+        "Bienvenue, voyageur. Je suis l'Esprit Sage d'HERITIA. Pose-moi une question sur l'histoire, les peuples, les royaumes ou le patrimoine de la RDC.",
+      timestamp: "Maintenant",
+    },
+  ]);
 
   function handleClose() {
     onClose();
@@ -64,9 +51,7 @@ export function GuardianPanel({
     setView("chat");
   }
 
-  function handleSuggestionSelect(
-    prompt: string,
-  ) {
+  function handleSuggestionSelect(prompt: string) {
     setQuery(prompt);
     setView("chat");
   }
@@ -85,31 +70,24 @@ export function GuardianPanel({
       timestamp: "Maintenant",
     };
 
-    setMessages((current) => [
-      ...current,
-      userMessage,
-    ]);
+    setMessages((current) => [...current, userMessage]);
 
     setQuery("");
 
-    /*
-     * Réponse temporaire.
-     *
-     * Cette partie sera remplacée plus tard
-     * par l'intelligence culturelle HERITIA.
-     */
-    window.setTimeout(() => {
-      setMessages((current) => [
-        ...current,
-        {
-          id: `guardian-${Date.now()}`,
-          role: "guardian",
-          content:
-            "Je rassemble les connaissances nécessaires pour répondre à cette question. Mon intelligence culturelle sera bientôt connectée à la base de connaissances HERITIA.",
-          timestamp: "Maintenant",
-        },
-      ]);
-    }, 700);
+    // Conserver le contexte au moment de la question, même si la navigation change.
+    // Aucune réponse historique n'est fabriquée sans base de connaissances validée.
+    const contextAtQuestion = active;
+    setMessages((current) => [
+      ...current,
+      {
+        id: `guardian-${crypto.randomUUID()}`,
+        role: "guardian",
+        content: contextAtQuestion
+          ? `Je garde le contexte « ${contextAtQuestion.topicTitle} »${contextAtQuestion.content ? ` et le texte « ${contextAtQuestion.content.title} »` : ""} pour cette question. Les réponses documentées ne sont pas encore disponibles. Vous pouvez continuer votre lecture dans Explorer.`
+          : "Les réponses documentées du Gardien ne sont pas encore disponibles. Vous pouvez continuer votre exploration.",
+        timestamp: "Maintenant",
+      },
+    ]);
   }
 
   return (
@@ -288,9 +266,7 @@ export function GuardianPanel({
                 text-slate-400
               "
             >
-              {view === "chat"
-                ? "Conversation"
-                : "Guide culturel HERITIA"}
+              {view === "chat" ? "Conversation" : "Guide culturel HERITIA"}
             </p>
           </div>
         </div>
@@ -351,11 +327,21 @@ export function GuardianPanel({
             scroll-smooth
           "
         >
+          {active && (
+            <div className="border-b border-emerald-100 bg-emerald-50 px-5 py-3 text-xs leading-5 text-emerald-900">
+              <span className="font-bold">
+                Sujet en cours : {active.topicTitle}
+              </span>
+              <span className="mt-1 block">
+                {active.content
+                  ? `Texte consulté : ${active.content.title}. Ce contexte accompagne votre question.`
+                  : "Le Gardien conserve ce contexte pendant votre exploration."}
+              </span>
+            </div>
+          )}
           <GuardianPopover
             onStartChat={handleStartChat}
-            onSuggestionSelect={
-              handleSuggestionSelect
-            }
+            onSuggestionSelect={handleSuggestionSelect}
           />
         </div>
       )}
@@ -397,8 +383,9 @@ export function GuardianPanel({
             />
 
             <span className="truncate">
-              Explorez les connaissances de la mémoire
-              congolaise
+              {active
+                ? `${active.topicTitle}${active.content ? ` · ${active.content.title}` : ""}`
+                : "Explorez les connaissances de la mémoire congolaise"}
             </span>
           </div>
 
@@ -435,10 +422,7 @@ export function GuardianPanel({
               "
             >
               {messages.map((message) => (
-                <GuardianMessage
-                  key={message.id}
-                  message={message}
-                />
+                <GuardianMessage key={message.id} message={message} />
               ))}
             </div>
           </div>

@@ -101,13 +101,39 @@ export function MobileNavigationItem({
       "
     >
       {/* Main item */}
-      <button
-        type="button"
-        onClick={handleToggle}
-        aria-expanded={open}
-        aria-controls={`mobile-submenu-${item.id}`}
-        className={cn(
-          `
+      {item.id === "explorer" ? (
+        <div className="flex items-center rounded-xl hover:bg-emerald-50">
+          <Link
+            to={item.href ?? "/explorer"}
+            onClick={handleNavigate}
+            className="min-w-0 flex-1 rounded-xl px-4 py-3.5 text-[15px] font-semibold text-slate-700 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            {item.label}
+          </Link>
+          <button
+            type="button"
+            onClick={handleToggle}
+            aria-label="Afficher les domaines Explorer"
+            aria-expanded={open}
+            aria-controls={`mobile-submenu-${item.id}`}
+            className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 transition-transform",
+                open && "rotate-180",
+              )}
+            />
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={handleToggle}
+          aria-expanded={open}
+          aria-controls={`mobile-submenu-${item.id}`}
+          className={cn(
+            `
           group
 
           flex
@@ -138,18 +164,18 @@ export function MobileNavigationItem({
           focus-visible:ring-emerald-500
           focus-visible:ring-offset-2
           `,
-          open &&
-            `
+            open &&
+              `
             bg-emerald-50
             text-emerald-700
             `,
-        )}
-      >
-        <span>{item.label}</span>
+          )}
+        >
+          <span>{item.label}</span>
 
-        <ChevronDown
-          className={cn(
-            `
+          <ChevronDown
+            className={cn(
+              `
             h-4
             w-4
 
@@ -162,14 +188,15 @@ export function MobileNavigationItem({
 
             group-hover:text-emerald-600
             `,
-            open &&
-              `
+              open &&
+                `
               rotate-180
               text-emerald-600
               `,
-          )}
-        />
-      </button>
+            )}
+          />
+        </button>
+      )}
 
       {/* ========================================================
           SUBMENU
@@ -210,29 +237,27 @@ export function MobileNavigationItem({
               pb-2
             "
           >
-            {item.megaMenu?.columns.map(
-              (column) => (
-                <div
-                  key={column.id}
-                  className="
+            {item.megaMenu?.columns.map((column) => (
+              <div
+                key={column.id}
+                className="
                     space-y-4
                     py-2
                   "
-                >
-                  {column.sections.map(
-                    (section) => (
-                      <div
-                        key={section.id}
-                        className="
+              >
+                {column.sections.map((section) => (
+                  <div
+                    key={section.id}
+                    className="
                           space-y-1.5
                         "
-                      >
-                        {/* ==================================================
+                  >
+                    {/* ==================================================
                             SECTION TITLE
                         ================================================== */}
-                        <div className="px-3">
-                          <p
-                            className="
+                    <div className="px-3">
+                      <p
+                        className="
                               text-xs
                               font-bold
 
@@ -241,13 +266,13 @@ export function MobileNavigationItem({
 
                               text-emerald-700
                             "
-                          >
-                            {section.title}
-                          </p>
+                      >
+                        {section.title}
+                      </p>
 
-                          {section.description && (
-                            <p
-                              className="
+                      {section.description && (
+                        <p
+                          className="
                                 mt-1
 
                                 text-xs
@@ -255,34 +280,28 @@ export function MobileNavigationItem({
 
                                 text-slate-500
                               "
-                            >
-                              {section.description}
-                            </p>
-                          )}
-                        </div>
+                        >
+                          {section.description}
+                        </p>
+                      )}
+                    </div>
 
-                        {/* ==================================================
+                    {/* ==================================================
                             SECTION ITEMS
                         ================================================== */}
-                        <div className="space-y-0.5">
-                          {section.items.map(
-                            (subItem) => (
-                              <MobileSubNavigationItem
-                                key={subItem.id}
-                                item={subItem}
-                                onNavigate={
-                                  onNavigate
-                                }
-                              />
-                            ),
-                          )}
-                        </div>
-                      </div>
-                    ),
-                  )}
-                </div>
-              ),
-            )}
+                    <div className="space-y-0.5">
+                      {section.items.map((subItem) => (
+                        <MobileSubNavigationItem
+                          key={subItem.id}
+                          item={subItem}
+                          onNavigate={onNavigate}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))}
 
             {/* ============================================================
                 MEGA MENU FOOTER
@@ -321,9 +340,7 @@ export function MobileNavigationItem({
                   focus-visible:ring-emerald-500
                 "
               >
-                <span>
-                  {item.megaMenu.footer.label}
-                </span>
+                <span>{item.megaMenu.footer.label}</span>
 
                 <span
                   aria-hidden="true"

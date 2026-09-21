@@ -18,6 +18,8 @@ interface EmptyStateAction {
 interface EmptyStateProps {
   icon?: LucideIcon;
 
+  eyebrow?: string;
+
   title: string;
 
   description?: string;
@@ -62,6 +64,7 @@ const variantConfig = {
  */
 export function EmptyState({
   icon,
+  eyebrow,
   title,
   description,
   action,
@@ -79,6 +82,7 @@ export function EmptyState({
 
   const accentClasses = {
     emerald: {
+      compact: "border-emerald-100 bg-emerald-50/60",
       glow: "bg-emerald-400/10",
       iconBox: "border-emerald-200/80 bg-emerald-50 text-emerald-700",
       line: "bg-emerald-500",
@@ -87,6 +91,7 @@ export function EmptyState({
     },
 
     slate: {
+      compact: "border-slate-200 bg-slate-50/80",
       glow: "bg-slate-400/10",
       iconBox: "border-slate-200 bg-slate-50 text-slate-600",
       line: "bg-slate-400",
@@ -95,6 +100,7 @@ export function EmptyState({
     },
 
     amber: {
+      compact: "border-amber-200 bg-amber-50/80",
       glow: "bg-amber-400/10",
       iconBox: "border-amber-200/80 bg-amber-50 text-amber-700",
       line: "bg-amber-500",
@@ -108,7 +114,8 @@ export function EmptyState({
       <div
         aria-live="polite"
         className={cn(
-          "flex min-w-0 items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-left",
+          "flex min-w-0 items-start gap-3 rounded-xl border px-4 py-3 text-left",
+          accentClasses.compact,
           className,
         )}
       >
@@ -127,7 +134,7 @@ export function EmptyState({
               accentClasses.eyebrow,
             )}
           >
-            {config.eyebrow}
+            {eyebrow ?? config.eyebrow}
           </p>
           <p className="mt-0.5 text-sm font-semibold text-slate-900">{title}</p>
           {description && (
@@ -241,7 +248,7 @@ export function EmptyState({
         >
           <span className={cn("h-1.5 w-1.5 rounded-full", accentClasses.dot)} />
 
-          <span>{config.eyebrow}</span>
+          <span>{eyebrow ?? config.eyebrow}</span>
 
           <span className={cn("h-px w-8", accentClasses.line)} />
         </div>

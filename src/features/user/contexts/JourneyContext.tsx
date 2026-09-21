@@ -26,10 +26,24 @@ const Context = createContext<JourneyValue | null>(null);
 
 export function JourneyProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
+  return (
+    <JourneyStore key={user?.id ?? "visitor"} userId={user?.id}>
+      {children}
+    </JourneyStore>
+  );
+}
+
+function JourneyStore({
+  children,
+  userId,
+}: {
+  children: ReactNode;
+  userId?: string;
+}) {
   const toast = useToast();
   const [state, setState] = useState<JourneyState>(() =>
-    user
-      ? journeyService.load(user.id)
+    userId
+      ? journeyService.load(userId)
       : { startedIds: [], completedStepIds: [], events: [] },
   );
   const completedCount = state.completedStepIds.length;
@@ -80,11 +94,11 @@ export function JourneyProvider({ children }: { children: ReactNode }) {
   // Le service de stockage local isole la simulation frontend.
   // Il pourra être remplacé par une API sans changer les pages consommatrices.
   function persist(next: JourneyState) {
-    if (!user) {
+    if (!userId) {
       throw new Error("Connectez-vous pour suivre votre parcours.");
     }
 
-    journeyService.save(user.id, next);
+    journeyService.save(userId, next);
     setState(next);
   }
   function startExpedition(id: string) {

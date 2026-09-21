@@ -5,8 +5,8 @@ import {
 } from "lucide-react";
 
 import heritiaWaterfallImage from "@/assets/images/heritia-waterfall.jpg";
-import heritiaCulturalObjectImage from "@/assets/images/heritia-cultural-object.jpg";
-import heritiaHistoryImage from "@/assets/images/okapi.webp";
+import deerImage from "@/assets/images/deer.jpg";
+import artImage from "@/assets/images/art.jpg";
 import historical from "@/assets/images/african-culture.jpg";
 import woman from "@/assets/images/say.jpg";
 
@@ -372,8 +372,8 @@ export function Hero({
     "
   >
     <img
-      src={heritiaHistoryImage}
-      alt="Patrimoine culturel de la République Démocratique du Congo"
+      src={deerImage}
+      alt="Deux antilopes dans un paysage verdoyant"
       className="
         h-full
         w-full
@@ -519,8 +519,8 @@ export function Hero({
     "
   >
     <img
-      src={heritiaCulturalObjectImage}
-      alt="Mémoire historique du Congo"
+      src={artImage}
+      alt="Sculpture présentée dans un espace culturel"
       className="
         h-full
         w-full

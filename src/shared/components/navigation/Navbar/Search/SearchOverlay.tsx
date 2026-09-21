@@ -1,77 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {
-  ArrowRight,
-  Clock3,
-  Search as SearchIcon,
-  X,
-} from "lucide-react";
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { ArrowRight, Clock3, Search as SearchIcon, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { explorerService } from "@/features/explorer/services/explorer.service";
 
 import { useNavbar } from "../use-navbar";
 
-interface SearchResult {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  href: string;
-}
-
-const searchResults: SearchResult[] = [
-  {
-    id: "history",
-    title: "Histoire de la RDC",
-    description:
-      "Découvrez les grandes périodes qui ont marqué l'histoire du Congo.",
-    category: "Histoire",
-    href: "/explorer/histoire",
-  },
-  {
-    id: "kingdoms",
-    title: "Royaumes du Congo",
-    description:
-      "Explorez les royaumes et civilisations qui ont façonné le Congo.",
-    category: "Civilisations",
-    href: "/explorer/royaumes",
-  },
-  {
-    id: "peoples",
-    title: "Peuples de la RDC",
-    description:
-      "Découvrez la diversité des peuples et communautés congolaises.",
-    category: "Peuples",
-    href: "/explorer/peuples",
-  },
-  {
-    id: "culture",
-    title: "Culture congolaise",
-    description:
-      "Explorez les traditions, arts, langues et expressions culturelles.",
-    category: "Culture",
-    href: "/explorer/cultures",
-  },
-];
-
-const recentSearches = [
-  "Royaume Kongo",
-  "Indépendance",
-  "Peuples de la RDC",
-];
+const suggestedSearches = ["Royaumes", "Indépendance", "Peuples"];
 
 export function SearchOverlay() {
-  const {
-    searchOpen,
-    setSearchOpen,
-  } = useNavbar();
+  const { searchOpen, setSearchOpen } = useNavbar();
 
   const [query, setQuery] = useState("");
 
-  const inputRef =
-    useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   /*
    * ============================================================
@@ -115,8 +57,7 @@ export function SearchOverlay() {
   useEffect(() => {
     function handleKeyboard(event: KeyboardEvent) {
       const isShortcut =
-        (event.metaKey || event.ctrlKey) &&
-        event.key.toLowerCase() === "k";
+        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
 
       if (isShortcut) {
         event.preventDefault();
@@ -124,25 +65,16 @@ export function SearchOverlay() {
         return;
       }
 
-      if (
-        event.key === "Escape" &&
-        searchOpen
-      ) {
+      if (event.key === "Escape" && searchOpen) {
         event.preventDefault();
         handleCloseSearch();
       }
     }
 
-    document.addEventListener(
-      "keydown",
-      handleKeyboard,
-    );
+    document.addEventListener("keydown", handleKeyboard);
 
     return () => {
-      document.removeEventListener(
-        "keydown",
-        handleKeyboard,
-      );
+      document.removeEventListener("keydown", handleKeyboard);
     };
   }, [searchOpen, setSearchOpen]);
 
@@ -155,20 +87,10 @@ export function SearchOverlay() {
     return null;
   }
 
-  const normalizedQuery =
-    query.trim().toLowerCase();
+  const normalizedQuery = query.trim();
+  const filteredResults = explorerService.search(normalizedQuery);
 
-  const filteredResults =
-    normalizedQuery.length === 0
-      ? []
-      : searchResults.filter((result) =>
-          `${result.title} ${result.description} ${result.category}`
-            .toLowerCase()
-            .includes(normalizedQuery),
-        );
-
-  const showRecent =
-    normalizedQuery.length === 0;
+  const showRecent = normalizedQuery.length === 0;
 
   return (
     <div
@@ -257,9 +179,7 @@ export function SearchOverlay() {
           <input
             ref={inputRef}
             value={query}
-            onChange={(event) =>
-              setQuery(event.target.value)
-            }
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="Rechercher une histoire, un royaume..."
             className="
               min-w-0
@@ -358,20 +278,17 @@ export function SearchOverlay() {
                     text-emerald-700
                   "
                 >
-                  Recherches récentes
+                  Suggestions
                 </h2>
               </div>
 
               <div className="space-y-1">
-                {recentSearches.map(
-                  (search) => (
-                    <button
-                      key={search}
-                      type="button"
-                      onClick={() =>
-                        setQuery(search)
-                      }
-                      className="
+                {suggestedSearches.map((search) => (
+                  <button
+                    key={search}
+                    type="button"
+                    onClick={() => setQuery(search)}
+                    className="
                         group
 
                         flex
@@ -391,9 +308,9 @@ export function SearchOverlay() {
 
                         hover:bg-emerald-50
                       "
-                    >
-                      <span
-                        className="
+                  >
+                    <span
+                      className="
                           text-sm
                           font-medium
 
@@ -403,12 +320,12 @@ export function SearchOverlay() {
 
                           group-hover:text-emerald-700
                         "
-                      >
-                        {search}
-                      </span>
+                    >
+                      {search}
+                    </span>
 
-                      <ArrowRight
-                        className="
+                    <ArrowRight
+                      className="
                           h-4
                           w-4
 
@@ -419,10 +336,9 @@ export function SearchOverlay() {
                           group-hover:translate-x-1
                           group-hover:text-emerald-600
                         "
-                      />
-                    </button>
-                  ),
-                )}
+                    />
+                  </button>
+                ))}
               </div>
             </section>
           )}
@@ -457,13 +373,12 @@ export function SearchOverlay() {
                   </div>
 
                   <div className="space-y-1">
-                    {filteredResults.map(
-                      (result) => (
-                        <a
-                          key={result.id}
-                          href={result.href}
-                          onClick={handleCloseSearch}
-                          className="
+                    {filteredResults.map((result) => (
+                      <Link
+                        key={result.id}
+                          to={result.href}
+                        onClick={handleCloseSearch}
+                        className="
                             group
 
                             flex
@@ -481,14 +396,14 @@ export function SearchOverlay() {
 
                             hover:bg-emerald-50
                           "
-                        >
-                          <div
-                            className="
+                      >
+                        <div
+                          className="
                               min-w-0
                             "
-                          >
-                            <span
-                              className="
+                        >
+                          <span
+                            className="
                                 mb-1
 
                                 block
@@ -501,12 +416,12 @@ export function SearchOverlay() {
 
                                 text-emerald-600
                               "
-                            >
-                              {result.category}
-                            </span>
+                          >
+                            {result.typeLabel}
+                          </span>
 
-                            <span
-                              className="
+                          <span
+                            className="
                                 block
 
                                 text-sm
@@ -518,12 +433,12 @@ export function SearchOverlay() {
 
                                 group-hover:text-emerald-700
                               "
-                            >
-                              {result.title}
-                            </span>
+                          >
+                            {result.title}
+                          </span>
 
-                            <span
-                              className="
+                          <span
+                            className="
                                 mt-1
 
                                 block
@@ -533,13 +448,13 @@ export function SearchOverlay() {
 
                                 text-slate-500
                               "
-                            >
-                              {result.description}
-                            </span>
-                          </div>
+                          >
+                            {result.description}
+                          </span>
+                        </div>
 
-                          <ArrowRight
-                            className="
+                        <ArrowRight
+                          className="
                               mt-1
 
                               h-4
@@ -553,10 +468,9 @@ export function SearchOverlay() {
                               group-hover:translate-x-1
                               group-hover:text-emerald-600
                             "
-                          />
-                        </a>
-                      ),
-                    )}
+                        />
+                      </Link>
+                    ))}
                   </div>
                 </>
               ) : (
@@ -616,10 +530,8 @@ export function SearchOverlay() {
                       text-slate-500
                     "
                   >
-                    Essayez avec un autre mot-clé
-                    ou recherchez une période,
-                    une personne, un royaume ou
-                    un lieu.
+                    Essayez avec un autre mot-clé ou recherchez une période, une
+                    personne, un royaume ou un lieu.
                   </p>
                 </div>
               )}
@@ -680,9 +592,7 @@ export function SearchOverlay() {
               ESC
             </kbd>
 
-            <span>
-              pour fermer
-            </span>
+            <span>pour fermer</span>
           </div>
         </div>
       </div>
