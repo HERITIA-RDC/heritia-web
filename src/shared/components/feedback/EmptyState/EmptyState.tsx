@@ -28,6 +28,8 @@ interface EmptyStateProps {
 
   variant?: "default" | "search" | "locked";
 
+  compact?: boolean;
+
   className?: string;
 }
 
@@ -65,6 +67,7 @@ export function EmptyState({
   action,
   secondaryAction,
   variant = "default",
+  compact = false,
   className,
 }: EmptyStateProps) {
   const config = variantConfig[variant];
@@ -77,8 +80,7 @@ export function EmptyState({
   const accentClasses = {
     emerald: {
       glow: "bg-emerald-400/10",
-      iconBox:
-        "border-emerald-200/80 bg-emerald-50 text-emerald-700",
+      iconBox: "border-emerald-200/80 bg-emerald-50 text-emerald-700",
       line: "bg-emerald-500",
       dot: "bg-emerald-500",
       eyebrow: "text-emerald-700",
@@ -86,8 +88,7 @@ export function EmptyState({
 
     slate: {
       glow: "bg-slate-400/10",
-      iconBox:
-        "border-slate-200 bg-slate-50 text-slate-600",
+      iconBox: "border-slate-200 bg-slate-50 text-slate-600",
       line: "bg-slate-400",
       dot: "bg-slate-400",
       eyebrow: "text-slate-500",
@@ -95,13 +96,49 @@ export function EmptyState({
 
     amber: {
       glow: "bg-amber-400/10",
-      iconBox:
-        "border-amber-200/80 bg-amber-50 text-amber-700",
+      iconBox: "border-amber-200/80 bg-amber-50 text-amber-700",
       line: "bg-amber-500",
       dot: "bg-amber-500",
       eyebrow: "text-amber-700",
     },
   }[config.accent];
+
+  if (compact) {
+    return (
+      <div
+        aria-live="polite"
+        className={cn(
+          "flex min-w-0 items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-left",
+          className,
+        )}
+      >
+        <span
+          className={cn(
+            "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border",
+            accentClasses.iconBox,
+          )}
+        >
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div className="min-w-0">
+          <p
+            className={cn(
+              "text-[10px] font-bold uppercase tracking-[.18em]",
+              accentClasses.eyebrow,
+            )}
+          >
+            {config.eyebrow}
+          </p>
+          <p className="mt-0.5 text-sm font-semibold text-slate-900">{title}</p>
+          {description && (
+            <p className="mt-1 text-xs leading-5 text-slate-600">
+              {description}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section
@@ -202,21 +239,11 @@ export function EmptyState({
             accentClasses.eyebrow,
           )}
         >
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              accentClasses.dot,
-            )}
-          />
+          <span className={cn("h-1.5 w-1.5 rounded-full", accentClasses.dot)} />
 
           <span>{config.eyebrow}</span>
 
-          <span
-            className={cn(
-              "h-px w-8",
-              accentClasses.line,
-            )}
-          />
+          <span className={cn("h-px w-8", accentClasses.line)} />
         </div>
 
         {/* Artifact */}
@@ -286,11 +313,7 @@ export function EmptyState({
               accentClasses.iconBox,
             )}
           >
-            <Icon
-              className="h-8 w-8"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
+            <Icon className="h-8 w-8" strokeWidth={1.5} aria-hidden="true" />
 
             {/* Small discovery marker */}
             <span
@@ -311,10 +334,7 @@ export function EmptyState({
                 shadow-sm
               "
             >
-              <Sparkles
-                className="h-3 w-3 text-amber-500"
-                strokeWidth={1.8}
-              />
+              <Sparkles className="h-3 w-3 text-amber-500" strokeWidth={1.8} />
             </span>
           </div>
         </div>
@@ -368,11 +388,7 @@ export function EmptyState({
               <Button
                 rounded="pill"
                 onClick={action.onClick}
-                leftIcon={
-                  ActionIcon ? (
-                    <ActionIcon size={16} />
-                  ) : undefined
-                }
+                leftIcon={ActionIcon ? <ActionIcon size={16} /> : undefined}
               >
                 {action.label}
               </Button>
@@ -384,9 +400,7 @@ export function EmptyState({
                 rounded="pill"
                 onClick={secondaryAction.onClick}
                 leftIcon={
-                  SecondaryIcon ? (
-                    <SecondaryIcon size={16} />
-                  ) : undefined
+                  SecondaryIcon ? <SecondaryIcon size={16} /> : undefined
                 }
               >
                 {secondaryAction.label}

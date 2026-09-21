@@ -39,4 +39,9 @@ export interface AuthContextState {
   step: string | null;
   interests: string[];
   province: string;
+  profileLabel: string;
+  updateAccount: (details: { name: string; profile?: string }) => void;
+  updatePreferences: (interests: string[], province: string) => void;
+  saveAvatar: (file: File) => Promise<void>;
+  removeAvatar: () => Promise<void>;
 }

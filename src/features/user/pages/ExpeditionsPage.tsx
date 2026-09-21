@@ -1,0 +1,180 @@
+import { Link } from "react-router-dom";
+import { EmptyState } from "@/shared/components/feedback/EmptyState";
+import { motion, useReducedMotion } from "framer-motion";
+import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
+import { useJourney, type ExpeditionStatus } from "../contexts/JourneyContext";
+import { DemoNote, PageHeading } from "../components/UserParts";
+
+const statusText: Record<ExpeditionStatus, string> = {
+  locked: "Verrouillée",
+  available: "Disponible",
+  active: "En cours",
+  completed: "Terminée",
+};
+
+export function ExpeditionsPage() {
+  const journey = useJourney();
+  const reducedMotion = useReducedMotion();
+  return (
+    <div className="space-y-6">
+      <PageHeading
+        eyebrow="Parcours d'exploration"
+        title="Mes expéditions"
+        description="Avancez d'une trace à l'autre pour relier mémoire, cultures et patrimoine. Les étapes interactives ci-dessous servent à éprouver le futur système."
+      />
+      <DemoNote>
+        Expéditions de démonstration. Les prérequis, les étapes et les liens
+        vers les badges ne sont pas des règles officielles HERITIA. Chaque
+        action est conservée localement pour ce compte.
+      </DemoNote>
+      <div className="grid gap-6 xl:grid-cols-2">
+        {journeyExpeditions.map((expedition, index) => {
+          const status = journey.expeditionStatus(expedition);
+          const progress = journey.expeditionProgress(expedition);
+          const prerequisite = journeyExpeditions.find(
+            (item) => item.id === expedition.prerequisiteId,
+          );
+          const badge = journeyBadges.find(
+            (item) => item.id === expedition.badgeId,
+          );
+          return (
+            <motion.article
+              key={expedition.id}
+              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.24,
+                delay: reducedMotion ? 0 : index * 0.05,
+              }}
+              className="min-w-0"
+            >
+              {status === "locked" && (
+                <EmptyState
+                  compact
+                  variant="locked"
+                  title="Expédition à découvrir"
+                  className="mb-2"
+                />
+              )}
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div className="relative h-48 overflow-hidden bg-emerald-950 sm:h-56">
+                  <img
+                    loading="lazy"
+                    src={expedition.image}
+                    alt={`Image associée au thème ${expedition.theme}`}
+                    className={`h-full w-full object-cover ${status === "locked" ? "saturate-50" : ""}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#062e28]/90 via-transparent to-transparent" />
+                  <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-2 text-white">
+                    <p className="text-xs font-bold uppercase tracking-[.18em]">
+                      {expedition.theme}
+                    </p>
+                    <span className="rounded-full border border-white/30 bg-emerald-950/70 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                      {statusText[status]}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h2 className="text-2xl font-semibold text-slate-950">
+                    {expedition.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {expedition.summary}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <span>
+                      {
+                        expedition.steps.filter((step) =>
+                          journey.state.completedStepIds.includes(step.id),
+                        ).length
+                      }{" "}
+                      / {expedition.steps.length} étapes
+                    </span>
+                    <span>{progress} %</span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full bg-emerald-700 transition-[width] motion-reduce:transition-none"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  {status === "locked" && (
+                    <p className="mt-5 rounded-xl bg-slate-100 p-3 text-sm text-slate-700">
+                      Prototype : terminer « {prerequisite?.title} » pour ouvrir
+                      ce parcours.
+                    </p>
+                  )}
+                  {status === "available" && (
+                    <button
+                      onClick={() => journey.startExpedition(expedition.id)}
+                      className="mt-5 rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-900"
+                    >
+                      Commencer l'expédition
+                    </button>
+                  )}
+                  {status === "active" && (
+                    <div className="mt-5 space-y-3 border-t border-slate-100 pt-5">
+                      <h3 className="text-sm font-semibold text-emerald-900">
+                        Étapes de découverte
+                      </h3>
+                      {expedition.steps.map((step) => {
+                        const done = journey.state.completedStepIds.includes(
+                          step.id,
+                        );
+                        return (
+                          <div
+                            key={step.id}
+                            className={`rounded-xl border p-4 ${done ? "border-emerald-200 bg-emerald-50" : "border-slate-200"}`}
+                          >
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div>
+                                <p className="font-semibold text-slate-900">
+                                  {step.title}
+                                </p>
+                                <p className="mt-1 text-sm leading-6 text-slate-600">
+                                  {step.description}
+                                </p>
+                              </div>
+                              <span className="text-xs font-semibold text-emerald-800">
+                                {done ? "Découverte" : "À découvrir"}
+                              </span>
+                            </div>
+                            {!done && (
+                              <button
+                                onClick={() =>
+                                  journey.completeStep(expedition.id, step.id)
+                                }
+                                className="mt-3 rounded-full border border-emerald-700 px-4 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-50"
+                              >
+                                Valider cette étape de démonstration
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                  {status === "completed" && (
+                    <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-950">
+                      Parcours terminé dans la démonstration. Distinction
+                      révélée : {badge?.name}.
+                    </p>
+                  )}
+                  <div className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    Distinction associée :{" "}
+                    <Link
+                      to="/profile/badges"
+                      className="font-semibold text-emerald-800 hover:underline"
+                    >
+                      {badge?.name}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

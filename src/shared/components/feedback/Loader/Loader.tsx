@@ -86,6 +86,7 @@ export function Loader({
             h-4
             w-4
             animate-spin
+            motion-reduce:animate-none
             text-emerald-600
           "
           strokeWidth={1.8}
@@ -139,6 +140,7 @@ export function Loader({
               absolute
               inset-0
               animate-spin
+              motion-reduce:animate-none
               rounded-full
               border-2
               border-transparent
@@ -260,6 +262,7 @@ function LoaderContent({
             absolute
             -inset-2
             animate-[spin_5s_linear_infinite]
+            motion-reduce:animate-none
             rounded-full
             border
             border-dashed
@@ -275,6 +278,7 @@ function LoaderContent({
             absolute
             inset-3
             animate-[spin_3s_linear_infinite_reverse]
+            motion-reduce:animate-none
             rounded-full
             border
             border-slate-200
@@ -311,6 +315,7 @@ function LoaderContent({
               `
               text-emerald-700
               animate-pulse
+              motion-reduce:animate-none
               `,
               large
                 ? "h-7 w-7"

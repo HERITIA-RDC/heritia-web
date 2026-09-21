@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { authService, type StoredProfile } from "./auth.service";
+import { avatarService } from "./avatar.service";
 import type { AuthContextState, AuthUser } from "./auth.types";
 
 export const AuthContext = createContext<AuthContextState | undefined>(undefined);
@@ -12,6 +13,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return authService.profiles().find(profile => profile.user.id === id)?.user ?? null;
   });
   const [isLoading, setIsLoading] = useState(false);
+  const avatarUrl = useRef<string | null>(null);
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    avatarService.get(user.id).then(blob => {
+      if (!active || !blob) return;
+      const nextUrl = URL.createObjectURL(blob);
+      if (avatarUrl.current) URL.revokeObjectURL(avatarUrl.current);
+      avatarUrl.current = nextUrl;
+      setUser(current => current?.id === user.id ? { ...current, avatar: nextUrl } : current);
+    }).catch(() => {});
+    return () => { active = false; if (avatarUrl.current) { URL.revokeObjectURL(avatarUrl.current); avatarUrl.current = null; } };
+  }, [user?.id]);
   const profile = useCallback(() => authService.profiles().find(item => item.user.id === user?.id), [user]);
 
   const register = useCallback(async (details: { name: string; firstName: string; email: string; password: string; age?: string; sex?: string; profile?: string }) => {
@@ -22,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (profiles.some(item => item.user.email === email)) throw new Error("Cette adresse e-mail possède déjà un compte.");
       const salt = crypto.randomUUID();
       const next: StoredProfile = {
-        user: { id: crypto.randomUUID(), name: details.firstName.trim(), email, role: "Explorateur", level: 1, progress: 0 },
+        user: { id: crypto.randomUUID(), name: `${details.firstName.trim()} ${details.name.trim()}`.trim(), email, role: "Explorateur", level: 1, progress: 0 },
         salt, passwordHash: await authService.hash(details.password, salt), verified: false,
         step: "verify-email", interests: [], age: details.age, sex: details.sex, profile: details.profile,
       };
@@ -52,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (index < 0) throw new Error("Compte introuvable.");
     profiles[index] = change(profiles[index]);
     authService.saveProfiles(profiles);
-    setUser(profiles[index].user);
+    setUser(current => ({ ...profiles[index].user, avatar: current?.avatar ?? profiles[index].user.avatar }));
   }, [user]);
 
   const verifyEmail = useCallback((code: string) => {
@@ -62,7 +76,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updatePersonalization = useCallback((interests: string[], province: string) => {
     update(item => ({ ...item, interests, province, step: "account-created" }));
   }, [update]);
+  const updatePreferences = useCallback((interests: string[], province: string) => {
+    update(item => ({ ...item, interests, province }));
+  }, [update]);
   const advanceToPersonalization = useCallback(() => update(item => ({ ...item, step: "personalization" })), [update]);
+  const updateAccount = useCallback((details: { name: string; profile?: string }) => {
+    update(item => ({ ...item, user: { ...item.user, name: details.name.trim() }, profile: details.profile }));
+  }, [update]);
+  const saveAvatar = useCallback(async (file: File) => {
+    if (!user) throw new Error("Connectez-vous pour modifier votre photo.");
+    const blob = await avatarService.prepare(file);
+    await avatarService.save(user.id, blob);
+    const nextUrl = URL.createObjectURL(blob);
+    if (avatarUrl.current) URL.revokeObjectURL(avatarUrl.current);
+    avatarUrl.current = nextUrl;
+    setUser(current => current?.id === user.id ? { ...current, avatar: nextUrl } : current);
+  }, [user]);
+  const removeAvatar = useCallback(async () => {
+    if (!user) throw new Error("Connectez-vous pour modifier votre photo.");
+    await avatarService.remove(user.id);
+    const profiles = authService.profiles();
+    authService.saveProfiles(profiles.map(item => item.user.id === user.id ? { ...item, user: { ...item.user, avatar: undefined } } : item));
+    if (avatarUrl.current) URL.revokeObjectURL(avatarUrl.current);
+    avatarUrl.current = null;
+    setUser(current => current?.id === user.id ? { ...current, avatar: undefined } : current);
+  }, [user]);
   const complete = useCallback(() => update(item => ({ ...item, step: "done" })), [update]);
   const signOut = useCallback(() => { authService.saveSession(null); setUser(null); }, []);
   const signInDemo = useCallback(() => {}, []);
@@ -71,6 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isLoading, signInDemo, signOut, register, login, verifyEmail,
     updatePersonalization, advanceToPersonalization, complete, step: profile()?.step ?? null,
     interests: profile()?.interests ?? [], province: profile()?.province ?? "",
-  }), [user, isLoading, signInDemo, signOut, register, login, verifyEmail, updatePersonalization, advanceToPersonalization, complete, profile]);
+    profileLabel: profile()?.profile ?? "", updateAccount, updatePreferences, saveAvatar, removeAvatar,
+  }), [user, isLoading, signInDemo, signOut, register, login, verifyEmail, updatePersonalization, updatePreferences, advanceToPersonalization, complete, profile, updateAccount, saveAvatar, removeAvatar]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

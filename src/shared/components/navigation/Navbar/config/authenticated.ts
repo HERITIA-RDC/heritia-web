@@ -10,7 +10,7 @@ import {
 export const authenticatedNavigation = {
   passport: {
     label: "Passeport Culturel",
-    href: "/passport",
+    href: "/profile/passport",
     icon: ScrollText,
   },
 
@@ -24,7 +24,7 @@ export const authenticatedNavigation = {
     {
       id: "dashboard",
       label: "Tableau de bord",
-      href: "/dashboard",
+      href: "/profile",
       icon: LayoutDashboard,
     },
 
@@ -38,21 +38,21 @@ export const authenticatedNavigation = {
     {
       id: "passport",
       label: "Passeport Culturel",
-      href: "/passport",
+      href: "/profile/passport",
       icon: ScrollText,
     },
 
     {
       id: "security",
       label: "Sécurité",
-      href: "/settings/security",
+      href: "/profile/settings",
       icon: ShieldCheck,
     },
 
     {
       id: "settings",
       label: "Paramètres",
-      href: "/settings",
+      href: "/profile/settings",
       icon: Settings,
     },
   ],

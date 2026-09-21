@@ -1,49 +1,17 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 
-import {
-  Award,
-  BookOpen,
-  Compass,
-  HelpCircle,
-  LogOut,
-  Settings,
-  User,
-} from "lucide-react";
+import { LogOut } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
 import { useAuth } from "@/shared/auth";
 import { useNavigate } from "react-router-dom";
+import { userDestinations } from "@/features/user/data/user-content";
 
 interface UserMenuDropdownProps {
   className?: string;
 }
 
-const menuItems = [
-  {
-    icon: User,
-    label: "Mon profil",
-  },
-  {
-    icon: BookOpen,
-    label: "Passeport culturel",
-  },
-  {
-    icon: Award,
-    label: "Mes badges",
-  },
-  {
-    icon: Compass,
-    label: "Mes expéditions",
-  },
-  {
-    icon: Settings,
-    label: "Paramètres",
-  },
-  {
-    icon: HelpCircle,
-    label: "Centre d'aide",
-  },
-];
+const menuItems = userDestinations;
 
 export function UserMenuDropdown({
   className,
@@ -96,9 +64,10 @@ export function UserMenuDropdown({
 
         <DropdownMenu.Separator className="my-2 h-px bg-slate-200" />
 
-        {menuItems.map(({ icon: Icon, label }) => (
+        {menuItems.map(({ icon: Icon, label, href }) => (
           <DropdownMenu.Item
             key={label}
+            onSelect={() => navigate(href)}
             className="
               flex
               cursor-pointer

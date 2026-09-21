@@ -27,5 +27,5 @@ export function AuthJourney({ step }: { step: "verify-email" | "first-login" | "
     auth.updatePersonalization(interests, province);
     navigate("/auth/account-created");
   }} />;
-  return <AccountCreatedPage userName={auth.user.name} onStartExploring={() => { auth.complete(); navigate("/"); }} />;
+  return <AccountCreatedPage userName={auth.user.name} onStartExploring={() => { auth.complete(); navigate("/profile"); }} />;
 }
