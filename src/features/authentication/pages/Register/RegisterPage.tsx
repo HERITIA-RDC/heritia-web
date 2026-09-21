@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom"
+import { useAuth } from "@/shared/auth";
+import { useToast } from "@/shared/components/feedback/Toast/useToast";
 
 import { Button } from "@/shared/components/ui/Button/Button";
 import { Checkbox } from "@/shared/components/ui/Checkbox/Checkbox";
@@ -214,6 +216,9 @@ export function RegisterPage({
 }: RegisterPageProps) {
 
    const navigate = useNavigate();
+  const auth = useAuth();
+  const toast = useToast();
+  const [submitError, setSubmitError] = useState("");
 
   const onLogin = () => {
     navigate("/login");
@@ -308,12 +313,24 @@ export function RegisterPage({
     onAcceptedTermsChange?.(value);
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
 
-    onSubmit?.();
+    if (onSubmit) { onSubmit(); return; }
+    setSubmitError("");
+    if (!currentName.trim() || !currentFirstName.trim() || !/^\S+@\S+\.\S+$/.test(currentEmail) || currentPassword.length < 8 || currentPassword !== currentConfirmPassword || !currentAcceptedTerms) {
+      setSubmitError("Vérifiez les champs requis, le mot de passe et l'acceptation des conditions.");
+      return;
+    }
+    try {
+      await auth.register({ name: currentName, firstName: currentFirstName, email: currentEmail, password: currentPassword, age: currentAge, sex: currentSex, profile: currentProfile });
+      toast.success("Compte créé", "Poursuivez la vérification de votre adresse.");
+      navigate("/auth/verify-email");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Inscription impossible.");
+    }
   }
 
   /* =========================================================
@@ -347,7 +364,7 @@ export function RegisterPage({
             sm:py-12
 
             lg:px-8
-            lg:py-14
+            lg:py-10
           "
         >
           <div
@@ -435,6 +452,7 @@ export function RegisterPage({
                 space-y-5
               "
             >
+              {submitError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
 
               {/* =================================================
                   IDENTITY

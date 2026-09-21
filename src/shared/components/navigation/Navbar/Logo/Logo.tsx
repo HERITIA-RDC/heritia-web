@@ -54,7 +54,7 @@ export function Logo({
 </div>
 
       {!compact && (
-        <div className="flex flex-col leading-none">
+        <div className="hidden flex-col leading-none sm:flex">
           <span className="text-lg font-bold tracking-wide text-emerald-700">
             {title}
           </span>

@@ -15,12 +15,7 @@ export function Navigation({
     >
       <ul className="flex h-full items-center">
         {navbarConfig.navigation.map((item) => (
-          <li
-            key={item.id}
-            className="relative flex h-full items-center"
-          >
-            <NavigationItem item={item} />
-          </li>
+          <NavigationItem key={item.id} item={item} />
         ))}
       </ul>
     </nav>

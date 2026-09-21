@@ -90,7 +90,7 @@ export function NavigationDropdown({
           items-center
           gap-2
 
-          px-4
+          px-2
 
           text-sm
           font-semibold

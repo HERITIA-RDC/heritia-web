@@ -19,13 +19,11 @@ interface NotificationsProps {
 /**
  * Bouton officiel des notifications HERITIA.
  *
- * Le mode compact est utilisé sur les interfaces
- * où l'espace horizontal est limité.
+ * Conserve une zone tactile commune aux actions de la Navbar.
  */
 export function Notifications({
   count = 0,
   hasUnread = false,
-  compact = false,
   className,
   onClick,
 }: NotificationsProps) {
@@ -63,25 +61,12 @@ export function Notifications({
           focus-visible:ring-2
           focus-visible:ring-emerald-500
         `,
-        compact
-          ? `
-            h-8
-            w-8
-          `
-          : `
-            h-9
-            w-9
-          `,
+        "h-10 w-10 p-0",
         className,
       )}
     >
       <Bell
-        className={cn(
-          compact
-            ? "h-4.5 w-4.5"
-            : "h-5 w-5",
-          "text-slate-700 transition-colors",
-        )}
+        className="h-5 w-5 text-slate-700 transition-colors"
       />
 
       {hasUnread && (

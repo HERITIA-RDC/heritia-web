@@ -44,7 +44,7 @@ export function Guardian({
       aria-label="Ouvrir l'Esprit Sage"
       title="Esprit Sage"
       className={cn(
-        "relative",
+        "relative shrink-0 border border-slate-200 bg-white shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500",
         compact
           ? `
             h-10
@@ -62,10 +62,7 @@ export function Guardian({
       <div className="relative">
         <Compass
           className={cn(
-            "transition-colors duration-200",
-            compact
-              ? "h-5 w-5"
-              : "h-5 w-5",
+            "h-5 w-5 transition-colors duration-200",
             online
               ? "text-emerald-600"
               : "text-slate-400",

@@ -1,95 +1,56 @@
 import {
   Menu,
-  Search,
   X,
 } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
+import { Button } from "@/shared/components/ui/Button";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/shared/auth";
+import { useEffect } from "react";
 
 import { MobileNavigationItem } from "./MobileNavigationItem";
 import { navbarConfig } from "./navbar.config";
 import { useNavbar } from "./use-navbar";
+import { LoginButton, GetStartedButton } from "./VisitorActions";
 
 export function MobileNavigation() {
   const navigate = useNavigate();
+  const { isAuthenticated, user, signOut } = useAuth();
 
   const handleGetStarted = () => {
+    setMobileOpen(false);
     navigate("/auth");
   };
 
   const handleLogin = () => {
+    setMobileOpen(false);
     navigate("/login");
   };
 
   const {
     mobileOpen,
     setMobileOpen,
-    setSearchOpen,
   } = useNavbar();
-
-  function handleSearch() {
-    setMobileOpen(false);
-    setSearchOpen(true);
-  }
 
   function handleMenu() {
     setMobileOpen(!mobileOpen);
   }
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [mobileOpen, setMobileOpen]);
+
   return (
     <>
-      {/* =====================================================
-          MOBILE / TABLET ACTIONS
-          Visible below lg breakpoint
-      ===================================================== */}
-      <div
-        className="
-          flex
-          items-center
-          gap-1
-          sm:gap-2
-          lg:hidden
-        "
-      >
-        {/* Search */}
-        <button
-          type="button"
-          onClick={handleSearch}
-          aria-label="Rechercher"
-          className="
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
-            rounded-full
-            text-slate-600
-            transition-all
-            duration-200
-            hover:bg-emerald-50
-            hover:text-emerald-700
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-emerald-500
-            focus-visible:ring-offset-2
-            sm:h-11
-            sm:w-11
-          "
-        >
-          <Search
-            className="
-              h-5
-              w-5
-              sm:h-5.25
-              sm:w-5.25
-            "
-          />
-        </button>
-
-        {/* Menu */}
-        <button
+      {/* Navigation compacte sous la largeur nécessaire au menu complet. */}
+      <div className="contents 2xl:hidden">
+        <Button
           type="button"
           onClick={handleMenu}
           aria-label={
@@ -99,34 +60,16 @@ export function MobileNavigation() {
           }
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
-          className="
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
-            rounded-full
-            text-slate-700
-            transition-all
-            duration-200
-            hover:bg-emerald-50
-            hover:text-emerald-700
-            focus-visible:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-emerald-500
-            focus-visible:ring-offset-2
-            sm:h-11
-            sm:w-11
-          "
+          variant="ghost"
+          size="icon"
+          rounded="pill"
+          className="h-10 w-10 shrink-0 border border-slate-200 bg-white p-0 text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500"
         >
           {mobileOpen ? (
             <X
               className="
                 h-5
                 w-5
-                sm:h-5.25
-                sm:w-5.25
               "
             />
           ) : (
@@ -134,12 +77,10 @@ export function MobileNavigation() {
               className="
                 h-5
                 w-5
-                sm:h-5.25
-                sm:w-5.25
               "
             />
           )}
-        </button>
+        </Button>
       </div>
 
       {/* =====================================================
@@ -147,6 +88,8 @@ export function MobileNavigation() {
       ===================================================== */}
       <div
         id="mobile-navigation"
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={cn(
           `
           absolute
@@ -162,7 +105,7 @@ export function MobileNavigation() {
           transition-all
           duration-300
           ease-out
-          lg:hidden
+          2xl:hidden
           `,
           mobileOpen
             ? `
@@ -189,7 +132,7 @@ export function MobileNavigation() {
             sm:py-6
             md:mx-auto
             md:max-w-3xl
-            lg:hidden
+            2xl:hidden
           "
           aria-label="Navigation mobile"
         >
@@ -230,7 +173,7 @@ export function MobileNavigation() {
           {/* =================================================
               VISITOR ACTIONS
           ================================================= */}
-          <div
+          {!isAuthenticated ? <div
             className="
               space-y-2
               sm:flex
@@ -238,63 +181,9 @@ export function MobileNavigation() {
               sm:space-y-0
             "
           >
-            {/* Sign in */}
-            <button
-              type="button"
-              onClick={handleLogin}
-              className="
-                w-full
-                rounded-xl
-                border
-                border-emerald-600
-                px-4
-                py-3
-                text-sm
-                font-semibold
-                text-emerald-700
-                transition-all
-                duration-200
-                hover:bg-emerald-50
-                focus-visible:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-emerald-500
-                focus-visible:ring-offset-2
-                sm:flex-1
-                sm:py-3.5
-              "
-            >
-              Se connecter
-            </button>
-
-            {/* Start */}
-            <button
-              type="button"
-              onClick={handleGetStarted}
-              className="
-                w-full
-                rounded-xl
-                bg-emerald-700
-                px-4
-                py-3
-                text-sm
-                font-semibold
-                text-white
-                shadow-sm
-                transition-all
-                duration-200
-                hover:bg-emerald-800
-                hover:shadow-md
-                focus-visible:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-emerald-500
-                focus-visible:ring-offset-2
-                sm:flex-1
-                sm:py-3.5
-              "
-            >
-              Commencer
-            </button>
-          </div>
+            <LoginButton onClick={handleLogin} className="h-11 w-full sm:flex-1" />
+            <GetStartedButton onClick={handleGetStarted} className="h-11 w-full sm:flex-1" />
+          </div> : <div className="space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700"><p className="font-semibold">{user?.name}</p><button type="button" onClick={() => { signOut(); setMobileOpen(false); navigate("/"); }} className="rounded-xl px-4 py-3 text-red-700 focus-visible:ring-2 focus-visible:ring-emerald-500">Déconnexion</button></div>}
         </nav>
       </div>
     </>

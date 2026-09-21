@@ -17,7 +17,6 @@ export { PasswordStrength, calculatePasswordStrength } from "./components/Passwo
 export { SocialLogin } from "./components/SocialLogin";
 export { AuthProvider, useAuth } from "./hooks/useAuth";
 export { usePasswordStrength } from "./hooks/usePasswordStrength";
-export type { AuthAdapter } from "./hooks/useAuth";
 export * from "./types";
 export * from "./data/auth-content";
 export * from "./data/interests";

@@ -8,7 +8,7 @@ export function NavbarCenter() {
         flex-1
         justify-center
 
-        lg:flex
+        2xl:flex
       "
     >
       <Navigation />

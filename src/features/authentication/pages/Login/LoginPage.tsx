@@ -14,6 +14,8 @@ import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
 
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/shared/auth";
+import { useToast } from "@/shared/components/feedback/Toast/useToast";
 
 interface LoginPageProps {
   email?: string;
@@ -55,6 +57,9 @@ export function LoginPage({
   isLoading = false,
 }: LoginPageProps) {
   const navigate = useNavigate();
+  const auth = useAuth();
+  const toast = useToast();
+  const [submitError, setSubmitError] = useState("");
 
   const onCreateAccount = () => {
     navigate("/register");
@@ -91,12 +96,20 @@ export function LoginPage({
     onPasswordChange?.(value);
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: React.FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
 
-    onSubmit?.();
+    if (onSubmit) { onSubmit(); return; }
+    setSubmitError("");
+    try {
+      const step = await auth.login(currentEmail, currentPassword);
+      toast.success("Connexion réussie");
+      navigate(step === "done" ? "/" : `/auth/${step}`);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Connexion impossible.");
+    }
   }
 
   function handleRememberMeChange(
@@ -132,7 +145,7 @@ export function LoginPage({
             sm:py-12
 
             lg:px-8
-            lg:py-16
+            lg:py-12
           "
         >
 
@@ -235,6 +248,7 @@ export function LoginPage({
                 space-y-5
               "
             >
+              {submitError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
 
               {/* =================================================
                   EMAIL
@@ -317,7 +331,7 @@ export function LoginPage({
 
                 <button
                   type="button"
-                  onClick={onForgotPassword}
+                  onClick={onForgotPassword ?? (() => toast.info("Bientôt disponible", "La récupération du mot de passe sera disponible avec le backend."))}
                   className="
                     shrink-0
                     text-[11px]
@@ -411,7 +425,7 @@ export function LoginPage({
 
               <button
                 type="button"
-                onClick={onGoogleLogin}
+                onClick={onGoogleLogin ?? (() => toast.info("Bientôt disponible", "La connexion Google sera disponible avec le backend."))}
                 className="
                   inline-flex
                   h-10
@@ -454,7 +468,7 @@ export function LoginPage({
 
               <button
                 type="button"
-                onClick={onAppleLogin}
+                onClick={onAppleLogin ?? (() => toast.info("Bientôt disponible", "La connexion Apple sera disponible avec le backend."))}
                 className="
                   inline-flex
                   h-10

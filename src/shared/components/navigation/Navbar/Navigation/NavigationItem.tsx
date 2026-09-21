@@ -34,11 +34,8 @@ export function NavigationItem({
   }
 
   return (
-    <NavigationLink
-      item={item}
-      active={active}
-      className={className}
-      onClick={onClick}
-    />
+    <li className="relative flex h-full items-center">
+      <NavigationLink item={item} active={active} className={className} onClick={onClick} />
+    </li>
   );
 }

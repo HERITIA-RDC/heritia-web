@@ -83,11 +83,8 @@ import {
   WelcomePage,
   LoginPage,
   RegisterPage,
-  VerifyEmailPage,
-  FirstLoginPage,
-  PersonalizationPage,
-  AccountCreatedPage,
 } from "@/features/authentication";
+import { AuthJourney } from "@/features/authentication/pages/AuthJourney";
 
 export const PublicLayout = () => {
   return (
@@ -147,19 +144,19 @@ export const router = createBrowserRouter([
       },
       {
         path: "verify-email",
-        element: <VerifyEmailPage />,
+        element: <AuthJourney step="verify-email" />,
       },
       {
         path: "first-login",
-        element: <FirstLoginPage />,
+        element: <AuthJourney step="first-login" />,
       },
       {
         path: "personalization",
-        element: <PersonalizationPage />,
+        element: <AuthJourney step="personalization" />,
       },
       {
         path: "account-created",
-        element: <AccountCreatedPage />,
+        element: <AuthJourney step="account-created" />,
       },
     ],
   },

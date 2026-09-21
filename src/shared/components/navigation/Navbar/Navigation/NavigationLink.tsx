@@ -45,7 +45,7 @@ export function NavigationLink({
         gap-2
 
         py-3
-        px-3
+        px-2
 
         text-[15px]
         font-semibold

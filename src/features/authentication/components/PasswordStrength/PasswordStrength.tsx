@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { CheckCircle2, Circle } from "lucide-react";
 import type { PasswordStrength as PasswordStrengthResult } from "../../types";
 import { cn } from "@/shared/utils/cn";

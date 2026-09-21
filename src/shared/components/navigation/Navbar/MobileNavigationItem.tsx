@@ -176,6 +176,8 @@ export function MobileNavigationItem({
           ======================================================== */}
       <div
         id={`mobile-submenu-${item.id}`}
+        aria-hidden={!open}
+        inert={!open}
         className={cn(
           `
           grid

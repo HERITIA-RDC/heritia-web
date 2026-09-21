@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
+import { useAuth } from "@/shared/auth";
+import { useNavigate } from "react-router-dom";
 
 interface UserMenuDropdownProps {
   className?: string;
@@ -46,15 +48,19 @@ const menuItems = [
 export function UserMenuDropdown({
   className,
 }: UserMenuDropdownProps) {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
   return (
     <DropdownMenu.Portal>
       <DropdownMenu.Content
         sideOffset={10}
         align="end"
+        collisionPadding={8}
         className={cn(
           `
           z-50
           w-80
+          max-w-[calc(100vw-1rem)]
 
           rounded-3xl
 
@@ -80,11 +86,11 @@ export function UserMenuDropdown({
 
         <div className="rounded-2xl bg-slate-50 p-4">
           <p className="font-semibold text-slate-900">
-            Hubert Lubula
+            {user?.name ?? "Explorateur"}
           </p>
 
           <p className="mt-1 text-sm text-slate-500">
-            Explorateur • Niveau 1
+            {user?.role ?? "Explorateur"}
           </p>
         </div>
 
@@ -127,6 +133,7 @@ export function UserMenuDropdown({
         <DropdownMenu.Separator className="my-2 h-px bg-slate-200" />
 
         <DropdownMenu.Item
+          onSelect={() => { signOut(); navigate("/"); }}
           className="
             flex
             cursor-pointer

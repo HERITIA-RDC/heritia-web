@@ -30,4 +30,13 @@ export interface AuthContextState {
   signInDemo: () => void;
 
   signOut: () => void;
+  register: (details: { name: string; firstName: string; email: string; password: string; age?: string; sex?: string; profile?: string }) => Promise<AuthUser>;
+  login: (email: string, password: string) => Promise<string>;
+  verifyEmail: (code: string) => void;
+  updatePersonalization: (interests: string[], province: string) => void;
+  complete: () => void;
+  advanceToPersonalization: () => void;
+  step: string | null;
+  interests: string[];
+  province: string;
 }

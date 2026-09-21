@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
+import { useLocation } from "react-router-dom";
+import { AUTH_CONTENT } from "../../data/auth-content";
+import heritageImage from "@/assets/images/african-culture.jpg";
+import natureImage from "@/assets/images/heritia-waterfall.jpg";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -24,6 +28,9 @@ export function AuthLayout({
   maxWidth = "md",
   showBackground = true,
 }: AuthLayoutProps) {
+  const location = useLocation();
+  const page = ({ "verify-email": "verifyEmail", "first-login": "firstLogin", "account-created": "accountCreated" } as Record<string, string>)[location.pathname.split("/").pop() ?? ""] ?? location.pathname.split("/").pop() ?? "welcome";
+  const scene = AUTH_CONTENT[page as keyof typeof AUTH_CONTENT] ?? AUTH_CONTENT.welcome;
   return (
     <main
       className={cn(
@@ -34,7 +41,7 @@ export function AuthLayout({
           w-full
           items-center
           justify-center
-          overflow-hidden
+          overflow-x-hidden
           px-4
           py-8
 
@@ -89,6 +96,16 @@ export function AuthLayout({
           CONTENT
       ================================================= */}
 
+      <div className="relative z-10 grid w-full max-w-7xl overflow-hidden rounded-3xl bg-white shadow-xl lg:min-h-[min(760px,calc(100vh-4rem))] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <aside className="relative hidden min-h-[600px] overflow-hidden bg-emerald-950 text-white lg:flex lg:flex-col lg:justify-end">
+          <img src={page === "personalization" ? natureImage : heritageImage} alt="Patrimoine culturel et naturel à explorer" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/45 to-transparent" />
+          <div className="relative p-10 xl:p-14">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">HERITIA RDC</p>
+            <h2 className="max-w-lg text-4xl font-bold leading-tight tracking-tight xl:text-5xl">{scene.title}</h2>
+            <p className="mt-5 max-w-md text-base leading-7 text-emerald-50">{scene.subtitle}</p>
+          </div>
+        </aside>
       <div
         className={cn(
           `
@@ -97,10 +114,12 @@ export function AuthLayout({
             w-full
           `,
           maxWidthClasses[maxWidth],
+          "mx-auto min-w-0 lg:max-w-[560px] lg:overflow-y-auto",
           contentClassName,
         )}
       >
         {children}
+      </div>
       </div>
     </main>
   );

@@ -42,7 +42,7 @@ export function AuthHeader({
           TOP ROW
       ================================================= */}
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between lg:pl-2.5 lg:pt-2.5">
         {/* Logo */}
 
         {showLogo ? (

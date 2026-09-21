@@ -337,7 +337,7 @@ export function VerifyEmailPage({
                   text-slate-500
                 "
               >
-                Nous avons envoyé un code de
+                En mode démonstration, saisissez un code de
                 vérification à
               </p>
 
@@ -389,7 +389,7 @@ export function VerifyEmailPage({
                     text-slate-400
                   "
                 >
-                  Entrez le code reçu
+                  Entrez six chiffres
                 </p>
               </div>
 

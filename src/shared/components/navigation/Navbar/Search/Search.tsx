@@ -1,6 +1,7 @@
 import { Search as SearchIcon } from "lucide-react";
 
 import { Input } from "@/shared/components/ui/Input";
+import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
 import { useNavbar } from "../use-navbar";
@@ -15,6 +16,7 @@ interface SearchProps {
   onClick?: () => void;
 
   onFocus?: () => void;
+  compact?: boolean;
 }
 
 /**
@@ -30,6 +32,7 @@ export function Search({
   className,
   onClick,
   onFocus,
+  compact = false,
 }: SearchProps) {
   const { setSearchOpen } = useNavbar();
 
@@ -43,6 +46,10 @@ export function Search({
     setSearchOpen(true);
 
     onFocus?.();
+  }
+
+  if (compact) {
+    return <Button type="button" variant="ghost" size="icon" rounded="pill" onClick={openSearch} aria-label="Ouvrir la recherche HERITIA" className={cn("h-10 w-10 shrink-0 border border-slate-200 bg-white p-0 text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500", className)}><SearchIcon className="h-5 w-5" /></Button>;
   }
 
   return (
