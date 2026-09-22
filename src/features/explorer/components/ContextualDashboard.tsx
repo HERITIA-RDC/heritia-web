@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { ExplorerExperience } from "./ExplorerExperience";
 import { topicById } from "../data/explorer-catalog";
@@ -29,6 +30,12 @@ const availability: Record<string, string> = {
     "Les pratiques et récits validés seront présentés avec leurs communautés sources.",
   nature:
     "Les fiches d’espèces et de milieux seront intégrées avec leurs références.",
+};
+
+const chronologyDestination: Record<string, string> = {
+  history: "/chronologie",
+  kingdoms: "/chronologie/royaumes",
+  "colonial-era-independence": "/chronologie/periode-coloniale",
 };
 
 function DomainComposition({
@@ -109,6 +116,14 @@ export function ContextualDashboard({
               ) : null;
             })}
           </div>
+          {chronologyDestination[topic.id] && (
+            <Link
+              to={chronologyDestination[topic.id]}
+              className="mt-5 inline-flex min-h-11 items-center text-sm font-bold text-emerald-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            >
+              Voir dans la chronologie →
+            </Link>
+          )}
         </section>
         <div>
           <EmptyState

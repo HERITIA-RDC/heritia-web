@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useState, type MouseEvent } from "react";
 
 import type {
   NavbarMegaMenuItem,
@@ -8,6 +8,8 @@ import type {
 } from "./config/config.types";
 
 import { cn } from "@/shared/utils/cn";
+import { isNavigationDestinationActive } from "./navigation-destination";
+import { ChronologyMenuColumns } from "./MegaMenu/ChronologyMenuColumns";
 
 interface MobileNavigationItemProps {
   item: NavbarMenuConfig;
@@ -19,6 +21,7 @@ export function MobileNavigationItem({
   onNavigate,
 }: MobileNavigationItemProps) {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   const hasMegaMenu = Boolean(item.megaMenu);
 
@@ -30,7 +33,16 @@ export function MobileNavigationItem({
     setOpen((current) => !current);
   }
 
-  function handleNavigate() {
+  function handleNavigate(event: MouseEvent<HTMLAnchorElement>) {
+    if (
+      isNavigationDestinationActive(
+        location.pathname,
+        event.currentTarget.pathname,
+      )
+    ) {
+      event.preventDefault();
+    }
+    setOpen(false);
     onNavigate?.();
   }
 
@@ -59,6 +71,7 @@ export function MobileNavigationItem({
 
           px-4
           py-3.5
+          lg:py-1
 
           text-[15px]
           font-semibold
@@ -101,19 +114,19 @@ export function MobileNavigationItem({
       "
     >
       {/* Main item */}
-      {item.id === "explorer" ? (
+      {item.href ? (
         <div className="flex items-center rounded-xl hover:bg-emerald-50">
           <Link
-            to={item.href ?? "/explorer"}
+            to={item.href}
             onClick={handleNavigate}
-            className="min-w-0 flex-1 rounded-xl px-4 py-3.5 text-[15px] font-semibold text-slate-700 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="min-w-0 flex-1 rounded-xl px-4 py-3.5 text-[15px] font-semibold text-slate-700 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 lg:py-1"
           >
             {item.label}
           </Link>
           <button
             type="button"
             onClick={handleToggle}
-            aria-label="Afficher les domaines Explorer"
+            aria-label={`Afficher les rubriques ${item.label}`}
             aria-expanded={open}
             aria-controls={`mobile-submenu-${item.id}`}
             className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
@@ -145,6 +158,7 @@ export function MobileNavigationItem({
 
           px-4
           py-3.5
+          lg:py-1
 
           text-left
 
@@ -237,27 +251,37 @@ export function MobileNavigationItem({
               pb-2
             "
           >
-            {item.megaMenu?.columns.map((column) => (
-              <div
-                key={column.id}
-                className="
+            {item.megaMenu?.layout === "chronology" ? (
+              <ChronologyMenuColumns
+                menu={item.megaMenu}
+                onNavigate={() => {
+                  setOpen(false);
+                  onNavigate?.();
+                }}
+              />
+            ) : (
+              item.megaMenu?.columns.map((column) => (
+                <div
+                  key={column.id}
+                  className="
                     space-y-4
                     py-2
+                    lg:py-0
                   "
-              >
-                {column.sections.map((section) => (
-                  <div
-                    key={section.id}
-                    className="
+                >
+                  {column.sections.map((section) => (
+                    <div
+                      key={section.id}
+                      className="
                           space-y-1.5
                         "
-                  >
-                    {/* ==================================================
+                    >
+                      {/* ==================================================
                             SECTION TITLE
                         ================================================== */}
-                    <div className="px-3">
-                      <p
-                        className="
+                      <div className="px-3">
+                        <p
+                          className="
                               text-xs
                               font-bold
 
@@ -266,13 +290,13 @@ export function MobileNavigationItem({
 
                               text-emerald-700
                             "
-                      >
-                        {section.title}
-                      </p>
+                        >
+                          {section.title}
+                        </p>
 
-                      {section.description && (
-                        <p
-                          className="
+                        {section.description && (
+                          <p
+                            className="
                                 mt-1
 
                                 text-xs
@@ -280,28 +304,32 @@ export function MobileNavigationItem({
 
                                 text-slate-500
                               "
-                        >
-                          {section.description}
-                        </p>
-                      )}
-                    </div>
+                          >
+                            {section.description}
+                          </p>
+                        )}
+                      </div>
 
-                    {/* ==================================================
+                      {/* ==================================================
                             SECTION ITEMS
                         ================================================== */}
-                    <div className="space-y-0.5">
-                      {section.items.map((subItem) => (
-                        <MobileSubNavigationItem
-                          key={subItem.id}
-                          item={subItem}
-                          onNavigate={onNavigate}
-                        />
-                      ))}
+                      <div className="space-y-0.5">
+                        {section.items.map((subItem) => (
+                          <MobileSubNavigationItem
+                            key={subItem.id}
+                            item={subItem}
+                            onNavigate={() => {
+                              setOpen(false);
+                              onNavigate?.();
+                            }}
+                          />
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            ))}
+                  ))}
+                </div>
+              ))
+            )}
 
             {/* ============================================================
                 MEGA MENU FOOTER
@@ -392,11 +420,19 @@ function MobileSubNavigationItem({
   onNavigate,
 }: MobileSubNavigationItemProps) {
   const Icon = item.icon;
+  const active = isNavigationDestinationActive(
+    useLocation().pathname,
+    item.href,
+  );
 
   return (
     <Link
       to={item.href}
-      onClick={onNavigate}
+      onClick={(event) => {
+        if (active) event.preventDefault();
+        onNavigate?.();
+      }}
+      aria-current={active ? "page" : undefined}
       aria-disabled={item.disabled}
       className={cn(
         `
@@ -421,6 +457,7 @@ function MobileSubNavigationItem({
         focus-visible:ring-emerald-500
         focus-visible:ring-offset-1
         `,
+        active && "bg-emerald-50/70",
         item.disabled &&
           `
           pointer-events-none

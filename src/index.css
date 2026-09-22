@@ -246,3 +246,16 @@ body {
     transform: scaleX(0);
   }
 }
+/* Descriptions des entrées Chronologie, limitées à deux lignes sur laptop. */
+.chronology-menu-description {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .chronology-menu-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  }
+}

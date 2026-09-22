@@ -77,13 +77,17 @@ export function GuardianPanel({ open, onClose }: GuardianPanelProps) {
     // Conserver le contexte au moment de la question, même si la navigation change.
     // Aucune réponse historique n'est fabriquée sans base de connaissances validée.
     const contextAtQuestion = active;
+    const journey =
+      contextAtQuestion && "kind" in contextAtQuestion
+        ? "Chronologie"
+        : "Explorer";
     setMessages((current) => [
       ...current,
       {
         id: `guardian-${crypto.randomUUID()}`,
         role: "guardian",
         content: contextAtQuestion
-          ? `Je garde le contexte « ${contextAtQuestion.topicTitle} »${contextAtQuestion.content ? ` et le texte « ${contextAtQuestion.content.title} »` : ""} pour cette question. Les réponses documentées ne sont pas encore disponibles. Vous pouvez continuer votre lecture dans Explorer.`
+          ? `Je garde le contexte « ${contextAtQuestion.topicTitle} »${contextAtQuestion.content ? ` et le texte « ${contextAtQuestion.content.title} »` : ""} pour cette question. Les réponses documentées ne sont pas encore disponibles. Vous pouvez continuer votre lecture dans ${journey}.`
           : "Les réponses documentées du Gardien ne sont pas encore disponibles. Vous pouvez continuer votre exploration.",
         timestamp: "Maintenant",
       },

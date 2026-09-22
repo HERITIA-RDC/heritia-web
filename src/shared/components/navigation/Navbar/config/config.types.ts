@@ -81,6 +81,8 @@ export interface NavbarMegaMenu {
 
   description: string;
 
+  layout?: "chronology";
+
   featured?: NavbarFeaturedCard;
 
   columns: NavbarMegaMenuColumn[];

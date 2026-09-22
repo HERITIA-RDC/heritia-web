@@ -1,9 +1,6 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-} from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 import { MegaMenu } from "../MegaMenu";
 import { useNavbar } from "../use-navbar";
@@ -24,12 +21,10 @@ export function NavigationDropdown({
   className,
   onClick,
 }: NavigationDropdownProps) {
-  const {
-    openedMegaMenu,
-    setOpenedMegaMenu,
-  } = useNavbar();
+  const { openedMegaMenu, setOpenedMegaMenu } = useNavbar();
 
   const containerRef = useRef<HTMLLIElement>(null);
+  const location = useLocation();
 
   const isOpen = openedMegaMenu === item.id;
 
@@ -43,12 +38,14 @@ export function NavigationDropdown({
   }, [setOpenedMegaMenu]);
 
   useEffect(() => {
+    closeMenu();
+  }, [location.pathname, closeMenu]);
+
+  useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
         containerRef.current &&
-        !containerRef.current.contains(
-          event.target as Node,
-        )
+        !containerRef.current.contains(event.target as Node)
       ) {
         closeMenu();
       }
@@ -56,16 +53,10 @@ export function NavigationDropdown({
 
     if (!isOpen) return;
 
-    document.addEventListener(
-      "mousedown",
-      handleClickOutside,
-    );
+    document.addEventListener("mousedown", handleClickOutside);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside,
-      );
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen, closeMenu]);
 
@@ -75,11 +66,22 @@ export function NavigationDropdown({
       className="relative flex h-full items-center"
       onMouseEnter={openMenu}
       onMouseLeave={closeMenu}
+      onFocusCapture={openMenu}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        event.currentTarget.querySelector("button")?.focus();
+        closeMenu();
+      }}
     >
       <button
         type="button"
         aria-haspopup="true"
         aria-expanded={isOpen}
+        onClick={openMenu}
         className={cn(
           `
           group
@@ -132,18 +134,13 @@ export function NavigationDropdown({
             transition-transform
             duration-300
             `,
-            isOpen
-              ? "scale-x-100"
-              : "scale-x-0 group-hover:scale-x-100",
+            isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
           )}
         />
       </button>
 
       {item.megaMenu && (
-        <MegaMenu
-          menu={item.megaMenu}
-          open={isOpen}
-        />
+        <MegaMenu menu={item.megaMenu} open={isOpen} onNavigate={closeMenu} />
       )}
     </li>
   );

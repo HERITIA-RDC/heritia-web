@@ -1,7 +1,4 @@
-import {
-  Menu,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
 import { Button } from "@/shared/components/ui/Button";
@@ -28,10 +25,7 @@ export function MobileNavigation() {
     navigate("/login");
   };
 
-  const {
-    mobileOpen,
-    setMobileOpen,
-  } = useNavbar();
+  const { mobileOpen, setMobileOpen } = useNavbar();
 
   function handleMenu() {
     setMobileOpen(!mobileOpen);
@@ -53,11 +47,7 @@ export function MobileNavigation() {
         <Button
           type="button"
           onClick={handleMenu}
-          aria-label={
-            mobileOpen
-              ? "Fermer le menu"
-              : "Ouvrir le menu"
-          }
+          aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           variant="ghost"
@@ -99,7 +89,7 @@ export function MobileNavigation() {
           z-50
           border-b
           border-slate-200/80
-          bg-white/95
+          bg-white
           shadow-xl
           backdrop-blur-xl
           transition-all
@@ -130,8 +120,10 @@ export function MobileNavigation() {
             py-5
             sm:px-6
             sm:py-6
+            lg:py-2
             md:mx-auto
             md:max-w-3xl
+            lg:max-w-5xl
             2xl:hidden
           "
           aria-label="Navigation mobile"
@@ -143,19 +135,16 @@ export function MobileNavigation() {
             className="
               space-y-1
               sm:space-y-1.5
+              lg:space-y-0
             "
           >
-            {navbarConfig.navigation.map(
-              (item) => (
-                <MobileNavigationItem
-                  key={item.id}
-                  item={item}
-                  onNavigate={() =>
-                    setMobileOpen(false)
-                  }
-                />
-              ),
-            )}
+            {navbarConfig.navigation.map((item) => (
+              <MobileNavigationItem
+                key={item.id}
+                item={item}
+                onNavigate={() => setMobileOpen(false)}
+              />
+            ))}
           </div>
 
           {/* =================================================
@@ -166,24 +155,48 @@ export function MobileNavigation() {
               my-5
               h-px
               bg-slate-200
-              sm:my-6
+            sm:my-6
+            lg:my-2
             "
           />
 
           {/* =================================================
               VISITOR ACTIONS
           ================================================= */}
-          {!isAuthenticated ? <div
-            className="
+          {!isAuthenticated ? (
+            <div
+              className="
               space-y-2
               sm:flex
               sm:gap-3
               sm:space-y-0
             "
-          >
-            <LoginButton onClick={handleLogin} className="h-11 w-full sm:flex-1" />
-            <GetStartedButton onClick={handleGetStarted} className="h-11 w-full sm:flex-1" />
-          </div> : <div className="space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700"><p className="font-semibold">{user?.name}</p><button type="button" onClick={() => { signOut(); setMobileOpen(false); navigate("/"); }} className="rounded-xl px-4 py-3 text-red-700 focus-visible:ring-2 focus-visible:ring-emerald-500">Déconnexion</button></div>}
+            >
+              <LoginButton
+                onClick={handleLogin}
+                className="h-11 w-full sm:flex-1"
+              />
+              <GetStartedButton
+                onClick={handleGetStarted}
+                className="h-11 w-full sm:flex-1"
+              />
+            </div>
+          ) : (
+            <div className="space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700">
+              <p className="font-semibold">{user?.name}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  setMobileOpen(false);
+                  navigate("/");
+                }}
+                className="rounded-xl px-4 py-3 text-red-700 focus-visible:ring-2 focus-visible:ring-emerald-500"
+              >
+                Déconnexion
+              </button>
+            </div>
+          )}
         </nav>
       </div>
     </>

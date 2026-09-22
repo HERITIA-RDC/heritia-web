@@ -1,7 +1,10 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { isNavigationDestinationActive } from "../navigation-destination";
 
 import { Badge } from "@/shared/components/ui/Badge";
+import { cn } from "@/shared/utils/cn";
 
 import type { NavbarMegaMenuItem } from "../config/config.types";
 
@@ -9,15 +12,19 @@ interface MegaMenuItemProps {
   item: NavbarMegaMenuItem;
 }
 
-export function MegaMenuItem({
-  item,
-}: MegaMenuItemProps) {
+export function MegaMenuItem({ item }: MegaMenuItemProps) {
   const Icon = item.icon;
+  const active = isNavigationDestinationActive(
+    useLocation().pathname,
+    item.href,
+  );
 
   return (
     <Link
       to={item.href}
-      className="
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        `
         group
 
         flex
@@ -32,7 +39,9 @@ export function MegaMenuItem({
         duration-300
 
         hover:bg-emerald-50
-      "
+      `,
+        active && "bg-emerald-50/70",
+      )}
     >
       {Icon && (
         <div
@@ -57,7 +66,7 @@ export function MegaMenuItem({
           "
         >
           <Icon
-  className="
+            className="
     h-5
     w-5
    text-slate-600
@@ -67,7 +76,7 @@ export function MegaMenuItem({
 
     group-hover:text-emerald-700
   "
-/>
+          />
         </div>
       )}
 
@@ -89,11 +98,7 @@ export function MegaMenuItem({
           </h4>
 
           {item.badge && (
-            <Badge
-              size="sm"
-              variant={item.badge.variant}
-              shape="pill"
-            >
+            <Badge size="sm" variant={item.badge.variant} shape="pill">
               {item.badge.label}
             </Badge>
           )}

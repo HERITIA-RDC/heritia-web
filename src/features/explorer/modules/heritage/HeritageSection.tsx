@@ -1,5 +1,5 @@
 import koriImage from "@/assets/images/kori.jpg";
-import artImage from "@/assets/images/art.jpg";
+import artImage from "@/assets/images/peuple, traditions et arts/art.jpg";
 import { ExplorerSection, TopicButton } from "../../components/ExplorerSection";
 
 export function HeritageSection({
@@ -22,10 +22,12 @@ export function HeritageSection({
             src={activeId === "arts" ? artImage : koriImage}
             alt={
               activeId === "arts"
-                ? "Sculpture présentée comme illustration, sans provenance attribuée"
+                ? "Peignes décorés présentés comme illustration, sans provenance attribuée"
                 : "Masques présentés comme illustration, sans provenance attribuée"
             }
             className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div className="flex flex-col justify-center border-y border-slate-200 py-8 lg:px-8">

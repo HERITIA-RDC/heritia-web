@@ -1,5 +1,6 @@
 import cultureImage from "@/assets/images/culture.jpg";
 import papaWembaImage from "@/assets/images/Papa wemba.jpg";
+import hairImage from "@/assets/images/peuple, traditions et arts/hair.jpg";
 import { ExplorerSection } from "../../components/ExplorerSection";
 
 const culturePaths = [
@@ -51,6 +52,27 @@ export function CultureSection({
               </p>
               <h3 className="mt-2 text-3xl font-bold tracking-tight">
                 Des voix qui traversent les générations
+              </h3>
+            </div>
+          </div>
+        ) : activeId === "traditions" ? (
+          <div className="relative min-h-80 overflow-hidden rounded-3xl bg-emerald-950">
+            <img
+              src={hairImage}
+              alt="Portrait artistique montrant une coiffure ornée de peignes"
+              width="720"
+              height="1068"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/15 to-transparent" />
+            <div className="absolute bottom-7 left-7 right-7 text-white sm:bottom-10 sm:left-10">
+              <p className="text-xs font-bold uppercase tracking-[0.18em]">
+                Traditions
+              </p>
+              <h3 className="mt-2 max-w-sm text-3xl font-bold tracking-tight">
+                Des gestes et des savoirs à transmettre
               </h3>
             </div>
           </div>

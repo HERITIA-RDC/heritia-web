@@ -137,6 +137,11 @@ const ExplorerPage = lazy(() =>
     default: module.ExplorerPage,
   })),
 );
+const ChronologyPage = lazy(() =>
+  import("@/features/chronology/pages/ChronologyDashboard").then((module) => ({
+    default: module.ChronologyDashboard,
+  })),
+);
 
 function ProtectedUserSpace() {
   const { isAuthenticated, step } = useAuth();
@@ -173,7 +178,9 @@ function PageEntrance({ children }: { children: ReactNode }) {
   // Les changements de sujet conservent le même environnement Explorer.
   const entranceKey = location.pathname.startsWith("/explorer")
     ? "/explorer"
-    : location.pathname;
+    : location.pathname.startsWith("/chronologie")
+      ? "/chronologie"
+      : location.pathname;
   return (
     <motion.div
       key={entranceKey}
@@ -205,7 +212,6 @@ export const PublicLayout = () => {
 // Les destinations annoncées dans la navigation restent identifiables,
 // même lorsque leurs modules ne sont pas encore développés.
 const plannedPublicSections = [
-  { paths: ["chronologie/*", "chronology/*"], context: "Chronologie" },
   { paths: ["musee/*", "museum/*"], context: "Musée" },
   { paths: ["articles/*"], context: "Articles" },
   { paths: ["expeditions/*"], context: "Expéditions" },
@@ -257,6 +263,31 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RoutePending />}>
             <ExplorerPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "chronologie",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <ChronologyPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "chronologie/:periodSlug",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <ChronologyPage />
+          </Suspense>
+        ),
+      },
+      { path: "chronology", element: <Navigate to="/chronologie" replace /> },
+      {
+        path: "chronology/:periodSlug",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <ChronologyPage />
           </Suspense>
         ),
       },

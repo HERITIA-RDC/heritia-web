@@ -12,6 +12,8 @@ export interface SourceReference {
   title: string;
   section: string;
   nature: "cadrage" | "contenu";
+  documentId?: string;
+  originalSources?: { id: string; title: string; url?: string }[];
 }
 
 // Un sujet est une porte d'entrée du dashboard, pas une entité historique.

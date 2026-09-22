@@ -1,10 +1,13 @@
 // MegaMenu/MegaMenu.tsx
 
 import { AnimatePresence, motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
+import { isNavigationDestinationActive } from "../navigation-destination";
 
 import { MegaMenuCard } from "./MegaMenuCard";
 import { MegaMenuColumn } from "./MegaMenuColumn";
 import { MegaMenuSection } from "./MegaMenuSection";
+import { ChronologyMenuColumns } from "./ChronologyMenuColumns";
 
 import type { NavbarMegaMenu } from "../config/config.types";
 
@@ -12,13 +15,12 @@ interface MegaMenuProps {
   menu: NavbarMegaMenu;
 
   open: boolean;
+  onNavigate: () => void;
 }
 
-export function MegaMenu({
-  menu,
-  open,
-}: MegaMenuProps) {
+export function MegaMenu({ menu, open, onNavigate }: MegaMenuProps) {
   const hasFeatured = Boolean(menu.featured);
+  const location = useLocation();
 
   return (
     <AnimatePresence>
@@ -32,13 +34,28 @@ export function MegaMenu({
             opacity: 1,
             y: 0,
           }}
-          exit={{
-            opacity: 0,
-            y: 10,
-          }}
+          exit={{ opacity: 0, transition: { duration: 0 } }}
           transition={{
             duration: 0.22,
             ease: "easeOut",
+          }}
+          onClickCapture={(event) => {
+            const target = event.target as Element;
+            const anchor = target.closest("a[href]");
+            if (!anchor) return;
+            const destination = new URL(
+              anchor.getAttribute("href") ?? "",
+              window.location.origin,
+            );
+            if (
+              isNavigationDestinationActive(
+                location.pathname,
+                destination.pathname,
+              )
+            ) {
+              event.preventDefault();
+            }
+            onNavigate();
           }}
           className="
             fixed
@@ -63,7 +80,7 @@ export function MegaMenu({
             border
             border-slate-200/80
 
-            bg-white/97
+            bg-white
 
             shadow-[0_24px_60px_rgba(15,23,42,0.12)]
 
@@ -123,7 +140,10 @@ export function MegaMenu({
               CONTENT
           ================================================= */}
           <div
-            className="
+            className={
+              menu.layout === "chronology"
+                ? "px-6 py-5 lg:px-8 lg:py-6"
+                : `
               max-h-[calc(100vh-190px)]
 
               overflow-y-auto
@@ -137,15 +157,16 @@ export function MegaMenu({
 
               lg:px-7
               lg:py-7
-            "
+            `
+            }
           >
-            {/* =================================================
-                FEATURED + COLUMNS
-            ================================================= */}
-            <div
-              className={
-                hasFeatured
-                  ? `
+            {menu.layout === "chronology" ? (
+              <ChronologyMenuColumns menu={menu} />
+            ) : (
+              <div
+                className={
+                  hasFeatured
+                    ? `
                     grid
 
                     grid-cols-1
@@ -156,31 +177,29 @@ export function MegaMenu({
 
                     xl:grid-cols-[320px_minmax(0,1fr)]
                   `
-                  : `
+                    : `
                     flex
                     w-full
                     flex-col
                   `
-              }
-            >
-              {/* Featured */}
-              {menu.featured && (
-                <div
-                  className="
+                }
+              >
+                {/* Featured */}
+                {menu.featured && (
+                  <div
+                    className="
                     min-w-0
                   "
-                >
-                  <MegaMenuCard
-                    card={menu.featured}
-                  />
-                </div>
-              )}
+                  >
+                    <MegaMenuCard card={menu.featured} />
+                  </div>
+                )}
 
-              {/* =================================================
+                {/* =================================================
                   COLUMNS
               ================================================= */}
-              <div
-  className="
+                <div
+                  className="
     flex
     w-full
     min-w-0
@@ -190,11 +209,11 @@ export function MegaMenu({
     lg:flex-row
     lg:items-stretch
   "
->
-  {menu.columns.map((column, index) => (
-    <div
-      key={column.id}
-      className={`
+                >
+                  {menu.columns.map((column, index) => (
+                    <div
+                      key={column.id}
+                      className={`
         min-w-0
         flex-1
 
@@ -212,26 +231,17 @@ export function MegaMenu({
             : ""
         }
 
-        ${
-          index === 0
-            ? "lg:pl-0"
-            : ""
-        }
+        ${index === 0 ? "lg:pl-0" : ""}
 
-        ${
-          index === menu.columns.length - 1
-            ? "lg:pr-0"
-            : ""
-        }
+        ${index === menu.columns.length - 1 ? "lg:pr-0" : ""}
       `}
-    >
-      <MegaMenuColumn
-        column={column}
-      />
-    </div>
-  ))}
-</div>
-            </div>
+                    >
+                      <MegaMenuColumn column={column} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* =================================================
@@ -258,9 +268,7 @@ export function MegaMenu({
                 lg:px-8
               "
             >
-              <MegaMenuSection
-                footer={menu.footer}
-              />
+              <MegaMenuSection footer={menu.footer} />
             </div>
           )}
         </motion.div>

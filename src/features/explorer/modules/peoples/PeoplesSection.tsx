@@ -1,4 +1,4 @@
-import womenImage from "@/assets/images/womenC.jpg";
+import peopleImage from "@/assets/images/peuple, traditions et arts/peuple.jpg";
 import { ExplorerSection, TopicButton } from "../../components/ExplorerSection";
 
 export function PeoplesSection({
@@ -18,8 +18,12 @@ export function PeoplesSection({
       <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white lg:grid-cols-[1.1fr_0.9fr]">
         <div className="relative min-h-72 lg:min-h-112">
           <img
-            src={womenImage}
-            alt="Portrait de deux femmes, illustration du thème des communautés"
+            src={peopleImage}
+            alt="Habitat et vie communautaire, illustration sans lieu attribué"
+            width="736"
+            height="1148"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
