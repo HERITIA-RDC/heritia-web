@@ -8,6 +8,7 @@ export type ExplorationCategory =
 
 export interface ExplorationItem {
   id: string;
+  href: string;
   title: string;
   description: string;
   category: ExplorationCategory;
@@ -21,4 +22,3 @@ export interface HeritageStat {
   description: string;
   icon: string;
 }
-

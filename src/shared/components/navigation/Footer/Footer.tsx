@@ -7,12 +7,7 @@ import {
   Users,
 } from "lucide-react";
 
-import {
-  SiFacebook,
-  SiInstagram,
-  SiX,
-  SiYoutube,
-} from "react-icons/si";
+import { SiFacebook, SiInstagram, SiX, SiYoutube } from "react-icons/si";
 
 import { Link } from "react-router-dom";
 
@@ -37,9 +32,7 @@ interface FooterProps {
  * - les réseaux sociaux ;
  * - les mentions légales.
  */
-export function Footer({
-  className,
-}: FooterProps) {
+export function Footer({ className }: FooterProps) {
   const navigationLinks = [
     {
       label: "Accueil",
@@ -97,22 +90,22 @@ export function Footer({
   const socialLinks = [
     {
       label: "Facebook",
-      href: "#",
+      href: "/reseaux-sociaux/facebook",
       icon: SiFacebook,
     },
     {
       label: "X",
-      href: "#",
+      href: "/reseaux-sociaux/x",
       icon: SiX,
     },
     {
       label: "Instagram",
-      href: "#",
+      href: "/reseaux-sociaux/instagram",
       icon: SiInstagram,
     },
     {
       label: "YouTube",
-      href: "#",
+      href: "/reseaux-sociaux/youtube",
       icon: SiYoutube,
     },
   ];
@@ -304,10 +297,9 @@ export function Footer({
                 text-emerald-100/70
               "
             >
-              La plateforme dédiée à la préservation,
-              à la transmission et à la valorisation du
-              patrimoine historique et culturel de la
-              République Démocratique du Congo.
+              La plateforme dédiée à la préservation, à la transmission et à la
+              valorisation du patrimoine historique et culturel de la République
+              Démocratique du Congo.
             </p>
 
             {/* Socials */}
@@ -324,9 +316,9 @@ export function Footer({
                 const Icon = social.icon;
 
                 return (
-                  <a
+                  <Link
                     key={social.label}
-                    href={social.href}
+                    to={social.href}
                     aria-label={social.label}
                     className="
                       flex
@@ -356,11 +348,8 @@ export function Footer({
                       focus-visible:ring-emerald-400
                     "
                   >
-                    <Icon
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-                  </a>
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 );
               })}
             </div>
@@ -389,10 +378,7 @@ export function Footer({
               className="flex flex-col gap-3"
             >
               {navigationLinks.map((link) => (
-                <FooterLink
-                  key={link.label}
-                  href={link.href}
-                >
+                <FooterLink key={link.label} href={link.href}>
                   {link.label}
                 </FooterLink>
               ))}
@@ -417,15 +403,9 @@ export function Footer({
               Ressources
             </h3>
 
-            <nav
-              aria-label="Ressources"
-              className="flex flex-col gap-3"
-            >
+            <nav aria-label="Ressources" className="flex flex-col gap-3">
               {resourceLinks.map((link) => (
-                <FooterLink
-                  key={link.label}
-                  href={link.href}
-                >
+                <FooterLink key={link.label} href={link.href}>
                   {link.label}
                 </FooterLink>
               ))}
@@ -478,9 +458,7 @@ export function Footer({
                   "
                 />
 
-                <span>
-                  contact@heritia-rdc.com
-                </span>
+                <span>contact@heritia-rdc.com</span>
               </a>
 
               <div
@@ -511,8 +489,8 @@ export function Footer({
                 </span>
               </div>
 
-              <a
-                href="#"
+              <Link
+                to="/reseaux-sociaux"
                 className="
                   inline-flex
                   items-center
@@ -529,11 +507,8 @@ export function Footer({
                 "
               >
                 Réseaux sociaux
-
-                <ArrowUpRight
-                  className="h-3.5 w-3.5"
-                />
-              </a>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
 
@@ -615,8 +590,8 @@ export function Footer({
                       text-emerald-100/65
                     "
                   >
-                    Avec le soutien de la communauté
-                    pour préserver notre héritage.
+                    Avec le soutien de la communauté pour préserver notre
+                    héritage.
                   </p>
                 </div>
               </div>
@@ -645,9 +620,7 @@ export function Footer({
               >
                 <Users className="h-3.5 w-3.5" />
 
-                <span>
-                  Mémoire collective
-                </span>
+                <span>Mémoire collective</span>
               </div>
 
               <div
@@ -663,9 +636,7 @@ export function Footer({
               >
                 <Shield className="h-3.5 w-3.5" />
 
-                <span>
-                  Patrimoine préservé
-                </span>
+                <span>Patrimoine préservé</span>
               </div>
             </div>
           </div>
@@ -731,10 +702,7 @@ export function Footer({
               text-emerald-100/70
             "
           >
-            <span>
-              Notre mémoire nous appartient,
-              préservons-la ensemble.
-            </span>
+            <span>Notre mémoire nous appartient, préservons-la ensemble.</span>
           </div>
         </div>
       </div>
@@ -751,10 +719,7 @@ interface FooterLinkProps {
   children: React.ReactNode;
 }
 
-function FooterLink({
-  href,
-  children,
-}: FooterLinkProps) {
+function FooterLink({ href, children }: FooterLinkProps) {
   return (
     <Link
       to={href}

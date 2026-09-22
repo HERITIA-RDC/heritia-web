@@ -46,6 +46,8 @@ export function TerritoriesSection({
           </p>
           <img
             src={geographyImage}
+            loading="lazy"
+            decoding="async"
             alt="Paysage montagneux sous un ciel nuageux"
             className="mt-6 h-52 w-full rounded-2xl object-cover object-center sm:h-60"
           />

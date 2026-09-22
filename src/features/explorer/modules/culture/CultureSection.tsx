@@ -42,6 +42,8 @@ export function CultureSection({
           <div className="relative min-h-80 overflow-hidden rounded-3xl bg-black">
             <img
               src={papaWembaImage}
+              loading="lazy"
+              decoding="async"
               alt="Papa Wemba en train de chanter sur scène"
               className="absolute inset-0 h-full w-full object-cover object-[center_35%]"
             />
@@ -95,6 +97,8 @@ export function CultureSection({
           <div className="relative min-h-80 overflow-hidden rounded-3xl">
             <img
               src={cultureImage}
+              loading="lazy"
+              decoding="async"
               alt="Portrait artistique illustrant les expressions culturelles"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -116,6 +120,8 @@ export function CultureSection({
               {path.id === "music" && activeId !== "music" && (
                 <img
                   src={papaWembaImage}
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   className="mb-5 h-32 w-full rounded-2xl bg-black object-cover object-[center_35%]"
                 />

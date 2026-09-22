@@ -5,12 +5,16 @@ import { useAuth } from "@/shared/auth";
 import { AUTH_INTERESTS } from "@/features/authentication/data/interests";
 import { RDC_PROVINCES } from "@/features/authentication/data/provinces";
 import peopleImage from "@/assets/images/people.jpg";
+import { useCriticalImages } from "@/shared/loading/useCriticalImages";
+import { SafeImage } from "@/shared/components/media/SafeImage";
+import { RoutePending } from "@/core/router/RoutePending";
 import { Panel, SectionTitle, DemoNote } from "../components/UserParts";
 import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
 import { useJourney } from "../contexts/JourneyContext";
 
 export function ProfilePage() {
   const { user, interests, province, profileLabel } = useAuth();
+  const media = useCriticalImages([peopleImage, user?.avatar ?? ""]);
   const journey = useJourney();
   const favoriteThemes = AUTH_INTERESTS.filter((item) =>
     interests.includes(item.id),
@@ -27,6 +31,13 @@ export function ProfilePage() {
     (item) => journey.badgeStatus(item) === "unlocked",
   );
   const latestEvent = journey.state.events[0];
+
+  if (!media.ready)
+    return (
+      <div className="min-h-[60vh]" aria-busy="true">
+        <RoutePending dashboard />
+      </div>
+    );
 
   return (
     <div className="space-y-7">
@@ -86,7 +97,7 @@ export function ProfilePage() {
             </div>
           </div>
           <div className="relative min-h-72 overflow-hidden bg-emerald-950 lg:min-h-full">
-            <img
+            <SafeImage
               src={peopleImage}
               alt="Silhouettes en mouvement au coucher du soleil"
               className="absolute inset-0 h-full w-full object-cover object-center"

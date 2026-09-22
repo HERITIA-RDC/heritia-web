@@ -1,4 +1,5 @@
 import { referenceMedia } from "../data/chronology-media";
+import { SafeImage } from "@/shared/components/media/SafeImage";
 import type { ChronologyReference } from "../types/chronology.types";
 
 export function ChronologyReferenceVisual({
@@ -13,7 +14,7 @@ export function ChronologyReferenceVisual({
       <div
         className={`relative min-h-52 overflow-hidden ${territories ? "lg:order-2" : ""}`}
       >
-        <img
+        <SafeImage
           src={media.src}
           alt={media.alt}
           style={{ objectPosition: media.position }}

@@ -1,39 +1,33 @@
-import {
-  ArrowRight,
-  Play,
-  Users,
-} from "lucide-react";
+import { ArrowRight, Play, Users } from "lucide-react";
 
 import heritiaWaterfallImage from "@/assets/images/heritia-waterfall.jpg";
 import deerImage from "@/assets/images/deer.jpg";
 import artImage from "@/assets/images/art.jpg";
 import historical from "@/assets/images/african-culture.jpg";
 import woman from "@/assets/images/say.jpg";
+import { SafeImage } from "@/shared/components/media/SafeImage";
 
 interface HeroProps {
   onExplore?: () => void;
   onDiscover?: () => void;
 }
 
-export function Hero({
-  onExplore,
-  onDiscover,
-}: HeroProps) {
+export function Hero({ onExplore, onDiscover }: HeroProps) {
   return (
     <section
-  className="
+      className="
     relative
     overflow-hidden
     bg-white
   "
->
-  {/* =====================================================
+    >
+      {/* =====================================================
       HERO BACKGROUND
       White + subtle green + warm yellow
   ====================================================== */}
 
-  <div
-    className="
+      <div
+        className="
       pointer-events-none
       absolute
       inset-0
@@ -42,12 +36,12 @@ export function Hero({
       via-white
       to-emerald-50/70
     "
-  />
+      />
 
-  {/* Soft green atmosphere */}
+      {/* Soft green atmosphere */}
 
-  <div
-    className="
+      <div
+        className="
       pointer-events-none
       absolute
       -left-32
@@ -58,10 +52,10 @@ export function Hero({
       bg-emerald-500/8
       blur-3xl
     "
-  />
+      />
 
-  <div
-    className="
+      <div
+        className="
       pointer-events-none
       absolute
       -right-30
@@ -72,12 +66,12 @@ export function Hero({
       bg-emerald-600/7
       blur-3xl
     "
-  />
+      />
 
-  {/* Warm yellow / heritage atmosphere */}
+      {/* Warm yellow / heritage atmosphere */}
 
-  <div
-    className="
+      <div
+        className="
       pointer-events-none
       absolute
       -bottom-30
@@ -88,12 +82,12 @@ export function Hero({
       bg-amber-300/8
       blur-3xl
     "
-  />
+      />
 
-  {/* Subtle warm glow */}
+      {/* Subtle warm glow */}
 
-  <div
-    className="
+      <div
+        className="
       pointer-events-none
       absolute
       right-[20%]
@@ -104,14 +98,14 @@ export function Hero({
       bg-yellow-200/10
       blur-3xl
     "
-  />
+      />
 
-  {/* =====================================================
+      {/* =====================================================
       MAIN CONTENT
   ====================================================== */}
 
-  <div
-    className="
+      <div
+        className="
       relative
       mx-auto
       grid
@@ -133,7 +127,7 @@ export function Hero({
       lg:pb-18
       lg:pt-12
     "
-  >
+      >
         {/* =================================================
             TEXT
         ================================================= */}
@@ -194,13 +188,9 @@ export function Hero({
             "
           >
             PRÉSERVER
-            <span className="mx-1.5 text-emerald-400">
-              •
-            </span>
+            <span className="mx-1.5 text-emerald-400">•</span>
             TRANSMETTRE
-            <span className="mx-1.5 text-emerald-400">
-              •
-            </span>
+            <span className="mx-1.5 text-emerald-400">•</span>
             INSPIRER
           </span>
 
@@ -225,8 +215,8 @@ export function Hero({
               xl:text-[2.9rem]
             "
           >
-            Redécouvrez l'histoire et le patrimoine de la
-            République Démocratique du Congo.
+            Redécouvrez l'histoire et le patrimoine de la République
+            Démocratique du Congo.
           </h1>
 
           {/* =================================================
@@ -244,11 +234,9 @@ export function Hero({
               sm:text-base
             "
           >
-            Explorez des siècles d'histoire, des royaumes,
-            des personnages, des traditions et des lieux
-            emblématiques grâce à une plateforme
-            interactive conçue pour transmettre notre
-            mémoire collective.
+            Explorez des siècles d'histoire, des royaumes, des personnages, des
+            traditions et des lieux emblématiques grâce à une plateforme
+            interactive conçue pour transmettre notre mémoire collective.
           </p>
 
           {/* =================================================
@@ -293,7 +281,6 @@ export function Hero({
               "
             >
               Explorer maintenant
-
               <ArrowRight className="h-4 w-4" />
             </button>
 
@@ -326,18 +313,17 @@ export function Hero({
               "
             >
               Découvrir HERITIA
-
               <Play className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-       {/* =================================================
+        {/* =================================================
     VISUAL COLLAGE
 ================================================= */}
 
-<div
-  className="
+        <div
+          className="
     relative
     min-h-105
 
@@ -345,13 +331,13 @@ export function Hero({
 
     lg:min-h-125
   "
->
-  {/* =================================================
+        >
+          {/* =================================================
       MAIN IMAGE
   ================================================= */}
 
-  <div
-    className="
+          <div
+            className="
       absolute
       right-[20%]
       top-0
@@ -370,24 +356,24 @@ export function Hero({
       lg:top-2
       lg:h-60
     "
-  >
-    <img
-      src={deerImage}
-      alt="Deux antilopes dans un paysage verdoyant"
-      className="
+          >
+            <SafeImage
+              src={deerImage}
+              alt="Deux antilopes dans un paysage verdoyant"
+              className="
         h-full
         w-full
         object-cover
       "
-    />
-  </div>
+            />
+          </div>
 
           {/* =================================================
       WATERFALL
   ================================================= */}
 
-  <div
-    className="
+          <div
+            className="
       absolute
       right-[2%]
       top-4
@@ -406,24 +392,24 @@ export function Hero({
       lg:top-6
       lg:h-32
     "
-  >
-    <img
-      src={heritiaWaterfallImage}
-      alt="Paysage naturel du Congo"
-      className="
+          >
+            <SafeImage
+              src={heritiaWaterfallImage}
+              alt="Paysage naturel du Congo"
+              className="
         h-full
         w-full
         object-cover
       "
-    />
-  </div>
+            />
+          </div>
 
-  {/* =================================================
+          {/* =================================================
       CULTURAL OBJECT
   ================================================= */}
 
-  <div
-    className="
+          <div
+            className="
       absolute
       right-[1%]
       top-36
@@ -443,24 +429,24 @@ export function Hero({
       lg:top-40
       lg:h-48
     "
-  >
-    <img
-      src={historical}
-      alt="Objet du patrimoine congolais"
-      className="
+          >
+            <SafeImage
+              src={historical}
+              alt="Objet du patrimoine congolais"
+              className="
         h-full
         w-full
         object-cover
       "
-    />
-  </div>
+            />
+          </div>
 
-           {/* =================================================
+          {/* =================================================
       HISTORICAL SCENE
   ================================================= */}
 
-  <div
-    className="
+          <div
+            className="
       absolute
       left-[8%]
       top-34
@@ -480,24 +466,24 @@ export function Hero({
       lg:top-38
       lg:h-44
     "
-  >
-    <img
-      src={woman}
-      alt="Histoire et patrimoine du Congo"
-      className="
+          >
+            <SafeImage
+              src={woman}
+              alt="Histoire et patrimoine du Congo"
+              className="
         h-full
         w-full
         object-cover
       "
-    />
-  </div>
+            />
+          </div>
 
-  {/* =================================================
+          {/* =================================================
       SMALL IMAGE
   ================================================= */}
 
-  <div
-    className="
+          <div
+            className="
       absolute
       left-[1%]
       top-14
@@ -517,26 +503,25 @@ export function Hero({
       lg:top-18
       lg:h-26
     "
-  >
-    <img
-      src={artImage}
-      alt="Sculpture présentée dans un espace culturel"
-      className="
+          >
+            <SafeImage
+              src={artImage}
+              alt="Sculpture présentée dans un espace culturel"
+              className="
         h-full
         w-full
         object-cover
         object-[65%_center]
       "
-    />
-  </div>
+            />
+          </div>
 
-
-{/* =================================================
+          {/* =================================================
     COMMUNITY CARD
 ================================================= */}
 
-<div
-  className="
+          <div
+            className="
     absolute
     bottom-0
     right-[5%]
@@ -564,9 +549,9 @@ export function Hero({
     lg:right-[10%]
     lg:w-[50%]
   "
->
-  <h2
-    className="
+          >
+            <h2
+              className="
       text-sm
       font-bold
       leading-tight
@@ -574,14 +559,14 @@ export function Hero({
 
       sm:text-base
     "
-  >
-    Patrimoine vivant,
-    <br />
-    fierté éternelle.
-  </h2>
+            >
+              Patrimoine vivant,
+              <br />
+              fierté éternelle.
+            </h2>
 
-  <p
-    className="
+            <p
+              className="
       mt-2
       max-w-full
       text-xs
@@ -590,13 +575,13 @@ export function Hero({
 
       sm:text-sm
     "
-  >
-    Rejoignez des milliers de personnes qui
-    préservent et partagent notre héritage.
-  </p>
+            >
+              Rejoignez des milliers de personnes qui préservent et partagent
+              notre héritage.
+            </p>
 
-  <div
-    className="
+            <div
+              className="
       mt-3
       flex
       min-w-0
@@ -604,32 +589,27 @@ export function Hero({
       justify-between
       gap-2
     "
-  >
-    {/* Avatars + members */}
+            >
+              {/* Avatars + members */}
 
-    <div
-      className="
+              <div
+                className="
         flex
         min-w-0
         items-center
       "
-    >
-      <div
-        className="
+              >
+                <div
+                  className="
           flex
           shrink-0
           -space-x-2
         "
-      >
-        {[
-          "A",
-          "B",
-          "C",
-          "D",
-        ].map((avatar) => (
-          <span
-            key={avatar}
-            className="
+                >
+                  {["A", "B", "C", "D"].map((avatar) => (
+                    <span
+                      key={avatar}
+                      className="
               flex
               h-6
               w-6
@@ -648,14 +628,14 @@ export function Hero({
               sm:w-7
               sm:text-[10px]
             "
-          >
-            {avatar}
-          </span>
-        ))}
-      </div>
+                    >
+                      {avatar}
+                    </span>
+                  ))}
+                </div>
 
-      <span
-        className="
+                <span
+                  className="
           ml-2
           min-w-0
           truncate
@@ -665,15 +645,15 @@ export function Hero({
           sm:ml-3
           sm:text-xs
         "
-      >
-        +12K membres
-      </span>
-    </div>
+                >
+                  +12K membres
+                </span>
+              </div>
 
-    {/* Community icon */}
+              {/* Community icon */}
 
-    <span
-      className="
+              <span
+                className="
         flex
         h-8
         w-8
@@ -685,12 +665,12 @@ export function Hero({
         border-emerald-200
         text-black
       "
-    >
-      <Users className="h-4 w-4" />
-    </span>
-  </div>
-</div>
-</div>
+              >
+                <Users className="h-4 w-4" />
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

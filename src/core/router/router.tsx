@@ -71,7 +71,7 @@
 
 /////////////////////////////////////////////////////////////////
 
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, type ReactNode } from "react";
 import {
   createBrowserRouter,
   Navigate,
@@ -85,6 +85,7 @@ import { UserErrorPage } from "@/features/user/components/UserErrorPage";
 
 import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
+import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
 
 import { Home } from "@/pages/Home";
 import { NotFoundPage } from "@/pages/NotFound/NotFoundPage";
@@ -144,8 +145,9 @@ const ChronologyPage = lazy(() =>
 );
 
 function ProtectedUserSpace() {
-  const { isAuthenticated, step } = useAuth();
+  const { isAuthenticated, isLoading, step } = useAuth();
   const location = useLocation();
+  if (isLoading) return <RoutePending dashboard />;
   if (!isAuthenticated)
     return (
       <Navigate to="/auth/login" state={{ from: location.pathname }} replace />
@@ -193,10 +195,23 @@ function PageEntrance({ children }: { children: ReactNode }) {
   );
 }
 
+function ScrollToTopOnSectionChange() {
+  const { pathname, hash } = useLocation();
+  const section = pathname.split("/")[1] || "home";
+  const previous = useRef(section);
+  useLayoutEffect(() => {
+    if (previous.current !== section && !hash) window.scrollTo(0, 0);
+    previous.current = section;
+  }, [section, hash]);
+  return null;
+}
+
 export const PublicLayout = () => {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
+      <Breadcrumbs />
+      <ScrollToTopOnSectionChange />
 
       <main className="flex-1">
         <PageEntrance>
@@ -219,6 +234,10 @@ const plannedPublicSections = [
   { paths: ["search"], context: "Recherche" },
   { paths: ["guardian"], context: "Gardien de la Mémoire" },
   { paths: ["notifications"], context: "Notifications" },
+  {
+    paths: ["reseaux-sociaux", "reseaux-sociaux/*"],
+    context: "Réseaux sociaux",
+  },
   {
     paths: [
       "a-propos",

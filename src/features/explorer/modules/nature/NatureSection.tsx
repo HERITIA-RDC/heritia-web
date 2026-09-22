@@ -20,6 +20,8 @@ export function NatureSection({
         <div className="relative min-h-80 bg-slate-100">
           <img
             src={natureImage}
+            loading="lazy"
+            decoding="async"
             alt="Caméléon illustrant le thème de la biodiversité"
             className="absolute inset-0 h-full w-full object-cover"
           />

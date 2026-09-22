@@ -9,10 +9,10 @@ import {
 } from "lucide-react";
 
 import type { ExplorationItem } from "../../types/home.types";
+import { Link } from "react-router-dom";
 
 interface ExplorationCardProps {
   item: ExplorationItem;
-  onClick?: (item: ExplorationItem) => void;
 }
 
 const iconMap: Record<string, LucideIcon> = {
@@ -24,34 +24,21 @@ const iconMap: Record<string, LucideIcon> = {
   users: Users,
 };
 
-const colorMap: Record<
-  ExplorationItem["category"],
-  string
-> = {
-  explorer:
-    "bg-emerald-700 text-white",
-  chronologie:
-    "bg-amber-500 text-white",
-  musee:
-    "bg-[#7A5136] text-white",
-  articles:
-    "bg-emerald-600 text-white",
-  expeditions:
-    "bg-orange-500 text-white",
-  communautes:
-    "bg-violet-500 text-white",
+const colorMap: Record<ExplorationItem["category"], string> = {
+  explorer: "bg-emerald-700 text-white",
+  chronologie: "bg-amber-500 text-white",
+  musee: "bg-[#7A5136] text-white",
+  articles: "bg-emerald-600 text-white",
+  expeditions: "bg-orange-500 text-white",
+  communautes: "bg-violet-500 text-white",
 };
 
-export function ExplorationCard({
-  item,
-  onClick,
-}: ExplorationCardProps) {
+export function ExplorationCard({ item }: ExplorationCardProps) {
   const Icon = iconMap[item.icon] ?? Compass;
 
   return (
-    <button
-      type="button"
-      onClick={() => onClick?.(item)}
+    <Link
+      to={item.href}
       className="
         group
         flex
@@ -73,9 +60,9 @@ export function ExplorationCard({
         hover:border-emerald-200
         hover:shadow-[0_18px_40px_rgba(15,23,42,0.08)]
 
-        focus:outline-none
-        focus:ring-2
-        focus:ring-emerald-500/30
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-emerald-500
       "
     >
       <span
@@ -99,13 +86,11 @@ export function ExplorationCard({
         <Icon className="h-6 w-6" />
       </span>
 
-      <h3 className="text-base font-bold text-slate-900">
-        {item.title}
-      </h3>
+      <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
 
       <p className="mt-2 max-w-44 text-sm leading-5 text-slate-500">
         {item.description}
       </p>
-    </button>
+    </Link>
   );
 }

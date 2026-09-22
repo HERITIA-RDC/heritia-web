@@ -49,6 +49,8 @@ export function HistorySection({
         <div className="relative mb-10 min-h-72 overflow-hidden rounded-3xl bg-slate-900 sm:min-h-96">
           <img
             src={lumumbaImage}
+            loading="lazy"
+            decoding="async"
             alt="Patrice Lumumba saluant une foule"
             className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
           />

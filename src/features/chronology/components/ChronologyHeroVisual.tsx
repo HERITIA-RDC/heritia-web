@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { periodMedia } from "../data/chronology-media";
+import { SafeImage } from "@/shared/components/media/SafeImage";
 import type { HistoricalPeriod } from "../types/chronology.types";
 
 interface ChronologyHeroVisualProps {
@@ -21,7 +22,7 @@ export function ChronologyHeroVisual({
   return (
     <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-emerald-950 shadow-sm">
       <div className="relative h-64 overflow-hidden bg-stone-200 sm:h-72 lg:h-80">
-        <img
+        <SafeImage
           src={media.src}
           alt={media.alt}
           style={{ objectPosition: media.position }}

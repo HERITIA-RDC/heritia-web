@@ -1,12 +1,7 @@
-import {
-  Landmark,
-  Map,
-  Milestone,
-  UsersRound,
-} from "lucide-react";
+import { Landmark, Map, Milestone, UsersRound } from "lucide-react";
 
 import foretImage from "@/assets/images/foret.jpg";
-import { useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom";
 
 // interface JoinAdventureProps {
 //   onCreateAccount?: () => void;
@@ -36,8 +31,8 @@ const benefits = [
 //   onCreateAccount,
 //   onLogin,
 // }: JoinAdventureProps) {
-export function JoinAdventure () {
-    const navigate = useNavigate();
+export function JoinAdventure() {
+  const navigate = useNavigate();
 
   const onCreateAccount = () => {
     navigate("/register");
@@ -48,7 +43,7 @@ export function JoinAdventure () {
   };
   return (
     <section
-  className="
+      className="
     relative
     overflow-hidden
     px-4
@@ -60,7 +55,7 @@ export function JoinAdventure () {
     lg:px-8
     lg:py-10
   "
->
+    >
       {/* =====================================================
           FOREST BACKGROUND
       ====================================================== */}
@@ -68,6 +63,8 @@ export function JoinAdventure () {
       <div className="absolute inset-0">
         <img
           src={foretImage}
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="
@@ -145,9 +142,8 @@ export function JoinAdventure () {
             sm:leading-7
           "
         >
-          Créez votre compte gratuitement et commencez
-          à explorer, apprendre et préserver le patrimoine
-          historique et culturel de la République
+          Créez votre compte gratuitement et commencez à explorer, apprendre et
+          préserver le patrimoine historique et culturel de la République
           Démocratique du Congo.
         </p>
 
@@ -223,12 +219,12 @@ export function JoinAdventure () {
           </button>
         </div>
 
-       {/* =================================================
+        {/* =================================================
     BENEFITS
 ================================================= */}
 
-<div
-  className="
+        <div
+          className="
     relative
     left-1/2
     mt-10
@@ -247,23 +243,22 @@ export function JoinAdventure () {
 
     xl:gap-14
   "
->
-  {benefits.map(
-    ({ icon: Icon, label }) => (
-      <div
-        key={label}
-        className="
+        >
+          {benefits.map(({ icon: Icon, label }) => (
+            <div
+              key={label}
+              className="
           flex
           min-w-0
           items-center
           justify-start
           gap-3
         "
-      >
-        {/* Icon */}
+            >
+              {/* Icon */}
 
-        <span
-          className="
+              <span
+                className="
             flex
             h-9
             w-9
@@ -272,20 +267,20 @@ export function JoinAdventure () {
             justify-center
             text-emerald-300
           "
-        >
-          <Icon
-            className="
+              >
+                <Icon
+                  className="
               h-5
               w-5
               stroke-[1.7]
             "
-          />
-        </span>
+                />
+              </span>
 
-        {/* Label */}
+              {/* Label */}
 
-        <span
-          className="
+              <span
+                className="
             min-w-0
             w-full
             text-left
@@ -299,13 +294,12 @@ export function JoinAdventure () {
             lg:max-w-72
             xl:max-w-none
           "
-        >
-          {label}
-        </span>
-      </div>
-    ),
-  )}
-</div>
+              >
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -5,6 +5,8 @@ import { Avatar } from "@/shared/components/ui/Avatar";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { useAuth } from "@/shared/auth";
 import { cn } from "@/shared/utils/cn";
+import { useCriticalImages } from "@/shared/loading/useCriticalImages";
+import { RoutePending } from "@/core/router/RoutePending";
 import {
   PageHeading,
   Panel,
@@ -154,6 +156,7 @@ function MemoryMap({
 
 export function PassportPage() {
   const { user, profileLabel } = useAuth();
+  const media = useCriticalImages([user?.avatar ?? ""]);
   const journey = useJourney();
   const reducedMotion = useReducedMotion();
   const unlocked = journeyBadges.filter(
@@ -171,6 +174,12 @@ export function PassportPage() {
   const nextExpedition = journeyExpeditions.find((item) =>
     ["active", "available"].includes(journey.expeditionStatus(item)),
   );
+  if (!media.ready)
+    return (
+      <div className="min-h-[60vh]" aria-busy="true">
+        <RoutePending dashboard label="Préparation du Passeport culturel…" />
+      </div>
+    );
   return (
     <div className="space-y-6">
       <PageHeading

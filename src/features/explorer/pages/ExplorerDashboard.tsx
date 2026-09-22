@@ -3,13 +3,16 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowRight, Compass, Search } from "lucide-react";
 import peopleImage from "@/assets/images/people.jpg";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
-import { Loader } from "@/shared/components/feedback/Loader";
+import { RoutePending } from "@/core/router/RoutePending";
+import { useCriticalImages } from "@/shared/loading/useCriticalImages";
+import { SafeImage } from "@/shared/components/media/SafeImage";
 import { useNavbar } from "@/shared/components/navigation/Navbar/use-navbar";
 import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
 import { ContextualDashboard } from "../components/ContextualDashboard";
 import { ExplorerNavigation } from "../components/ExplorerNavigation";
 import { useExplorerContext } from "../context/ExplorerContext";
 import { topicById } from "../data/explorer-catalog";
+import { explorerCriticalImages } from "../data/explorer-critical-images";
 import { useExplorerTopics } from "../hooks/useExplorerTopics";
 import { CultureSection } from "../modules/culture/CultureSection";
 import { HeritageSection } from "../modules/heritage/HeritageSection";
@@ -116,7 +119,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
           </div>
         </div>
         <div className="relative min-h-72 overflow-hidden rounded-3xl bg-emerald-950 sm:min-h-96 lg:min-h-120">
-          <img
+          <SafeImage
             src={peopleImage}
             alt="Silhouettes réunies au coucher du soleil"
             className="absolute inset-0 h-full w-full object-cover"
@@ -137,6 +140,7 @@ export function ExplorerDashboard() {
   const { setActive } = useExplorerContext();
   const resource = useExplorerTopics();
   const selected = topicSlug ? explorerService.findTopic(topicSlug) : undefined;
+  const media = useCriticalImages(explorerCriticalImages(selected?.id));
 
   useLayoutEffect(() => {
     // Le Gardien reçoit le sujet avant l'affichage du nouveau contexte.
@@ -181,17 +185,20 @@ export function ExplorerDashboard() {
     );
   }
 
+  if (
+    resource.status === "loading" ||
+    (resource.status === "ready" && !media.ready)
+  ) {
+    return (
+      <div className="min-h-[60vh]" aria-busy="true">
+        <RoutePending label="Préparation d’Explorer…" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-w-0 overflow-x-clip bg-white text-slate-900">
       <ExplorerHeader topic={selected} />
-      {resource.status === "loading" && (
-        <div className="mx-auto max-w-7xl px-5 py-16">
-          <Loader
-            variant="compact"
-            label="Préparation des chemins d’exploration…"
-          />
-        </div>
-      )}
       {resource.status === "error" && (
         <div
           role="alert"

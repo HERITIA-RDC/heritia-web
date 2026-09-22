@@ -1,15 +1,8 @@
 import { explorationItems } from "../../data/exploration-items";
-import type { ExplorationItem } from "../../types/home.types";
 
 import { ExplorationCard } from "./ExplorationCard";
 
-interface ExplorationSectionProps {
-  onExplore?: (item: ExplorationItem) => void;
-}
-
-export function ExplorationSection({
-  onExplore,
-}: ExplorationSectionProps) {
+export function ExplorationSection() {
   return (
     <section
       id="exploration"
@@ -46,9 +39,8 @@ export function ExplorationSection({
           </div>
 
           <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
-            Plongez dans les univers riches et variés de
-            l'histoire et de la culture de la République
-            Démocratique du Congo.
+            Plongez dans les univers riches et variés de l'histoire et de la
+            culture de la République Démocratique du Congo.
           </p>
         </div>
 
@@ -69,11 +61,7 @@ export function ExplorationSection({
           "
         >
           {explorationItems.map((item) => (
-            <ExplorationCard
-              key={item.id}
-              item={item}
-              onClick={onExplore}
-            />
+            <ExplorationCard key={item.id} item={item} />
           ))}
         </div>
       </div>

@@ -10,8 +10,15 @@ import {
   type WeeklyTreasureData,
 } from "@/shared/components/WeeklyTreasure/WeeklyTreasure";
 import royaumeKongoImage from "@/assets/images/royaume-kongo.jpg";
+import deerImage from "@/assets/images/deer.jpg";
+import waterfallImage from "@/assets/images/heritia-waterfall.jpg";
+import artImage from "@/assets/images/art.jpg";
+import historicalImage from "@/assets/images/african-culture.jpg";
+import womanImage from "@/assets/images/say.jpg";
+import { useCriticalImages } from "@/shared/loading/useCriticalImages";
+import { RoutePending } from "@/core/router/RoutePending";
 import { useNavigate } from "react-router-dom";
-import type { ExplorationItem } from "@/features/home/types/home.types";
+import { useState } from "react";
 
 const weeklyTreasure: WeeklyTreasureData = {
   id: "royaume-kongo",
@@ -36,17 +43,27 @@ const weeklyTreasure: WeeklyTreasureData = {
 
   quickInfo: ["Bas-Congo", "XIVᵉ siècle", "8 min de lecture"],
 
-  href: "/chronologie/royaume-kongo",
+  href: "/explorer/royaumes",
 };
 
 export function Home() {
   const navigate = useNavigate();
-
-  function handleExplorationItem(item: ExplorationItem) {
-    if (item.id === "explorer") {
-      navigate("/explorer");
+  const criticalImages = useCriticalImages([
+    deerImage,
+    waterfallImage,
+    artImage,
+    historicalImage,
+    womanImage,
+  ]);
+  const [favorite, setFavorite] = useState(() => {
+    try {
+      return (
+        window.localStorage.getItem("heritia:favorite:royaume-kongo") === "true"
+      );
+    } catch {
+      return false;
     }
-  }
+  });
 
   function handleExplore() {
     document.getElementById("exploration")?.scrollIntoView({
@@ -55,30 +72,41 @@ export function Home() {
   }
 
   function handleDiscover() {
-    console.log("Discover HERITIA");
+    navigate("/explorer");
   }
 
-  // function handleCreateAccount() {
-  //   console.log("Create account");
-  // }
-
-  // function handleLogin() {
-  //   console.log("Login");
-  // }
+  if (!criticalImages.ready)
+    return (
+      <main className="min-h-[65vh]" aria-busy="true">
+        <RoutePending label="Préparation de l’accueil…" />
+      </main>
+    );
 
   return (
     <main className="min-h-screen bg-white">
       <Hero onExplore={handleExplore} onDiscover={handleDiscover} />
 
-      <ExplorationSection onExplore={handleExplorationItem} />
+      <ExplorationSection />
 
       <WeeklyTreasure
         treasure={weeklyTreasure}
+        isFavorite={favorite}
         onDiscover={(treasure) => {
-          console.log("Découvrir :", treasure.href);
+          navigate(treasure.href);
         }}
         onFavorite={(treasure) => {
-          console.log("Favori :", treasure.id);
+          setFavorite((current) => {
+            const next = !current;
+            try {
+              window.localStorage.setItem(
+                `heritia:favorite:${treasure.id}`,
+                String(next),
+              );
+            } catch {
+              /* Le favori reste actif pour cette session. */
+            }
+            return next;
+          });
         }}
       />
 

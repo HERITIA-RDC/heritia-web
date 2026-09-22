@@ -3,6 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, CalendarClock, Compass } from "lucide-react";
 import chronologyIllustration from "@/assets/images/chronologie/chrono4.jpg";
+import { useCriticalImages } from "@/shared/loading/useCriticalImages";
+import { SafeImage } from "@/shared/components/media/SafeImage";
+import { RoutePending } from "@/core/router/RoutePending";
 import { useExplorerContext } from "@/features/explorer/context/ExplorerContext";
 import { useNavbar } from "@/shared/components/navigation/Navbar/use-navbar";
 import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
@@ -15,6 +18,7 @@ import { ChronologyHeroVisual } from "../components/ChronologyHeroVisual";
 import { ChronologyTimeline } from "../components/ChronologyTimeline";
 import { ChronologyReferenceVisual } from "../components/ChronologyReferenceVisual";
 import { ChronologyReferenceIndex } from "../components/ChronologyReferenceIndex";
+import { periodMedia, referenceMedia } from "../data/chronology-media";
 import "../chronology.css";
 
 export function ChronologyDashboard() {
@@ -28,6 +32,12 @@ export function ChronologyDashboard() {
   const activeReference = dataset
     ? chronologyService.findReference(dataset, periodSlug)
     : undefined;
+  const heroImage = activePeriod
+    ? periodMedia[activePeriod.id]?.src
+    : activeReference
+      ? referenceMedia[activeReference.id]?.src
+      : chronologyIllustration;
+  const media = useCriticalImages(dataset ? [heroImage] : []);
   const activeIndex = activePeriod
     ? historicalPeriods.findIndex((period) => period.id === activePeriod.id)
     : -1;
@@ -59,31 +69,40 @@ export function ChronologyDashboard() {
   }, [activePeriod, activeReference, setActive]);
 
   if (!dataset) {
+    if (resource.status === "loading")
+      return (
+        <div className="min-h-[60vh]" aria-busy="true">
+          <RoutePending label="Préparation de la Chronologie…" />
+        </div>
+      );
     return (
       <div
         className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12"
         role="status"
       >
-        {resource.status === "loading" ? (
-          <p className="text-slate-600">Chargement de la Chronologie…</p>
-        ) : (
-          <EmptyState
-            eyebrow="Chronologie"
-            title={
-              resource.status === "error"
-                ? "Chronologie indisponible"
-                : "Aucune période publiée"
-            }
-            description={
-              resource.status === "error"
-                ? resource.message
-                : "Les données apparaîtront ici après publication par l’API HERITIA."
-            }
-          />
-        )}
+        <EmptyState
+          eyebrow="Chronologie"
+          title={
+            resource.status === "error"
+              ? "Chronologie indisponible"
+              : "Aucune période publiée"
+          }
+          description={
+            resource.status === "error"
+              ? resource.message
+              : "Les données apparaîtront ici après publication par l’API HERITIA."
+          }
+        />
       </div>
     );
   }
+
+  if (!media.ready)
+    return (
+      <div className="min-h-[60vh]" aria-busy="true">
+        <RoutePending label="Préparation de la Chronologie…" />
+      </div>
+    );
 
   if (periodSlug && !activePeriod && !activeReference) {
     return (
@@ -97,9 +116,7 @@ export function ChronologyDashboard() {
   }
 
   return (
-    <div
-      className="chronology-scope min-w-0 overflow-x-clip bg-white text-slate-900"
-    >
+    <div className="chronology-scope min-w-0 overflow-x-clip bg-white text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-12 lg:py-20">
           <div>
@@ -170,7 +187,7 @@ export function ChronologyDashboard() {
             <ChronologyReferenceVisual reference={activeReference} />
           ) : (
             <figure className="relative min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[#f5ebe7] sm:min-h-96 lg:min-h-120">
-              <img
+              <SafeImage
                 src={chronologyIllustration}
                 alt="Illustration symbolique d’une transmission entre générations"
                 width="718"

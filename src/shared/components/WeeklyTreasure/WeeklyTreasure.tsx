@@ -40,13 +40,10 @@ interface WeeklyTreasureProps {
 
   className?: string;
 
-  onDiscover?: (
-    treasure: WeeklyTreasureData,
-  ) => void;
+  onDiscover?: (treasure: WeeklyTreasureData) => void;
 
-  onFavorite?: (
-    treasure: WeeklyTreasureData,
-  ) => void;
+  onFavorite?: (treasure: WeeklyTreasureData) => void;
+  isFavorite?: boolean;
 }
 
 /**
@@ -73,6 +70,7 @@ export function WeeklyTreasure({
   className,
   onDiscover,
   onFavorite,
+  isFavorite = false,
 }: WeeklyTreasureProps) {
   function handleDiscover() {
     onDiscover?.(treasure);
@@ -137,6 +135,8 @@ export function WeeklyTreasure({
         >
           <img
             src={treasure.image}
+            loading="lazy"
+            decoding="async"
             alt=""
             className="
               absolute
@@ -230,8 +230,7 @@ export function WeeklyTreasure({
                 "
               />
 
-              {treasure.featuredLabel ??
-                "Trésor de la semaine"}
+              {treasure.featuredLabel ?? "Trésor de la semaine"}
             </span>
           </div>
         </div>
@@ -460,7 +459,6 @@ export function WeeklyTreasure({
               "
             >
               Découvrir
-
               <ArrowRight
                 className="
                   h-4
@@ -474,6 +472,7 @@ export function WeeklyTreasure({
             <button
               type="button"
               onClick={handleFavorite}
+              aria-pressed={isFavorite}
               className="
                 inline-flex
                 h-10
@@ -516,7 +515,7 @@ export function WeeklyTreasure({
                 "
               />
 
-              Ajouter à mes favoris
+              {isFavorite ? "Retirer de mes favoris" : "Ajouter à mes favoris"}
             </button>
           </div>
         </div>
@@ -606,11 +605,10 @@ export function WeeklyTreasure({
                     space-y-1.5
                   "
                 >
-                  {treasure.quickInfo.map(
-                    (info) => (
-                      <li
-                        key={info}
-                        className="
+                  {treasure.quickInfo.map((info) => (
+                    <li
+                      key={info}
+                      className="
                           flex
                           items-center
                           gap-2
@@ -619,9 +617,9 @@ export function WeeklyTreasure({
 
                           text-white/65
                         "
-                      >
-                        <span
-                          className="
+                    >
+                      <span
+                        className="
                             h-1
                             w-1
 
@@ -631,12 +629,11 @@ export function WeeklyTreasure({
 
                             bg-emerald-300
                           "
-                        />
+                      />
 
-                        {info}
-                      </li>
-                    ),
-                  )}
+                      {info}
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}
@@ -675,6 +672,8 @@ export function WeeklyTreasure({
         >
           <img
             src={treasure.image}
+            loading="lazy"
+            decoding="async"
             alt=""
             className="
               h-full
@@ -745,8 +744,7 @@ export function WeeklyTreasure({
                 "
               />
 
-              {treasure.featuredLabel ??
-                "Trésor de la semaine"}
+              {treasure.featuredLabel ?? "Trésor de la semaine"}
             </span>
           </div>
         </div>
@@ -923,13 +921,13 @@ export function WeeklyTreasure({
               "
             >
               Découvrir
-
               <ArrowRight className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={handleFavorite}
+              aria-pressed={isFavorite}
               className="
                 inline-flex
                 h-10
@@ -955,7 +953,7 @@ export function WeeklyTreasure({
             >
               <Bookmark className="h-4 w-4" />
 
-              Ajouter à mes favoris
+              {isFavorite ? "Retirer de mes favoris" : "Ajouter à mes favoris"}
             </button>
           </div>
 
@@ -1020,11 +1018,10 @@ export function WeeklyTreasure({
                     space-y-1.5
                   "
                 >
-                  {treasure.quickInfo.map(
-                    (info) => (
-                      <li
-                        key={info}
-                        className="
+                  {treasure.quickInfo.map((info) => (
+                    <li
+                      key={info}
+                      className="
                           flex
                           items-center
                           gap-2
@@ -1033,9 +1030,9 @@ export function WeeklyTreasure({
 
                           text-white/65
                         "
-                      >
-                        <span
-                          className="
+                    >
+                      <span
+                        className="
                             h-1
                             w-1
                             shrink-0
@@ -1044,12 +1041,11 @@ export function WeeklyTreasure({
 
                             bg-emerald-300
                           "
-                        />
+                      />
 
-                        {info}
-                      </li>
-                    ),
-                  )}
+                      {info}
+                    </li>
+                  ))}
                 </ul>
               </div>
             )}

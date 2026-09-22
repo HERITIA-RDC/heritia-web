@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 import { Footer } from "@/shared/components/navigation/Footer";
+import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
 import { userDestinations } from "../data/user-content";
 
 export function UserLayout() {
@@ -14,6 +15,7 @@ export function UserLayout() {
   return (
     <div className="min-h-screen bg-[#f7f8f5] text-slate-900">
       <Navbar />
+      <Breadcrumbs />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-16 pt-6 sm:px-6 lg:grid-cols-[225px_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:pt-10">
         <nav
           aria-label="Espace personnel"
