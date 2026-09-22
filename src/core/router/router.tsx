@@ -87,6 +87,8 @@ import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 
 import { Home } from "@/pages/Home";
+import { NotFoundPage } from "@/pages/NotFound/NotFoundPage";
+import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
 
 import {
   WelcomePage,
@@ -186,10 +188,10 @@ function PageEntrance({ children }: { children: ReactNode }) {
 
 export const PublicLayout = () => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
 
-      <main>
+      <main className="flex-1">
         <PageEntrance>
           <Outlet />
         </PageEntrance>
@@ -199,6 +201,30 @@ export const PublicLayout = () => {
     </div>
   );
 };
+
+// Les destinations annoncées dans la navigation restent identifiables,
+// même lorsque leurs modules ne sont pas encore développés.
+const plannedPublicSections = [
+  { paths: ["chronologie/*", "chronology/*"], context: "Chronologie" },
+  { paths: ["musee/*", "museum/*"], context: "Musée" },
+  { paths: ["articles/*"], context: "Articles" },
+  { paths: ["expeditions/*"], context: "Expéditions" },
+  { paths: ["communautes/*", "communities/*"], context: "Communautés" },
+  { paths: ["search"], context: "Recherche" },
+  { paths: ["guardian"], context: "Gardien de la Mémoire" },
+  { paths: ["notifications"], context: "Notifications" },
+  {
+    paths: [
+      "a-propos",
+      "mission",
+      "faq",
+      "documentation",
+      "conditions",
+      "confidentialite",
+    ],
+    context: "Ressources",
+  },
+];
 
 function AuthLayout() {
   return (
@@ -234,6 +260,33 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: "passeport",
+        element: <Navigate to="/profile/passport" replace />,
+      },
+      ...plannedPublicSections.flatMap((section) =>
+        section.paths.map((path) => ({
+          path,
+          element: (
+            <UnavailablePage
+              type="under-development"
+              context={section.context}
+              primaryAction={
+                section.context === "Ressources"
+                  ? { label: "Retour à l’accueil", to: "/" }
+                  : undefined
+              }
+              secondaryAction={
+                section.context === "Ressources"
+                  ? { label: "Explorer HERITIA", to: "/explorer" }
+                  : undefined
+              }
+            />
+          ),
+        })),
+      ),
+      // Le fallback ne représente que les URLs absentes du routeur.
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
 

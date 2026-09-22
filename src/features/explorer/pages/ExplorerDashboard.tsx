@@ -5,6 +5,7 @@ import peopleImage from "@/assets/images/people.jpg";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { Loader } from "@/shared/components/feedback/Loader";
 import { useNavbar } from "@/shared/components/navigation/Navbar/use-navbar";
+import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
 import { ContextualDashboard } from "../components/ContextualDashboard";
 import { ExplorerNavigation } from "../components/ExplorerNavigation";
 import { useExplorerContext } from "../context/ExplorerContext";
@@ -169,6 +170,17 @@ export function ExplorerDashboard() {
     if (topic) navigate(`/explorer/${topic.slug}`);
   };
 
+  if (resource.status === "ready" && topicSlug && !selected) {
+    return (
+      <UnavailablePage
+        type="not-found"
+        context="Explorer"
+        primaryAction={{ label: "Retourner à Explorer", to: "/explorer" }}
+        secondaryAction={{ label: "Retour à l’accueil", to: "/" }}
+      />
+    );
+  }
+
   return (
     <div className="min-w-0 overflow-x-clip bg-white text-slate-900">
       <ExplorerHeader topic={selected} />
@@ -208,19 +220,6 @@ export function ExplorerDashboard() {
       {resource.status === "ready" && (
         <>
           <ExplorerNavigation topics={resource.data} activeId={selected?.id} />
-          {topicSlug && !selected && (
-            <div role="alert" className="mx-auto max-w-7xl px-5 py-16">
-              <EmptyState
-                eyebrow="Chemin inconnu"
-                title="Ce chemin n’est pas disponible"
-                description="Choisissez un autre domaine pour continuer la découverte."
-                action={{
-                  label: "Vue d’ensemble",
-                  onClick: () => navigate("/explorer"),
-                }}
-              />
-            </div>
-          )}
           {selected && (
             <ContextualDashboard topic={selected} onSelect={select} />
           )}

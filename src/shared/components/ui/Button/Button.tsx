@@ -21,18 +21,26 @@ export function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  const Component = asChild ? Slot : "button";
+  const buttonClassName = cn(
+    buttonVariants({
+      variant,
+      size,
+      rounded,
+    }),
+    className,
+  );
+
+  if (asChild) {
+    return (
+      <Slot className={buttonClassName} {...props}>
+        {children}
+      </Slot>
+    );
+  }
 
   return (
-    <Component
-      className={cn(
-        buttonVariants({
-          variant,
-          size,
-          rounded,
-        }),
-        className
-      )}
+    <button
+      className={buttonClassName}
       disabled={disabled || loading}
       {...props}
     >
@@ -48,6 +56,6 @@ export function Button({
       {children}
 
       {!loading && rightIcon}
-    </Component>
+    </button>
   );
 }
