@@ -27,7 +27,7 @@ const iconMap: Record<string, LucideIcon> = {
 const colorMap: Record<ExplorationItem["category"], string> = {
   explorer: "bg-emerald-700 text-white",
   chronologie: "bg-amber-500 text-white",
-  musee: "bg-[#7A5136] text-white",
+  musee: "bg-[var(--heritia-museum-accent)] text-white",
   articles: "bg-emerald-600 text-white",
   expeditions: "bg-orange-500 text-white",
   communautes: "bg-violet-500 text-white",

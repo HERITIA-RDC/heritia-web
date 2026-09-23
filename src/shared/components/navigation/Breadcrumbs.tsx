@@ -19,6 +19,19 @@ const publicTitles: Record<string, string> = {
   "reseaux-sociaux": "Réseaux sociaux",
 };
 
+const museumTitles: Record<string, string> = {
+  collections: "Collections",
+  objets: "Objets",
+  institutions: "Musées & institutions",
+  expositions: "Expositions",
+  visites: "Visites guidées",
+  archives: "Archives",
+  arts: "Arts & œuvres",
+  evenements: "Événements",
+  actualites: "Actualités",
+  bibliotheque: "Bibliothèque",
+};
+
 function trail(pathname: string): Crumb[] {
   const parts = pathname.split("/").filter(Boolean);
   if (!parts.length) return [];
@@ -40,6 +53,13 @@ function trail(pathname: string): Crumb[] {
       home,
       { label: "Chronologie", to: parts[1] ? "/chronologie" : undefined },
       ...(parts[1] ? [{ label: item?.title ?? parts[1] }] : []),
+    ];
+  }
+  if (parts[0] === "musee") {
+    return [
+      home,
+      { label: "Musée", to: parts[1] ? "/musee" : undefined },
+      ...(parts[1] ? [{ label: museumTitles[parts[1]] ?? parts[1] }] : []),
     ];
   }
   if (parts[0] === "profile") {

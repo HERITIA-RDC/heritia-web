@@ -2,9 +2,10 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { GuardianExplorerContext } from "../types/explorer.types";
 import type { GuardianChronologyContext } from "@/features/chronology/types/chronology.types";
+import type { GuardianMuseumContext } from "@/features/museum/types/museum.types";
 
 type GuardianActiveContext =
-  GuardianExplorerContext | GuardianChronologyContext;
+  GuardianExplorerContext | GuardianChronologyContext | GuardianMuseumContext;
 
 interface ExplorerContextValue {
   active: GuardianActiveContext | null;

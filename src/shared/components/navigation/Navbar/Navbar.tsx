@@ -4,6 +4,7 @@ import { NavbarCenter } from "./NavbarCenter";
 import { NavbarLeft } from "./NavbarLeft";
 import { NavbarRight } from "./NavbarRight";
 import { SearchOverlay } from "./Search";
+import { LogoutConfirmationProvider } from "@/shared/auth";
 
 interface NavbarProps {
   className?: string;
@@ -11,7 +12,7 @@ interface NavbarProps {
 
 export function Navbar({ className }: NavbarProps) {
   return (
-    <>
+    <LogoutConfirmationProvider>
       <header
         className={cn(
           `
@@ -65,6 +66,6 @@ export function Navbar({ className }: NavbarProps) {
       </header>
 
       <SearchOverlay />
-    </>
+    </LogoutConfirmationProvider>
   );
 }

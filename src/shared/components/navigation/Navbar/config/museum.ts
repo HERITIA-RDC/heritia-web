@@ -1,116 +1,143 @@
 import {
   Archive,
   Building2,
+  CalendarDays,
   Gem,
-  Image,
   Landmark,
+  Layers3,
   Library,
-  Star,
+  Newspaper,
+  Palette,
+  Route,
 } from "lucide-react";
-
 import type { NavbarMenuConfig } from "./config.types";
 
 export const museumMenu: NavbarMenuConfig = {
   id: "museum",
   label: "Musée",
-  href: "/museum",
+  href: "/musee",
   icon: Landmark,
-
   megaMenu: {
-    title: "Musée Numérique",
+    title: "Musée numérique",
     description:
-      "Découvrez les trésors culturels et historiques de la RDC.",
-
+      "Entrez dans les collections, observez les objets et retrouvez leur contexte documentaire.",
     featured: {
       eyebrow: "Musée",
-      title: "Visite virtuelle",
-      description:
-        "Entrez dans les collections du musée numérique HERITIA.",
+      title: "Entrer dans la galerie",
+      description: "Découvrez l’environnement muséal HERITIA et ses sources.",
       icon: Landmark,
       buttonLabel: "Visiter",
-      href: "/museum",
+      href: "/musee",
     },
-
-   columns: [
-    {
-      id: "collections",
-      sections: [
-        {
-          id: "collections",
-          title: "Collections",
-          items: [
-            {
-              id: "historical-objects",
-              title: "Objets historiques",
-              description:
-                "Découvrez les objets qui témoignent du passé congolais.",
-              href: "/musee/objets",
-              icon: Gem,
-            },
-            {
-              id: "artworks",
-              title: "Arts & œuvres",
-              description:
-                "Explorez les créations artistiques issues du patrimoine congolais.",
-              href: "/musee/arts",
-              icon: Image,
-            },
-            {
-              id: "archives",
-              title: "Archives",
-              description:
-                "Consultez des documents et témoignages conservés dans nos collections.",
-              href: "/musee/archives",
-              icon: Archive,
-            },
-          ],
-        },
-      ],
-    },
-
-    {
-      id: "discover",
-      sections: [
-        {
-          id: "museum-discovery",
-          title: "Découvrir",
-          items: [
-            {
-              id: "exhibitions",
-              title: "Expositions",
-              description:
-                "Explorez des expositions consacrées à une période ou un thème.",
-              href: "/musee/expositions",
-              icon: Building2,
-            },
-            {
-              id: "remarkable-pieces",
-              title: "Pièces remarquables",
-              description:
-                "Découvrez les pièces qui racontent une histoire particulière.",
-              href: "/musee/pieces-remarquables",
-              icon: Star,
-            },
-            {
-              id: "institutions",
-              title: "Musées & institutions",
-              description:
-                "Découvrez les institutions qui participent à la préservation du patrimoine.",
-              href: "/musee/institutions",
-              icon: Landmark,
-            },
-            {
-              id: "library",
-              title: "Bibliothèque",
-              description:
-                "Accédez à une sélection de ressources historiques et culturelles.",
-              href: "/musee/bibliotheque",
-              icon: Library,
-            },
-          ],
-        },
-      ],
-    },
-  ],
+    columns: [
+      {
+        id: "discover",
+        sections: [
+          {
+            id: "museum-discover",
+            title: "Découvrir",
+            items: [
+              {
+                id: "collections",
+                title: "Collections",
+                description: "Reliez les objets par contexte et provenance.",
+                href: "/musee/collections",
+                icon: Layers3,
+              },
+              {
+                id: "objects",
+                title: "Objets",
+                description: "Observez les objets documentés et leur histoire.",
+                href: "/musee/objets",
+                icon: Gem,
+              },
+              {
+                id: "institutions",
+                title: "Musées & institutions",
+                description:
+                  "Découvrez les institutions présentes dans les données.",
+                href: "/musee/institutions",
+                icon: Landmark,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "visit",
+        sections: [
+          {
+            id: "museum-visit",
+            title: "Visiter",
+            items: [
+              {
+                id: "exhibitions",
+                title: "Expositions",
+                description: "Parcourez les expositions documentées.",
+                href: "/musee/expositions",
+                icon: Building2,
+              },
+              {
+                id: "guided-tours",
+                title: "Visites guidées",
+                description:
+                  "Suivez un récit entre salles, objets et contextes.",
+                href: "/musee/visites",
+                icon: Route,
+                comingSoon: true,
+              },
+              {
+                id: "events",
+                title: "Événements",
+                description: "Retrouvez les programmes liés aux institutions.",
+                href: "/musee/evenements",
+                icon: CalendarDays,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "research",
+        sections: [
+          {
+            id: "museum-research",
+            title: "Rechercher",
+            items: [
+              {
+                id: "archives",
+                title: "Archives",
+                description: "Consultez les documents et leur provenance.",
+                href: "/musee/archives",
+                icon: Archive,
+              },
+              {
+                id: "artworks",
+                title: "Arts & œuvres",
+                description: "Explorez le domaine artistique commun à HERITIA.",
+                href: "/musee/arts",
+                icon: Palette,
+              },
+              {
+                id: "news",
+                title: "Actualités",
+                description:
+                  "Suivez les publications des institutions identifiées.",
+                href: "/musee/actualites",
+                icon: Newspaper,
+              },
+              {
+                id: "library",
+                title: "Bibliothèque",
+                description: "Accédez aux ressources documentaires validées.",
+                href: "/musee/bibliotheque",
+                icon: Library,
+                comingSoon: true,
+              },
+            ],
+          },
+        ],
+      },
+    ],
   },
 };

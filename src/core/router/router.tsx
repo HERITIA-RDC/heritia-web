@@ -77,6 +77,7 @@ import {
   Navigate,
   Outlet,
   useLocation,
+  useParams,
 } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/shared/auth";
@@ -166,6 +167,14 @@ const ChronologyPage = lazy(() =>
     default: module.ChronologyDashboard,
   })),
 );
+const MuseumPage = lazy(() =>
+  import("@/pages/Museum").then((module) => ({ default: module.MuseumPage })),
+);
+
+function MuseumAlias() {
+  const { sectionId } = useParams();
+  return <Navigate to={sectionId ? `/musee/${sectionId}` : "/musee"} replace />;
+}
 
 function ProtectedUserSpace() {
   const { isAuthenticated, isLoading, step } = useAuth();
@@ -205,7 +214,9 @@ function PageEntrance({ children }: { children: ReactNode }) {
     ? "/explorer"
     : location.pathname.startsWith("/chronologie")
       ? "/chronologie"
-      : location.pathname;
+      : location.pathname.startsWith("/musee")
+        ? "/musee"
+        : location.pathname;
   return (
     <motion.div
       key={entranceKey}
@@ -250,7 +261,6 @@ export const PublicLayout = () => {
 // Les destinations annoncées dans la navigation restent identifiables,
 // même lorsque leurs modules ne sont pas encore développés.
 const plannedPublicSections = [
-  { paths: ["musee/*", "museum/*"], context: "Musée" },
   { paths: ["articles/*"], context: "Articles" },
   { paths: ["expeditions/*"], context: "Expéditions" },
   { paths: ["communautes/*", "communities/*"], context: "Communautés" },
@@ -344,6 +354,24 @@ export const router = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path: "musee",
+        element: (
+          <Suspense fallback={<RoutePending label="Ouverture du Musée…" />}>
+            <MuseumPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "musee/:sectionId",
+        element: (
+          <Suspense fallback={<RoutePending label="Ouverture du Musée…" />}>
+            <MuseumPage />
+          </Suspense>
+        ),
+      },
+      { path: "museum", element: <MuseumAlias /> },
+      { path: "museum/:sectionId", element: <MuseumAlias /> },
       {
         path: "passeport",
         element: <Navigate to="/profile/passport" replace />,

@@ -1,14 +1,10 @@
-export {
-  AuthContext,
-  AuthProvider,
-} from "./auth.context";
+export { AuthContext, AuthProvider } from "./auth.context";
+
+export { useAuth } from "./use-auth";
 
 export {
-  useAuth,
-} from "./use-auth";
+  LogoutConfirmationProvider,
+  useLogoutConfirmation,
+} from "./LogoutConfirmationProvider";
 
-export type {
-  AuthContextState,
-  AuthStatus,
-  AuthUser,
-} from "./auth.types";
+export type { AuthContextState, AuthStatus, AuthUser } from "./auth.types";

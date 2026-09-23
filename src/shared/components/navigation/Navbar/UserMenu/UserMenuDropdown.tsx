@@ -3,7 +3,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { LogOut } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
-import { useAuth } from "@/shared/auth";
+import { useAuth, useLogoutConfirmation } from "@/shared/auth";
 import { useNavigate } from "react-router-dom";
 import { userDestinations } from "@/features/user/data/user-content";
 
@@ -13,10 +13,9 @@ interface UserMenuDropdownProps {
 
 const menuItems = userDestinations;
 
-export function UserMenuDropdown({
-  className,
-}: UserMenuDropdownProps) {
-  const { user, signOut } = useAuth();
+export function UserMenuDropdown({ className }: UserMenuDropdownProps) {
+  const { user } = useAuth();
+  const { requestLogout } = useLogoutConfirmation();
   const navigate = useNavigate();
   return (
     <DropdownMenu.Portal>
@@ -88,21 +87,16 @@ export function UserMenuDropdown({
               focus:bg-slate-100
             "
           >
-            <Icon
-              size={18}
-              className="text-slate-500"
-            />
+            <Icon size={18} className="text-slate-500" />
 
-            <span className="text-sm font-medium">
-              {label}
-            </span>
+            <span className="text-sm font-medium">{label}</span>
           </DropdownMenu.Item>
         ))}
 
         <DropdownMenu.Separator className="my-2 h-px bg-slate-200" />
 
         <DropdownMenu.Item
-          onSelect={() => { signOut(); navigate("/"); }}
+          onSelect={requestLogout}
           className="
             flex
             cursor-pointer
@@ -125,9 +119,7 @@ export function UserMenuDropdown({
         >
           <LogOut size={18} />
 
-          <span className="font-medium">
-            Déconnexion
-          </span>
+          <span className="font-medium">Déconnexion</span>
         </DropdownMenu.Item>
       </DropdownMenu.Content>
     </DropdownMenu.Portal>

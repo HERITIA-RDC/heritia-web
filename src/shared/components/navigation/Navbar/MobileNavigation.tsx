@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/shared/utils/cn";
 import { Button } from "@/shared/components/ui/Button";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/shared/auth";
+import { useAuth, useLogoutConfirmation } from "@/shared/auth";
 import { useEffect } from "react";
 
 import { MobileNavigationItem } from "./MobileNavigationItem";
@@ -13,7 +13,8 @@ import { LoginButton, GetStartedButton } from "./VisitorActions";
 
 export function MobileNavigation() {
   const navigate = useNavigate();
-  const { isAuthenticated, user, signOut } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const { requestLogout } = useLogoutConfirmation();
 
   const handleGetStarted = () => {
     setMobileOpen(false);
@@ -187,9 +188,8 @@ export function MobileNavigation() {
               <button
                 type="button"
                 onClick={() => {
-                  signOut();
                   setMobileOpen(false);
-                  navigate("/");
+                  requestLogout();
                 }}
                 className="rounded-xl px-4 py-3 text-red-700 focus-visible:ring-2 focus-visible:ring-emerald-500"
               >

@@ -77,10 +77,13 @@ export function GuardianPanel({ open, onClose }: GuardianPanelProps) {
     // Conserver le contexte au moment de la question, même si la navigation change.
     // Aucune réponse historique n'est fabriquée sans base de connaissances validée.
     const contextAtQuestion = active;
-    const journey =
-      contextAtQuestion && "kind" in contextAtQuestion
-        ? "Chronologie"
-        : "Explorer";
+    const journey = contextAtQuestion
+      ? "environment" in contextAtQuestion
+        ? "Musée"
+        : "kind" in contextAtQuestion
+          ? "Chronologie"
+          : "Explorer"
+      : "HERITIA";
     setMessages((current) => [
       ...current,
       {

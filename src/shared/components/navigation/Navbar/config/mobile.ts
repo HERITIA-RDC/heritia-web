@@ -25,7 +25,7 @@ export const mobileNavigation = [
   {
     id: "museum",
     label: "Musée",
-    href: "/museum",
+    href: "/musee",
     icon: Landmark,
   },
 
