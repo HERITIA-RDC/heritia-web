@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Compass, MapPinned } from "lucide-react";
+import { ArrowRight, Box, MapPinned } from "lucide-react";
 import { Avatar } from "@/shared/components/ui/Avatar";
-import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { useAuth } from "@/shared/auth";
-import { cn } from "@/shared/utils/cn";
 import { useCriticalImages } from "@/shared/loading/useCriticalImages";
 import { RoutePending } from "@/core/router/RoutePending";
 import {
@@ -14,140 +12,65 @@ import {
   DemoNote,
 } from "../components/UserParts";
 import { useJourney } from "../contexts/JourneyContext";
-import {
-  journeyBadges,
-  journeyExpeditions,
-  type JourneyExpedition,
-} from "../data/journey-catalog";
+import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
+import { passportMapSnapshot } from "../data/passport-map";
 
-type RevealState = "undiscovered" | "partial" | "discovered" | "explored";
-
-// La carte du prototype révèle des traces de parcours, sans leur attribuer
-// de territoire géographique tant que les données officielles sont absentes.
-function getRevealState(
-  expedition: JourneyExpedition,
-  journey: ReturnType<typeof useJourney>,
-): RevealState {
-  const status = journey.expeditionStatus(expedition);
-
-  if (status === "completed") return "explored";
-  if (status === "active") {
-    return journey.expeditionProgress(expedition) > 0
-      ? "discovered"
-      : "partial";
-  }
-  if (status === "available") return "partial";
-
-  return "undiscovered";
-}
-
-function getTraceAppearance(
-  state: RevealState,
-  mapRevealed: boolean,
-): { className: string; label: string } {
-  if (!mapRevealed || state === "undiscovered") {
-    return {
-      className: "border-white/70 bg-white/45 text-emerald-900/55",
-      label: "Encore inconnue",
-    };
-  }
-  if (state === "explored") {
-    return {
-      className: "border-emerald-700/25 bg-emerald-800 text-white",
-      label: "Expédition terminée",
-    };
-  }
-  if (state === "discovered") {
-    return {
-      className: "border-emerald-500/30 bg-emerald-100 text-emerald-950",
-      label: "En découverte",
-    };
-  }
-  return {
-    className: "border-emerald-300 bg-white/75 text-emerald-950",
-    label: "Parcours accessible",
-  };
-}
-
-function MemoryMap({
-  expeditions,
-}: {
-  expeditions: { expedition: JourneyExpedition; state: RevealState }[];
-}) {
-  const revealed = expeditions.some((item) => item.state === "explored");
+function MemoryMap() {
   return (
     <section
-      className="min-w-0 rounded-3xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-6"
-      aria-label="Carte de mémoire"
+      className="min-w-0 rounded-2xl border border-emerald-900/10 bg-white p-4 sm:p-6"
+      aria-label="Carte culturelle — expérience 3D en préparation"
     >
-      <div className="flex items-start gap-3">
-        <span className="rounded-xl bg-emerald-100 p-2 text-emerald-800">
-          <MapPinned className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <div>
-          <h2 className="text-lg font-bold text-emerald-950">
-            Votre carte de mémoire
-          </h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
-            Les traces du parcours de démonstration se révèlent au fil des
-            expéditions. Les lieux et territoires attendent des données dédiées.
-          </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="rounded-xl bg-emerald-100 p-2 text-emerald-800">
+            <MapPinned className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-lg font-bold text-emerald-950">
+              Carte culturelle
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600">
+              Une expérience personnelle appelée à se construire avec le
+              parcours de chaque utilisateur.
+            </p>
+          </div>
         </div>
+        <span className="rounded-full border border-[var(--heritia-memory-line)] bg-[var(--heritia-memory-wash)] px-3 py-1 text-[10px] font-bold uppercase tracking-[.12em] text-[var(--heritia-memory-ink)]">
+          Expérience 3D en préparation
+        </span>
       </div>
-      {!revealed && (
-        <EmptyState
-          compact
-          variant="locked"
-          title="Carte non encore révélée"
-          description="Terminez la première expédition de démonstration pour ouvrir cette représentation de votre parcours."
-          className="mt-5"
-        />
-      )}
-      <div className="relative mt-3 overflow-hidden rounded-2xl border border-emerald-200 bg-[#eaf1e9] p-4 sm:p-6">
+      <div className="relative mt-5 min-h-72 overflow-hidden rounded-xl border border-emerald-900/10 bg-gradient-to-br from-emerald-950 via-[#123f35] to-[#1d342f] p-6 text-white sm:min-h-80 sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-60"
+          className="pointer-events-none absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, #9fbaa8 1px, transparent 0)",
-            backgroundSize: "22px 22px",
+              "radial-gradient(circle at 1px 1px, rgba(255,255,255,.45) 1px, transparent 0)",
+            backgroundSize: "26px 26px",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-20 h-48 w-48 rounded-full border-[18px] border-emerald-700/5"
+          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full border-[24px] border-white/[.04]"
         />
-        <div className="relative flex items-center justify-between gap-3 border-b border-emerald-900/10 pb-3">
-          <span className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-900">
-            Traces du parcours
+        <div className="relative flex min-h-60 flex-col items-center justify-center text-center sm:min-h-64">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-emerald-200/25 bg-white/[.07] text-emerald-100">
+            <Box className="h-7 w-7" strokeWidth={1.5} aria-hidden="true" />
           </span>
-          <Compass className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-        </div>
-        <div className="relative mt-4 grid gap-3 sm:grid-cols-3">
-          {expeditions.map(({ expedition, state }, index) => {
-            const appearance = getTraceAppearance(state, revealed);
-
-            return (
-              <div
-                key={expedition.id}
-                className={cn(
-                  "min-h-28 rounded-xl border p-3",
-                  "transition-colors duration-300 motion-reduce:transition-none",
-                  appearance.className,
-                )}
-              >
-                <span className="text-[10px] font-bold tracking-[.18em]">
-                  TRACE {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-5 text-sm font-semibold leading-5">
-                  {state === "undiscovered" || !revealed
-                    ? "À révéler"
-                    : expedition.title}
-                </p>
-                <p className="mt-1 text-[11px]">{appearance.label}</p>
-              </div>
-            );
-          })}
+          <p className="mt-5 text-xs font-bold uppercase tracking-[.18em] text-emerald-200">
+            Fonctionnalité indisponible aujourd’hui
+          </p>
+          <p className="mt-3 max-w-md text-sm leading-7 text-emerald-50/85">
+            Lorsqu’elle sera développée, la carte commencera vide. Les
+            accomplissements pourront ensuite révéler progressivement des
+            découvertes, sans mesurer la mémoire en pourcentage.
+          </p>
+          {passportMapSnapshot.availability === "preparing" && (
+            <p className="mt-5 text-xs text-emerald-100/70">
+              Aucun territoire ni marqueur n’est affiché à ce stade.
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -165,12 +88,6 @@ export function PassportPage() {
   const completed = journeyExpeditions.filter(
     (item) => journey.expeditionStatus(item) === "completed",
   );
-  // Le parcours culturel global n'est volontairement jamais quantifié
-  // en pourcentage ; seules les étapes concrètes alimentent ce Passeport.
-  const mapExpeditions = journeyExpeditions.map((expedition) => ({
-    expedition,
-    state: getRevealState(expedition, journey),
-  }));
   const nextExpedition = journeyExpeditions.find((item) =>
     ["active", "available"].includes(journey.expeditionStatus(item)),
   );
@@ -270,12 +187,12 @@ export function PassportPage() {
             </p>
           </div>
         </motion.section>
-        <MemoryMap expeditions={mapExpeditions} />
+        <MemoryMap />
       </div>
       <DemoNote>
-        Les étapes, distinctions et traces de carte ci-dessous proviennent du
-        parcours interactif de démonstration. Les règles officielles de
-        progression et les données territoriales restent à définir.
+        Les étapes et distinctions ci-dessous proviennent du parcours interactif
+        de démonstration. La carte culturelle 3D et ses futures règles de
+        révélation restent à développer.
       </DemoNote>
       <div className="grid gap-5 md:grid-cols-2">
         <Panel>
@@ -323,7 +240,7 @@ export function PassportPage() {
               {unlocked.map((item) => (
                 <span
                   key={item.id}
-                  className="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900"
+                  className="rounded-full border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900"
                 >
                   {item.name}
                 </span>
@@ -349,7 +266,7 @@ export function PassportPage() {
               {completed.length > 1 ? "s" : ""} dans la démonstration
             </p>
           </div>
-          <div className="rounded-xl bg-[#f5f0e4] p-5">
+          <div className="rounded-xl bg-[var(--heritia-memory-wash)] p-5">
             <p className="text-3xl font-semibold text-emerald-900">—</p>
             <p className="mt-2 text-sm text-slate-600">
               territoires explorés : données non encore disponibles

@@ -41,7 +41,7 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-7">
-      <section className="relative isolate overflow-hidden rounded-[2rem] border border-[#dcd7c8] bg-[#f2eee3] shadow-[0_24px_60px_-40px_rgba(5,44,36,.55)]">
+      <section className="relative isolate overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-white to-emerald-50/60 shadow-[0_24px_60px_-40px_rgba(5,44,36,.55)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-28 -top-40 h-[28rem] w-[28rem] rounded-full border-[30px] border-emerald-800/[.035]"
@@ -53,8 +53,8 @@ export function ProfilePage() {
         <div className="grid min-w-0 lg:grid-cols-[minmax(0,1.2fr)_minmax(250px,.8fr)]">
           <div className="relative z-10 flex min-w-0 flex-col p-6 sm:p-9 xl:p-11">
             <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.22em] text-emerald-900">
-              <span className="h-6 w-1 rounded-full bg-amber-600" /> Carnet
-              personnel · HERITIA RDC
+              <span className="h-6 w-1 rounded-full bg-[var(--heritia-memory-accent)]" />{" "}
+              Carnet personnel · HERITIA RDC
             </div>
             <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
               <Avatar
@@ -172,8 +172,8 @@ export function ProfilePage() {
               sur {journeyBadges.length} distinctions présentées
             </span>
           </p>
-          <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
+          <div className="mt-5 rounded-xl border border-[var(--heritia-memory-line)] bg-[var(--heritia-memory-wash)] p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[var(--heritia-memory-ink)]">
               {recentBadge
                 ? "Dernière distinction"
                 : "Première distinction à découvrir"}

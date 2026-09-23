@@ -87,16 +87,39 @@ import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
 
-import { Home } from "@/pages/Home";
-import { NotFoundPage } from "@/pages/NotFound/NotFoundPage";
-import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
-
-import {
-  WelcomePage,
-  LoginPage,
-  RegisterPage,
-} from "@/features/authentication";
-import { AuthJourney } from "@/features/authentication/pages/AuthJourney";
+const Home = lazy(() =>
+  import("@/pages/Home").then((module) => ({ default: module.Home })),
+);
+const NotFoundPage = lazy(() =>
+  import("@/pages/NotFound/NotFoundPage").then((module) => ({
+    default: module.NotFoundPage,
+  })),
+);
+const UnavailablePage = lazy(() =>
+  import("@/pages/Unavailable/UnavailablePage").then((module) => ({
+    default: module.UnavailablePage,
+  })),
+);
+const WelcomePage = lazy(() =>
+  import("@/features/authentication/pages/Welcome/WelcomePage").then(
+    (module) => ({ default: module.WelcomePage }),
+  ),
+);
+const LoginPage = lazy(() =>
+  import("@/features/authentication/pages/Login/LoginPage").then((module) => ({
+    default: module.LoginPage,
+  })),
+);
+const RegisterPage = lazy(() =>
+  import("@/features/authentication/pages/Register/RegisterPage").then(
+    (module) => ({ default: module.RegisterPage }),
+  ),
+);
+const AuthJourney = lazy(() =>
+  import("@/features/authentication/pages/AuthJourney").then((module) => ({
+    default: module.AuthJourney,
+  })),
+);
 
 const UserLayout = lazy(() =>
   import("@/features/user/components/UserLayout").then((module) => ({
@@ -263,12 +286,23 @@ function AuthLayout() {
   );
 }
 
+function LazyPage({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<RoutePending />}>{children}</Suspense>;
+}
+
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <PublicLayout />,
     children: [
-      { index: true, element: <Home /> },
+      {
+        index: true,
+        element: (
+          <LazyPage>
+            <Home />
+          </LazyPage>
+        ),
+      },
       {
         path: "explorer",
         element: (
@@ -318,36 +352,53 @@ export const router = createBrowserRouter([
         section.paths.map((path) => ({
           path,
           element: (
-            <UnavailablePage
-              type="under-development"
-              context={section.context}
-              primaryAction={
-                section.context === "Ressources"
-                  ? { label: "Retour à l’accueil", to: "/" }
-                  : undefined
-              }
-              secondaryAction={
-                section.context === "Ressources"
-                  ? { label: "Explorer HERITIA", to: "/explorer" }
-                  : undefined
-              }
-            />
+            <LazyPage>
+              <UnavailablePage
+                type="under-development"
+                context={section.context}
+                primaryAction={
+                  section.context === "Ressources"
+                    ? { label: "Retour à l’accueil", to: "/" }
+                    : undefined
+                }
+                secondaryAction={
+                  section.context === "Ressources"
+                    ? { label: "Explorer HERITIA", to: "/explorer" }
+                    : undefined
+                }
+              />
+            </LazyPage>
           ),
         })),
       ),
       // Le fallback ne représente que les URLs absentes du routeur.
-      { path: "*", element: <NotFoundPage /> },
+      {
+        path: "*",
+        element: (
+          <LazyPage>
+            <NotFoundPage />
+          </LazyPage>
+        ),
+      },
     ],
   },
 
   {
     path: "/login",
-    element: <LoginPage />,
+    element: (
+      <LazyPage>
+        <LoginPage />
+      </LazyPage>
+    ),
   },
 
   {
     path: "/register",
-    element: <RegisterPage />,
+    element: (
+      <LazyPage>
+        <RegisterPage />
+      </LazyPage>
+    ),
   },
 
   {
@@ -356,31 +407,59 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <WelcomePage />,
+        element: (
+          <LazyPage>
+            <WelcomePage />
+          </LazyPage>
+        ),
       },
       {
         path: "login",
-        element: <LoginPage />,
+        element: (
+          <LazyPage>
+            <LoginPage />
+          </LazyPage>
+        ),
       },
       {
         path: "register",
-        element: <RegisterPage />,
+        element: (
+          <LazyPage>
+            <RegisterPage />
+          </LazyPage>
+        ),
       },
       {
         path: "verify-email",
-        element: <AuthJourney step="verify-email" />,
+        element: (
+          <LazyPage>
+            <AuthJourney step="verify-email" />
+          </LazyPage>
+        ),
       },
       {
         path: "first-login",
-        element: <AuthJourney step="first-login" />,
+        element: (
+          <LazyPage>
+            <AuthJourney step="first-login" />
+          </LazyPage>
+        ),
       },
       {
         path: "personalization",
-        element: <AuthJourney step="personalization" />,
+        element: (
+          <LazyPage>
+            <AuthJourney step="personalization" />
+          </LazyPage>
+        ),
       },
       {
         path: "account-created",
-        element: <AuthJourney step="account-created" />,
+        element: (
+          <LazyPage>
+            <AuthJourney step="account-created" />
+          </LazyPage>
+        ),
       },
     ],
   },

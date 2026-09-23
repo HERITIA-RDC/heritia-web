@@ -1,16 +1,8 @@
-import {
-  Compass,
-  LoaderCircle,
-  Sparkles,
-} from "lucide-react";
+import { Compass, LoaderCircle, Sparkles } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
 
-export type LoaderVariant =
-  | "default"
-  | "compact"
-  | "fullscreen"
-  | "inline";
+export type LoaderVariant = "default" | "compact" | "fullscreen" | "inline";
 
 interface LoaderProps {
   variant?: LoaderVariant;
@@ -57,11 +49,7 @@ export function Loader({
           className,
         )}
       >
-        <LoaderContent
-          label={label}
-          showLabel={showLabel}
-          large
-        />
+        <LoaderContent label={label} showLabel={showLabel} large />
       </div>
     );
   }
@@ -178,10 +166,7 @@ export function Loader({
         className,
       )}
     >
-      <LoaderContent
-        label={label}
-        showLabel={showLabel}
-      />
+      <LoaderContent label={label} showLabel={showLabel} />
     </div>
   );
 }
@@ -223,9 +208,7 @@ function LoaderContent({
           items-center
           justify-center
           `,
-          large
-            ? "h-28 w-28"
-            : "h-20 w-20",
+          large ? "h-28 w-28" : "h-20 w-20",
         )}
       >
         {/* Ambient glow */}
@@ -305,9 +288,7 @@ function LoaderContent({
             shadow-[0_12px_30px_rgba(16,185,129,0.10)]
 
             `,
-            large
-              ? "h-16 w-16"
-              : "h-12 w-12",
+            large ? "h-16 w-16" : "h-12 w-12",
           )}
         >
           <Compass
@@ -317,9 +298,7 @@ function LoaderContent({
               animate-pulse
               motion-reduce:animate-none
               `,
-              large
-                ? "h-7 w-7"
-                : "h-5 w-5",
+              large ? "h-7 w-7" : "h-5 w-5",
             )}
             strokeWidth={1.5}
           />
@@ -349,7 +328,7 @@ function LoaderContent({
             className="
               h-3
               w-3
-              text-amber-500
+              text-[var(--heritia-memory-accent)]
             "
             strokeWidth={1.8}
           />
@@ -386,9 +365,7 @@ function LoaderContent({
               tracking-tight
               text-slate-800
               `,
-              large
-                ? "text-base"
-                : "text-sm",
+              large ? "text-base" : "text-sm",
             )}
           >
             {label}

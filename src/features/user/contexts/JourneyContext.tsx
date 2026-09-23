@@ -21,6 +21,10 @@ interface JourneyValue {
   expeditionProgress: (expedition: JourneyExpedition) => number;
   startExpedition: (id: string) => void;
   completeStep: (expeditionId: string, stepId: string) => void;
+  unlockingExpeditionId?: string;
+  unlockingBadgeId?: string;
+  finishExpeditionUnlock: () => void;
+  finishBadgeUnlock: () => void;
 }
 const Context = createContext<JourneyValue | null>(null);
 
@@ -46,6 +50,8 @@ function JourneyStore({
       ? journeyService.load(userId)
       : { startedIds: [], completedStepIds: [], events: [] },
   );
+  const [unlockingExpeditionId, setUnlockingExpeditionId] = useState<string>();
+  const [unlockingBadgeId, setUnlockingBadgeId] = useState<string>();
   const completedCount = state.completedStepIds.length;
   const completed = (expedition: JourneyExpedition) =>
     expedition.steps.every((step) => state.completedStepIds.includes(step.id));
@@ -153,6 +159,8 @@ function JourneyStore({
       const badge = journeyBadges.find(
         (item) => item.id === expedition.badgeId,
       );
+      setUnlockingExpeditionId(expedition.id);
+      setUnlockingBadgeId(badge?.id);
       toast.success("Distinction débloquée", badge?.name ?? expedition.title);
     } else {
       toast.success(
@@ -174,6 +182,10 @@ function JourneyStore({
         expeditionProgress,
         startExpedition,
         completeStep,
+        unlockingExpeditionId,
+        unlockingBadgeId,
+        finishExpeditionUnlock: () => setUnlockingExpeditionId(undefined),
+        finishBadgeUnlock: () => setUnlockingBadgeId(undefined),
       }}
     >
       {children}
