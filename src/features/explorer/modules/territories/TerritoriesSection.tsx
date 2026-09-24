@@ -1,3 +1,4 @@
+import { useGuardian } from "@/features/guardian/context/GuardianContext";
 import { useState } from "react";
 import { RDC_PROVINCES } from "@/features/authentication/data/provinces";
 import geographyImage from "@/assets/images/geographie.jpg";
@@ -10,6 +11,7 @@ export function TerritoriesSection({
   onSelect: (id: string) => void;
   active?: boolean;
 }) {
+  const { setActive } = useGuardian();
   const [provinceId, setProvinceId] = useState(RDC_PROVINCES[0]?.id ?? "");
   const province = RDC_PROVINCES.find((item) => item.id === provinceId);
 
@@ -32,7 +34,24 @@ export function TerritoriesSection({
           <select
             id="explorer-province"
             value={provinceId}
-            onChange={(event) => setProvinceId(event.target.value)}
+            onChange={(event) => {
+              const selected = RDC_PROVINCES.find(
+                (item) => item.id === event.target.value,
+              );
+              setProvinceId(event.target.value);
+              if (active && selected)
+                setActive((current) =>
+                  current?.currentModule === "Explorer"
+                    ? {
+                        ...current,
+                        currentTerritory: {
+                          id: selected.id,
+                          title: selected.name,
+                        },
+                      }
+                    : current,
+                );
+            }}
             className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
           >
             {RDC_PROVINCES.map((item) => (

@@ -1,3 +1,4 @@
+import { GuardianSettings } from "@/features/guardian/components/GuardianSettings";
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   Bell,
@@ -136,6 +137,10 @@ export function SettingsPage() {
         title="Paramètres"
         description="Gardez vos informations et vos centres d'intérêt à jour pour personnaliser votre espace HERITIA."
       />
+
+      <Panel>
+        <GuardianSettings />
+      </Panel>
 
       <Panel className="overflow-hidden p-0">
         <div className="border-b border-slate-200 bg-gradient-to-r from-emerald-950 to-emerald-800 px-5 py-6 text-white sm:px-7">

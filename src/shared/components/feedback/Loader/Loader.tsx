@@ -1,4 +1,5 @@
-import { Compass, LoaderCircle, Sparkles } from "lucide-react";
+import heritiaSignature from "@/assets/images/logo-Herita2.png";
+import { Compass, LoaderCircle } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
 
@@ -324,13 +325,12 @@ function LoaderContent({
             shadow-sm
           "
         >
-          <Sparkles
-            className="
-              h-3
-              w-3
-              text-[var(--heritia-memory-accent)]
-            "
-            strokeWidth={1.8}
+          <img
+            src={heritiaSignature}
+            alt=""
+            width={1024}
+            height={1024}
+            className="h-4 w-4 object-contain"
           />
         </div>
 

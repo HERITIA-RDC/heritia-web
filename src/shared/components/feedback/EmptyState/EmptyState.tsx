@@ -1,10 +1,5 @@
-import {
-  Compass,
-  LockKeyhole,
-  SearchX,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import heritiaSignature from "@/assets/images/logo-Herita2.png";
+import { Compass, LockKeyhole, SearchX, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
@@ -341,7 +336,13 @@ export function EmptyState({
                 shadow-sm
               "
             >
-              <Sparkles className="h-3 w-3 text-amber-500" strokeWidth={1.8} />
+              <img
+                src={heritiaSignature}
+                alt=""
+                width={1024}
+                height={1024}
+                className="h-4 w-4 object-contain"
+              />
             </span>
           </div>
         </div>

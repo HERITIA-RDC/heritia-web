@@ -88,6 +88,12 @@ import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
 
+const GuardianPage = lazy(() =>
+  import("@/pages/Guardian/GuardianPage").then((module) => ({
+    default: module.GuardianPage,
+  })),
+);
+
 const Home = lazy(() =>
   import("@/pages/Home").then((module) => ({ default: module.Home })),
 );
@@ -265,7 +271,6 @@ const plannedPublicSections = [
   { paths: ["expeditions/*"], context: "Expéditions" },
   { paths: ["communautes/*", "communities/*"], context: "Communautés" },
   { paths: ["search"], context: "Recherche" },
-  { paths: ["guardian"], context: "Gardien de la Mémoire" },
   { paths: ["notifications"], context: "Notifications" },
   {
     paths: ["reseaux-sociaux", "reseaux-sociaux/*"],
@@ -367,6 +372,22 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RoutePending label="Ouverture du Musée…" />}>
             <MuseumPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "musee/:sectionId/:recordId",
+        element: (
+          <Suspense fallback={<RoutePending label="Chargement de la fiche…" />}>
+            <MuseumPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "guardian",
+        element: (
+          <Suspense fallback={<RoutePending />}>
+            <GuardianPage />
           </Suspense>
         ),
       },

@@ -18,7 +18,7 @@ export function ChronologyTimeline({
       className="border-y border-slate-200 bg-[#fbfaf8]"
     >
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.3fr_0.7fr] lg:gap-14 lg:px-12">
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-[calc(var(--heritia-navbar-height)+2rem)] lg:self-start">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--chronicle-accent)]">
             Parcourir le temps
           </p>
@@ -98,7 +98,10 @@ export function ChronologyTimeline({
                   </span>
                 </Link>
                 {index < periods.length - 1 && (
-                  <span aria-hidden="true" className="absolute -left-[21px] bottom-1 flex h-3 w-2 flex-col justify-center gap-0.5 bg-[#fbfaf8] sm:-left-[37px]">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[21px] bottom-1 flex h-3 w-2 flex-col justify-center gap-0.5 bg-[#fbfaf8] sm:-left-[37px]"
+                  >
                     <span className="h-px w-full bg-[var(--chronicle-accent)]" />
                     <span className="h-px w-full bg-[var(--chronicle-accent)]" />
                   </span>

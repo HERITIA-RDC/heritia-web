@@ -1,7 +1,9 @@
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
+import { chronologyGuardianContext } from "@/features/guardian/services/guardian-context.service";
 import { useLayoutEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, CalendarClock, Compass } from "lucide-react";
+import { ArrowDown, CalendarClock } from "lucide-react";
 import chronologyIllustration from "@/assets/images/chronologie/chrono4.jpg";
 import { useCriticalImages } from "@/shared/loading/useCriticalImages";
 import { SafeImage } from "@/shared/components/media/SafeImage";
@@ -48,20 +50,7 @@ export function ChronologyDashboard() {
 
   useLayoutEffect(() => {
     // Le Gardien partage le contexte affiché sans créer une seconde conversation.
-    setActive(
-      activePeriod || activeReference
-        ? {
-            kind: "chronology",
-            topicTitle: (activePeriod ?? activeReference)!.title,
-            periodId: activePeriod?.id,
-            relatedEntityIds: [],
-            source: (activePeriod ?? activeReference)!.source,
-            content: activePeriod
-              ? chronologyService.guardianOrientation(activePeriod)
-              : undefined,
-          }
-        : null,
-    );
+    setActive(chronologyGuardianContext(activePeriod, activeReference));
     window.scrollTo(0, 0);
     if (activePeriod || activeReference)
       headingRef.current?.focus({ preventScroll: true });
@@ -72,7 +61,7 @@ export function ChronologyDashboard() {
     if (resource.status === "loading")
       return (
         <div className="min-h-[60vh]" aria-busy="true">
-          <RoutePending label="Préparation de la Chronologie…" />
+          <RoutePending label="Chargement de la Chronologie…" />
         </div>
       );
     return (
@@ -100,7 +89,7 @@ export function ChronologyDashboard() {
   if (!media.ready)
     return (
       <div className="min-h-[60vh]" aria-busy="true">
-        <RoutePending label="Préparation de la Chronologie…" />
+        <RoutePending label="Chargement de la Chronologie…" />
       </div>
     );
 
@@ -171,7 +160,7 @@ export function ChronologyDashboard() {
                 onClick={() => setGuardianOpen(true)}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-emerald-900/25 px-6 py-3 text-sm font-semibold text-emerald-900 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
-                <Compass className="h-4 w-4" /> Avec le Gardien
+                <GuardianAvatar className="h-6 w-6" /> Avec le Gardien
               </button>
             </div>
           </div>

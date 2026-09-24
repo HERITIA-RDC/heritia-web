@@ -1,9 +1,9 @@
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Compass,
   Pause,
   Play,
   Square,
@@ -92,7 +92,7 @@ export function ChronologyPeriod({
             onClick={() => setGuardianOpen(true)}
             className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-emerald-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
           >
-            <Compass className="h-4 w-4" /> Poser une question au Gardien
+            <GuardianAvatar className="h-6 w-6" /> Poser une question au Gardien
           </button>
         </aside>
       </div>
@@ -129,7 +129,7 @@ export function ChronologyPeriod({
               onClick={() => setGuardianOpen(true)}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
             >
-              <Compass className="h-4 w-4" /> Demander au Gardien
+              <GuardianAvatar className="h-6 w-6" /> Demander au Gardien
             </button>
             {(reading.status === "idle" ||
               reading.status === "completed" ||

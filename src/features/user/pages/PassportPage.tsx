@@ -94,7 +94,7 @@ export function PassportPage() {
   if (!media.ready)
     return (
       <div className="min-h-[60vh]" aria-busy="true">
-        <RoutePending dashboard label="Préparation du Passeport culturel…" />
+        <RoutePending dashboard label="Chargement du Passeport culturel…" />
       </div>
     );
   return (

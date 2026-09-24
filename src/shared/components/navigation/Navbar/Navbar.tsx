@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { cn } from "@/shared/utils/cn";
 
 import { NavbarCenter } from "./NavbarCenter";
@@ -11,9 +12,27 @@ interface NavbarProps {
 }
 
 export function Navbar({ className }: NavbarProps) {
+  const navbarRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const element = navbarRef.current;
+    if (!element) return;
+    const measure = () =>
+      document.documentElement.style.setProperty(
+        "--heritia-navbar-height",
+        `${element.getBoundingClientRect().height}px`,
+      );
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--heritia-navbar-height");
+    };
+  }, []);
   return (
     <LogoutConfirmationProvider>
       <header
+        ref={navbarRef}
         className={cn(
           `
           sticky

@@ -1,7 +1,5 @@
-import {
-  Compass,
-  Sparkles,
-} from "lucide-react";
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
+import { Sparkles } from "lucide-react";
 
 import { Badge } from "@/shared/components/ui/Badge";
 import { Button } from "@/shared/components/ui/Button";
@@ -26,10 +24,10 @@ interface GuardianProps {
 }
 
 /**
- * Esprit Sage — guide culturel interactif de HERITIA.
+ * Gardien de la Mémoire — présence compacte partagée.
  */
 export function Guardian({
-  online = true,
+  online = false,
   unreadMessages = 0,
   isThinking = false,
   className,
@@ -41,8 +39,8 @@ export function Guardian({
       variant="ghost"
       rounded="pill"
       onClick={onClick}
-      aria-label="Ouvrir l'Esprit Sage"
-      title="Esprit Sage"
+      aria-label="Ouvrir le Gardien de la Mémoire"
+      title="Gardien de la Mémoire"
       className={cn(
         "relative shrink-0 border border-slate-200 bg-white shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500",
         compact
@@ -60,14 +58,7 @@ export function Guardian({
       )}
     >
       <div className="relative">
-        <Compass
-          className={cn(
-            "h-5 w-5 transition-colors duration-200",
-            online
-              ? "text-emerald-600"
-              : "text-slate-400",
-          )}
-        />
+        <GuardianAvatar className="h-7 w-7" />
 
         {isThinking && (
           <Sparkles
@@ -109,6 +100,7 @@ export function Guardian({
 
       {!compact && (
         <>
+          <span>Gardien</span>
 
           {isThinking && (
             <Sparkles
@@ -124,11 +116,7 @@ export function Guardian({
           )}
 
           {unreadMessages > 0 && (
-            <Badge
-              size="sm"
-              variant="danger"
-              shape="pill"
-            >
+            <Badge size="sm" variant="danger" shape="pill">
               {unreadMessages}
             </Badge>
           )}

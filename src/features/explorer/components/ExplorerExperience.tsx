@@ -1,6 +1,8 @@
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
+import { explorerGuardianContext } from "@/features/guardian/services/guardian-context.service";
 import { useLayoutEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, Compass, Pause, Play, Square, Volume2 } from "lucide-react";
+import { BookOpen, Pause, Play, Square, Volume2 } from "lucide-react";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { useAuth } from "@/shared/auth";
 import { useJourney } from "@/features/user/contexts/JourneyContext";
@@ -67,19 +69,7 @@ export function ExplorerExperience({ topic }: { topic: ExplorerTopic }) {
   );
 
   useLayoutEffect(() => {
-    setActive({
-      domain: topic.domain,
-      topicId: topic.id,
-      topicTitle: topic.title,
-      relatedTopicIds: topic.relatedTopicIds,
-      source: topic.source,
-      content: {
-        id: content.id,
-        title: content.title,
-        kind: content.kind,
-        text: explorerContentService.readingText(content),
-      },
-    });
+    setActive(explorerGuardianContext(topic, content));
   }, [content, setActive, topic]);
 
   function selectContent(id: string | null) {
@@ -136,8 +126,7 @@ export function ExplorerExperience({ topic }: { topic: ExplorerTopic }) {
                   onClick={() => setGuardianOpen(true)}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-900 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
                 >
-                  <Compass className="h-4 w-4" aria-hidden="true" /> Demander au
-                  Gardien
+                  <GuardianAvatar className="h-6 w-6" /> Demander au Gardien
                 </button>
                 {reading.status === "idle" ||
                 reading.status === "completed" ||

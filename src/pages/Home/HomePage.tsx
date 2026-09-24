@@ -78,7 +78,7 @@ export function Home() {
   if (!criticalImages.ready)
     return (
       <main className="min-h-[65vh]" aria-busy="true">
-        <RoutePending label="Préparation de l’accueil…" />
+        <RoutePending label="Chargement de l’accueil…" />
       </main>
     );
 

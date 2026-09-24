@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --heritia-navbar-height: calc(5rem + 1px);
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -269,4 +270,21 @@ body {
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
+}
+
+/* Shared contextual navigation, measured against the actual HERITIA navbar. */
+.heritia-context-navigation {
+  position: sticky;
+  top: var(--heritia-navbar-height);
+  z-index: 30;
+}
+@media (min-width: 640px) {
+  :root {
+    --guardian-panel-gap: 1.5rem;
+  }
+}
+
+[role="dialog"],
+.heritia-context-navigation {
+  color-scheme: light;
 }

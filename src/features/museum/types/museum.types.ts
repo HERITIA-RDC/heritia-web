@@ -132,16 +132,3 @@ export type MuseumResource<T> =
   | { status: "error"; message: string }
   | { status: "empty"; data: T }
   | { status: "ready"; data: T };
-
-export interface GuardianMuseumContext {
-  environment: "museum";
-  topicId: string;
-  topicTitle: string;
-  source: MuseumSource;
-  content?: {
-    id: string;
-    title: string;
-    kind: "orientation";
-    text: string;
-  };
-}

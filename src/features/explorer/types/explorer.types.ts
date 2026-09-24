@@ -45,20 +45,6 @@ export type ExplorerResource<T> =
   | { status: "empty" }
   | { status: "ready"; data: T };
 
-export interface GuardianExplorerContext {
-  domain: ExplorerDomainId;
-  topicId: string;
-  topicTitle: string;
-  relatedTopicIds: string[];
-  source: SourceReference;
-  content?: {
-    id: string;
-    title: string;
-    kind: ExplorerContentKind;
-    text: string;
-  };
-}
-
 // Une catégorie narrative ne sera affichée qu'après validation éditoriale
 // d'un contenu et de sa source. Aucune entrée du catalogue actuel n'en porte.
 export type ExplorerNarrativeKind =

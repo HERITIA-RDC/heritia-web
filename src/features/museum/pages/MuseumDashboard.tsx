@@ -1,11 +1,14 @@
-import { useLayoutEffect, useRef } from "react";
+import { MuseumRecord } from "../components/MuseumRecord";
+import type { HistoricalPeriod } from "@/features/chronology/types/chronology.types";
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
+import { museumGuardianContext } from "@/features/guardian/services/guardian-context.service";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   Archive,
   ArrowRight,
   Box,
   CalendarDays,
-  Compass,
   Gem,
   Images,
   Landmark,
@@ -91,7 +94,7 @@ function MuseumHero() {
               onClick={() => setGuardianOpen(true)}
               className="inline-flex min-h-12 items-center gap-2 px-3 text-sm font-semibold text-emerald-800 hover:underline"
             >
-              <Compass className="h-4 w-4" /> Interroger le Gardien
+              <GuardianAvatar className="h-6 w-6" /> Interroger le Gardien
             </button>
           </div>
         </div>
@@ -239,7 +242,7 @@ function MuseumSectionView({
             onClick={() => setGuardianOpen(true)}
             className="rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-900"
           >
-            <Compass className="mr-2 inline h-4 w-4" />
+            <GuardianAvatar className="h-6 w-6" />
             Gardien
           </button>
         </div>
@@ -263,16 +266,61 @@ function MuseumSectionView({
               onClick: () => navigate("/musee"),
             }}
           />
-        ) : null}
+        ) : (
+          <ul className="divide-y divide-slate-200">
+            {items.map((item) => (
+              <li key={item.id} className="p-5 text-sm text-slate-900">
+                {section.id === "objets" || section.id === "collections" ? (
+                  <Link
+                    className="font-semibold text-[var(--heritia-museum-ink)] hover:underline"
+                    to={`/musee/${section.id}/${encodeURIComponent(item.id)}`}
+                  >
+                    {"title" in item ? item.title : item.name} ↗
+                  </Link>
+                ) : "title" in item ? (
+                  item.title
+                ) : (
+                  item.name
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </main>
   );
 }
 
 export function MuseumDashboard() {
-  const { sectionId } = useParams();
+  const { sectionId, recordId } = useParams();
   const resource = useMuseum();
   const { setActive } = useExplorerContext();
+  const data =
+    resource.status === "ready" || resource.status === "empty"
+      ? resource.data
+      : undefined;
+  const object =
+    sectionId === "objets"
+      ? data?.objects.find((item) => item.id === recordId)
+      : undefined;
+  const collection =
+    sectionId === "collections"
+      ? data?.collections.find((item) => item.id === recordId)
+      : undefined;
+  const [periods, setPeriods] = useState<HistoricalPeriod[]>([]);
+  useEffect(() => {
+    if (!object?.periodId && !collection?.periodIds.length) return;
+    let cancelled = false;
+    import("@/features/chronology/services/chronology.service")
+      .then(({ chronologyService }) => chronologyService.getDataset())
+      .then((dataset) => {
+        if (!cancelled) setPeriods(dataset.periods);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [object, collection]);
   const selected = sectionId
     ? museumSectionById.get(sectionId as MuseumSectionId)
     : undefined;
@@ -280,20 +328,19 @@ export function MuseumDashboard() {
 
   useLayoutEffect(() => {
     const title = selected?.label ?? "Musée";
-    setActive({
-      environment: "museum",
-      topicId: selected?.id ?? "museum",
-      topicTitle: title,
-      source: {
-        origin: "heritia-documentation",
-        title: "heritia-docs",
-        reference: "README.md · Patrimoine matériel",
-      },
-    });
+    setActive(
+      museumGuardianContext(
+        { id: selected?.id ?? "museum", title },
+        data,
+        object,
+        collection,
+        periods,
+      ),
+    );
     window.scrollTo(0, 0);
     titleRef.current?.focus({ preventScroll: true });
     return () => setActive(null);
-  }, [selected, setActive]);
+  }, [selected, setActive, data, object, collection, periods]);
 
   if (sectionId && !selected)
     return (
@@ -319,6 +366,14 @@ export function MuseumDashboard() {
         primaryAction={{ label: "Réessayer", to: "/musee" }}
       />
     );
+  if (recordId && !object && !collection)
+    return (
+      <UnavailablePage
+        type="not-found"
+        context="Musée"
+        primaryAction={{ label: "Retour au Musée", to: "/musee" }}
+      />
+    );
   return (
     <div
       ref={titleRef}
@@ -326,7 +381,13 @@ export function MuseumDashboard() {
       className="min-w-0 overflow-x-clip bg-white outline-none"
     >
       <MuseumNavigation activeId={selected?.id} />
-      {selected ? (
+      {object || collection ? (
+        <MuseumRecord
+          object={object}
+          collection={collection}
+          data={resource.data}
+        />
+      ) : selected ? (
         <MuseumSectionView section={selected} data={resource.data} />
       ) : (
         <MuseumOverview />

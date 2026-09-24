@@ -54,13 +54,3 @@ export type TimelineEntry =
   | { kind: "period"; period: HistoricalPeriod }
   | { kind: "event"; event: HistoricalEvent }
   | { kind: "transition"; transition: HistoricalTransition };
-
-export interface GuardianChronologyContext {
-  kind: "chronology";
-  topicTitle: string;
-  periodId?: string;
-  eventId?: string;
-  relatedEntityIds: string[];
-  source: SourceReference;
-  content?: { id: string; title: string; text: string };
-}

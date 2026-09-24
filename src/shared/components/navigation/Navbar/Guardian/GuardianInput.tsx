@@ -1,6 +1,4 @@
-import {
-  ArrowUp,
-} from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
 interface GuardianInputProps {
   value: string;
@@ -15,12 +13,13 @@ export function GuardianInput({
   onSubmit,
   disabled = false,
 }: GuardianInputProps) {
-  function handleKeyDown(
-    event: React.KeyboardEvent<HTMLTextAreaElement>,
-  ) {
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (
       event.key === "Enter" &&
-      !event.shiftKey
+      !event.shiftKey &&
+      !event.nativeEvent.isComposing &&
+      !disabled &&
+      value.trim()
     ) {
       event.preventDefault();
 
@@ -66,16 +65,15 @@ export function GuardianInput({
       >
         <textarea
           value={value}
-          onChange={(event) =>
-            onChange(event.target.value)
-          }
+          onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
           rows={1}
-          placeholder="Pose ta question à l'Esprit Sage..."
+          placeholder="Poser une question au Gardien…"
           className="
             min-h-10
             max-h-28
+            min-w-0
             flex-1
             resize-none
 
@@ -95,16 +93,13 @@ export function GuardianInput({
             disabled:cursor-not-allowed
             disabled:opacity-50
           "
-          aria-label="Question à l'Esprit Sage"
+          aria-label="Question au Gardien"
         />
 
         <button
           type="button"
           onClick={onSubmit}
-          disabled={
-            disabled ||
-            !value.trim()
-          }
+          disabled={disabled || !value.trim()}
           aria-label="Envoyer la question"
           className="
             flex

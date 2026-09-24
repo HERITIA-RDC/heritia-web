@@ -1,6 +1,8 @@
+import { GuardianAvatar } from "@/features/guardian/components/GuardianAvatar";
+import { explorerGuardianContext } from "@/features/guardian/services/guardian-context.service";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowRight, Compass, Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import peopleImage from "@/assets/images/people.jpg";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { RoutePending } from "@/core/router/RoutePending";
@@ -45,7 +47,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
               to="/explorer"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
             >
-              <Compass className="h-4 w-4" /> Explorer · {topic.group}
+              <GuardianAvatar className="h-6 w-6" /> Explorer · {topic.group}
             </Link>
             <h1
               ref={titleRef}
@@ -78,7 +80,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
                 onClick={() => setGuardianOpen(true)}
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-emerald-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
               >
-                <Compass className="h-4 w-4" /> Gardien
+                <GuardianAvatar className="h-6 w-6" /> Gardien
               </button>
             </div>
           </div>
@@ -92,7 +94,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-12 pt-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-16 lg:px-12 lg:py-20">
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
-            <Compass className="h-4 w-4" /> HERITIA RDC · Explorer
+            <GuardianAvatar className="h-6 w-6" /> HERITIA RDC · Explorer
           </p>
           <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[1.04] tracking-tight text-emerald-950">
             Chaque chemin ouvre une mémoire.
@@ -114,7 +116,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
               onClick={() => setGuardianOpen(true)}
               className="inline-flex min-h-12 items-center gap-2 rounded-full border border-emerald-900/25 px-6 py-3 text-sm font-semibold text-emerald-900 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
             >
-              <Compass className="h-4 w-4" /> Avec le Gardien
+              <GuardianAvatar className="h-6 w-6" /> Avec le Gardien
             </button>
           </div>
         </div>
@@ -149,22 +151,12 @@ export function ExplorerDashboard() {
       : null;
     setActive(
       selected
-        ? {
-            domain: selected.domain,
-            topicId: selected.id,
-            topicTitle: selected.title,
-            relatedTopicIds: selected.relatedTopicIds,
-            source: selected.source,
-            content: introduction
-              ? {
-                  id: introduction.id,
-                  title: introduction.title,
-                  kind: introduction.kind,
-                  text: explorerContentService.readingText(introduction),
-                }
-              : undefined,
-          }
-        : null,
+        ? explorerGuardianContext(selected, introduction ?? undefined)
+        : {
+            currentModule: "Explorer",
+            relatedEntities: [],
+            sourceReferences: [],
+          },
     );
     return () => setActive(null);
   }, [selected, setActive]);
@@ -191,7 +183,7 @@ export function ExplorerDashboard() {
   ) {
     return (
       <div className="min-h-[60vh]" aria-busy="true">
-        <RoutePending label="Préparation d’Explorer…" />
+        <RoutePending label="Chargement d’Explorer…" />
       </div>
     );
   }

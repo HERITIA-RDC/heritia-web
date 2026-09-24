@@ -36,7 +36,7 @@ export function ExplorerNavigation({
   return (
     <nav
       aria-label="Domaines d’Explorer"
-      className="sticky top-20 z-30 border-y border-slate-200 bg-white/95 backdrop-blur-xl"
+      className="heritia-context-navigation border-y border-slate-200 bg-white/95 backdrop-blur-xl"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex min-h-16 items-center gap-4 sm:hidden">

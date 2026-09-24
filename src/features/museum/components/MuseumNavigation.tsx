@@ -1,14 +1,28 @@
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { museumSections } from "../data/museum-catalog";
 import type { MuseumSectionId } from "../types/museum.types";
 
 export function MuseumNavigation({ activeId }: { activeId?: MuseumSectionId }) {
+  const listRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const active = list?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (list && active)
+      list.scrollLeft +=
+        active.getBoundingClientRect().left -
+        list.getBoundingClientRect().left -
+        (list.clientWidth - active.clientWidth) / 2;
+  }, [activeId]);
   return (
     <nav
       aria-label="Sections du Musée"
-      className="border-y border-[var(--heritia-museum-line)]/70 bg-white"
+      className="heritia-context-navigation border-y border-[var(--heritia-museum-line)]/70 bg-white/95 backdrop-blur-xl"
     >
-      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-8 lg:px-12">
+      <div
+        ref={listRef}
+        className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:thin] overscroll-x-contain sm:px-8 lg:px-12"
+      >
         <Link
           to="/musee"
           aria-current={!activeId ? "page" : undefined}
