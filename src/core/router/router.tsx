@@ -176,6 +176,16 @@ const ChronologyPage = lazy(() =>
 const MuseumPage = lazy(() =>
   import("@/pages/Museum").then((module) => ({ default: module.MuseumPage })),
 );
+const ArticlesPage = lazy(() =>
+  import("@/pages/Articles").then((module) => ({
+    default: module.ArticlesPage,
+  })),
+);
+const ArticlePage = lazy(() =>
+  import("@/pages/Articles").then((module) => ({
+    default: module.ArticlePage,
+  })),
+);
 
 function MuseumAlias() {
   const { sectionId } = useParams();
@@ -222,7 +232,9 @@ function PageEntrance({ children }: { children: ReactNode }) {
       ? "/chronologie"
       : location.pathname.startsWith("/musee")
         ? "/musee"
-        : location.pathname;
+        : location.pathname.startsWith("/articles")
+          ? "/articles"
+          : location.pathname;
   return (
     <motion.div
       key={entranceKey}
@@ -267,7 +279,6 @@ export const PublicLayout = () => {
 // Les destinations annoncées dans la navigation restent identifiables,
 // même lorsque leurs modules ne sont pas encore développés.
 const plannedPublicSections = [
-  { paths: ["articles/*"], context: "Articles" },
   { paths: ["expeditions/*"], context: "Expéditions" },
   { paths: ["communautes/*", "communities/*"], context: "Communautés" },
   { paths: ["search"], context: "Recherche" },
@@ -388,6 +399,30 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<RoutePending />}>
             <GuardianPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "articles",
+        element: (
+          <Suspense fallback={<RoutePending label="Chargement" />}>
+            <ArticlesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "articles/lire/:articleSlug",
+        element: (
+          <Suspense fallback={<RoutePending label="Chargement" />}>
+            <ArticlePage />
+          </Suspense>
+        ),
+      },
+      {
+        path: "articles/:sectionSlug",
+        element: (
+          <Suspense fallback={<RoutePending label="Chargement" />}>
+            <ArticlesPage />
           </Suspense>
         ),
       },

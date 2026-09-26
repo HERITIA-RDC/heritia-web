@@ -24,7 +24,7 @@ interface LoaderProps {
  */
 export function Loader({
   variant = "default",
-  label = "La mémoire se révèle…",
+  label = "Chargement",
   className,
   showLabel = true,
 }: LoaderProps) {

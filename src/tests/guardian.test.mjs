@@ -4,7 +4,7 @@ import { createServer } from "vite";
 
 process.env.VITE_CONFIG_NATIVE_IGNORE_WARNING = "true";
 const server = await createServer({
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, hmr: false },
   appType: "custom",
 });
 after(() => server.close());

@@ -2,6 +2,7 @@
 import { ArrowRight, Clock3, Search as SearchIcon, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { articlesService } from "@/features/articles/services/articles.service";
 import { explorerService } from "@/features/explorer/services/explorer.service";
 
 import { useNavbar } from "../use-navbar";
@@ -88,7 +89,10 @@ export function SearchOverlay() {
   }
 
   const normalizedQuery = query.trim();
-  const filteredResults = explorerService.search(normalizedQuery);
+  const filteredResults = [
+    ...explorerService.search(normalizedQuery),
+    ...articlesService.search(normalizedQuery),
+  ];
 
   const showRecent = normalizedQuery.length === 0;
 
@@ -376,7 +380,7 @@ export function SearchOverlay() {
                     {filteredResults.map((result) => (
                       <Link
                         key={result.id}
-                          to={result.href}
+                        to={result.href}
                         onClick={handleCloseSearch}
                         className="
                             group

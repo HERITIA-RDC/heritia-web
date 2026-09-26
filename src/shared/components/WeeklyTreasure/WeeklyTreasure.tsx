@@ -4,7 +4,6 @@ import {
   BookOpen,
   CalendarDays,
   Clock3,
-  Sparkles,
 } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
@@ -184,7 +183,7 @@ export function WeeklyTreasure({
           />
 
           {/* =================================================
-              FEATURED BADGE
+              EDITORIAL LABEL
           ================================================== */}
 
           <div
@@ -196,42 +195,15 @@ export function WeeklyTreasure({
               z-10
             "
           >
-            <span
-              className="
-                inline-flex
-                items-center
-                gap-1.5
-
-                rounded-full
-
-                border
-                border-white/10
-
-                bg-[#073f34]/90
-
-                px-3
-                py-1.5
-
-                text-xs
-                font-medium
-                text-white
-
-                shadow-lg
-
-                backdrop-blur-md
-              "
-            >
-              <Sparkles
-                className="
-                  h-3.5
-                  w-3.5
-
-                  text-amber-300
-                "
+            <div className="text-white">
+              <p className="text-base font-bold uppercase tracking-[0.16em]">
+                {treasure.featuredLabel ?? "Trésor de la semaine"}
+              </p>
+              <span
+                aria-hidden="true"
+                className="mt-2 block h-px w-20 bg-emerald-300"
               />
-
-              {treasure.featuredLabel ?? "Trésor de la semaine"}
-            </span>
+            </div>
           </div>
         </div>
 
@@ -700,7 +672,7 @@ export function WeeklyTreasure({
             "
           />
 
-          {/* Badge */}
+          {/* Editorial label */}
 
           <div
             className="
@@ -709,43 +681,15 @@ export function WeeklyTreasure({
               top-5
             "
           >
-            <span
-              className="
-                inline-flex
-                items-center
-                gap-1.5
-
-                rounded-full
-
-                border
-                border-white/10
-
-                bg-[#073f34]/90
-
-                px-3
-                py-1.5
-
-                text-xs
-                font-medium
-
-                text-white
-
-                shadow-lg
-
-                backdrop-blur-md
-              "
-            >
-              <Sparkles
-                className="
-                  h-3.5
-                  w-3.5
-
-                  text-amber-300
-                "
+            <div className="text-white">
+              <p className="text-base font-bold uppercase tracking-[0.16em]">
+                {treasure.featuredLabel ?? "Trésor de la semaine"}
+              </p>
+              <span
+                aria-hidden="true"
+                className="mt-2 block h-px w-20 bg-emerald-300"
               />
-
-              {treasure.featuredLabel ?? "Trésor de la semaine"}
-            </span>
+            </div>
           </div>
         </div>
 

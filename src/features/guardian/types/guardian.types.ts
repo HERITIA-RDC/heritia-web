@@ -66,12 +66,15 @@ export interface GuardianContext {
     | "Explorer"
     | "Chronologie"
     | "Musée"
+    | "Articles"
     | "HERITIA"
     | "Passeport"
     | "Expéditions"
     | "Profil";
   currentDomain?: ExplorerDomainId | string;
   currentEntity?: GuardianEntity;
+  currentArticle?: GuardianEntity;
+  currentCategory?: GuardianEntity;
   currentPeriod?: GuardianEntity & { dates?: DateRange };
   currentTerritory?: GuardianEntity;
   currentMuseum?: MuseumInstitution;

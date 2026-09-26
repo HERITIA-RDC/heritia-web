@@ -9,7 +9,6 @@ import {
   WeeklyTreasure,
   type WeeklyTreasureData,
 } from "@/shared/components/WeeklyTreasure/WeeklyTreasure";
-import royaumeKongoImage from "@/assets/images/royaume-kongo.jpg";
 import deerImage from "@/assets/images/deer.jpg";
 import waterfallImage from "@/assets/images/heritia-waterfall.jpg";
 import artImage from "@/assets/images/art.jpg";
@@ -17,37 +16,41 @@ import historicalImage from "@/assets/images/african-culture.jpg";
 import womanImage from "@/assets/images/say.jpg";
 import { useCriticalImages } from "@/shared/loading/useCriticalImages";
 import { RoutePending } from "@/core/router/RoutePending";
+import {
+  useArticles,
+  useFeaturedArticle,
+  type ArticleSummary,
+} from "@/features/articles";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-const weeklyTreasure: WeeklyTreasureData = {
-  id: "royaume-kongo",
+function toWeeklyTreasure(
+  article: ArticleSummary | undefined,
+): WeeklyTreasureData | undefined {
+  if (!article?.coverImage) return undefined;
+  const readingTime = article.readingTimeMinutes
+    ? `${article.readingTimeMinutes} min de lecture`
+    : "Lecture";
 
-  title: "Le Royaume Kongo",
-
-  description:
-    "L’un des plus puissants royaumes d’Afrique centrale, qui a joué un rôle majeur dans les échanges et la diplomatie de la région.",
-
-  image: royaumeKongoImage,
-
-  category: {
-    label: "Chronologie",
-  },
-
-  readingTime: "8 min de lecture",
-
-  period: "XIVᵉ siècle",
-
-  summary:
-    "Découvrez l’histoire du Royaume Kongo, son organisation politique, ses échanges commerciaux et son influence sur l’Afrique centrale avant la colonisation.",
-
-  quickInfo: ["Bas-Congo", "XIVᵉ siècle", "8 min de lecture"],
-
-  href: "/explorer/royaumes",
-};
+  return {
+    id: article.id,
+    title: article.title,
+    description: article.excerpt,
+    image: article.coverImage.src,
+    category: { label: article.category.label },
+    readingTime,
+    summary: article.excerpt,
+    quickInfo: [article.category.label, readingTime],
+    href: `/articles/lire/${article.slug}`,
+    featuredLabel: "Trésor de la semaine",
+  };
+}
 
 export function Home() {
   const navigate = useNavigate();
+  const { resource: articlesResource } = useArticles();
+  const featuredArticle = useFeaturedArticle();
+  const weeklyTreasure = toWeeklyTreasure(featuredArticle);
   const criticalImages = useCriticalImages([
     deerImage,
     waterfallImage,
@@ -55,15 +58,6 @@ export function Home() {
     historicalImage,
     womanImage,
   ]);
-  const [favorite, setFavorite] = useState(() => {
-    try {
-      return (
-        window.localStorage.getItem("heritia:favorite:royaume-kongo") === "true"
-      );
-    } catch {
-      return false;
-    }
-  });
 
   function handleExplore() {
     document.getElementById("exploration")?.scrollIntoView({
@@ -75,7 +69,7 @@ export function Home() {
     navigate("/explorer");
   }
 
-  if (!criticalImages.ready)
+  if (!criticalImages.ready || articlesResource.status === "loading")
     return (
       <main className="min-h-[65vh]" aria-busy="true">
         <RoutePending label="Chargement de l’accueil…" />
@@ -88,27 +82,13 @@ export function Home() {
 
       <ExplorationSection />
 
-      <WeeklyTreasure
-        treasure={weeklyTreasure}
-        isFavorite={favorite}
-        onDiscover={(treasure) => {
-          navigate(treasure.href);
-        }}
-        onFavorite={(treasure) => {
-          setFavorite((current) => {
-            const next = !current;
-            try {
-              window.localStorage.setItem(
-                `heritia:favorite:${treasure.id}`,
-                String(next),
-              );
-            } catch {
-              /* Le favori reste actif pour cette session. */
-            }
-            return next;
-          });
-        }}
-      />
+      {weeklyTreasure && (
+        <WeeklyTreasureFromArticle
+          key={weeklyTreasure.id}
+          treasure={weeklyTreasure}
+          onNavigate={(href) => navigate(href)}
+        />
+      )}
 
       <HeritageStats />
 
@@ -117,5 +97,46 @@ export function Home() {
       // onLogin={handleLogin}
       />
     </main>
+  );
+}
+
+function WeeklyTreasureFromArticle({
+  treasure,
+  onNavigate,
+}: {
+  treasure: WeeklyTreasureData;
+  onNavigate: (href: string) => void;
+}) {
+  const [favorite, setFavorite] = useState(() => {
+    try {
+      return (
+        window.localStorage.getItem(`heritia:favorite:${treasure.id}`) ===
+        "true"
+      );
+    } catch {
+      return false;
+    }
+  });
+
+  return (
+    <WeeklyTreasure
+      treasure={treasure}
+      isFavorite={favorite}
+      onDiscover={(selected) => onNavigate(selected.href)}
+      onFavorite={(selected) => {
+        setFavorite((current) => {
+          const next = !current;
+          try {
+            window.localStorage.setItem(
+              `heritia:favorite:${selected.id}`,
+              String(next),
+            );
+          } catch {
+            /* Le favori reste actif pour cette session. */
+          }
+          return next;
+        });
+      }}
+    />
   );
 }

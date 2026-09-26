@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/articles": {
+      "targetKind": "new-ui",
+      "projectId": "1705238c-97b6-4b0a-a488-bcae82973082",
+      "activeDraftId": "4d4043f9-4d7a-4ce3-88ec-623fbb858b49",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "heritia-signature",
+        "1ddca858-6a15-4b1f-a8c5-cee8067bc3c3",
+        "b33b4d5d-6e0b-498b-9166-f50ecae6e520"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "heritia-signature",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/1705238c-97b6-4b0a-a488-bcae82973082/brand-assets/heritia-signature/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/config/articles.ts",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/features/explorer/components/ExplorerNavigation.tsx",
+        "src/features/explorer/pages/ExplorerDashboard.tsx",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx",
+        "src/shared/components/feedback/Loader/Loader.tsx",
+        "src/shared/components/ui/Button/Button.tsx",
+        "src/shared/components/media/SafeImage.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "db514aeca22e91944d44434f01e156e9e6409c1debff545e385bc2cbe48bd9e9",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "d5c603bf068b97f283f240fd997002ef2a89a16ae758a95d7e2d42ecc5809509",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "7ca6f00771524204b349d04f3287c4a6bea70fe6b2872094428757c2026d6782",
+        "src/shared/components/navigation/Navbar/config/articles.ts": "8365b6f02f363a33ce8c0397c97516dd2c0b050c97825c369dc01ca99c8cfa28",
+        "src/shared/components/navigation/Footer/Footer.tsx": "17e661e7cc9a1e404371fd9491a8f05a9282fa21540a99da7726a5d12415d523",
+        "src/features/explorer/components/ExplorerNavigation.tsx": "66441ae3623fc8d7872f1327471482abbbb93f5c4c58ca26fa32fa58984f4c0f",
+        "src/features/explorer/pages/ExplorerDashboard.tsx": "14a9c4ae209972ecfa60e18cf3778daa2b259db4c4b13cd503c25e5eea01ebad",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
+        "src/shared/components/feedback/Loader/Loader.tsx": "a2c1c4433a6cfa54b28ee7f08828f0cd35d1eb76d62d0c2c1ffada31e840770b",
+        "src/shared/components/ui/Button/Button.tsx": "969ff3148047bb8107edd99cca83784d8e39ee8c97212451855b47ed06065f9a",
+        "src/shared/components/media/SafeImage.tsx": "9e5eb2bfc95d745680b5ead40e7637e0e149b59e9c7cd4c7889423624eeeb550"
+      },
+      "components": [],
+      "drafts": {
+        "4d4043f9-4d7a-4ce3-88ec-623fbb858b49": {
+          "title": "Articles — Dashboard éditorial",
+          "visualDirection": "Revue culturelle HERITIA, blanc et emerald, hiérarchie éditoriale asymétrique contrôlée",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-09-26T13:17:10.9241174Z"
+    }
+  }
+}

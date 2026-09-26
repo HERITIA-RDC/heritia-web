@@ -34,6 +34,7 @@ import { ToastProvider } from "@/shared/components/feedback";
 import { NavbarProvider } from "@/shared/components/navigation/Navbar/navbar.context";
 import { JourneyProvider } from "@/features/user/contexts/JourneyContext";
 import { GuardianProvider } from "@/features/guardian/context/GuardianContext";
+import { ArticlesProvider } from "@/features/articles";
 
 import "./index.css";
 
@@ -42,11 +43,13 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <ToastProvider>
       <AuthProvider>
         <JourneyProvider>
-          <GuardianProvider>
-            <NavbarProvider>
-              <RouterProvider router={router} />
-            </NavbarProvider>
-          </GuardianProvider>
+          <ArticlesProvider>
+            <GuardianProvider>
+              <NavbarProvider>
+                <RouterProvider router={router} />
+              </NavbarProvider>
+            </GuardianProvider>
+          </ArticlesProvider>
         </JourneyProvider>
       </AuthProvider>
     </ToastProvider>
