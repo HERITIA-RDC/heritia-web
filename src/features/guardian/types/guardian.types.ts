@@ -70,6 +70,7 @@ export interface GuardianContext {
     | "HERITIA"
     | "Passeport"
     | "Expéditions"
+    | "Communautés"
     | "Profil";
   currentDomain?: ExplorerDomainId | string;
   currentEntity?: GuardianEntity;
@@ -82,6 +83,11 @@ export interface GuardianContext {
   currentObject?: MuseumObject;
   currentStory?: GuardianEntity;
   currentReading?: GuardianReading;
+  currentExpedition?: GuardianEntity;
+  currentStep?: GuardianEntity;
+  currentCommunity?: GuardianEntity;
+  currentDiscussion?: GuardianEntity;
+  currentContribution?: GuardianEntity;
   relatedEntities: GuardianConnection[];
   sourceReferences: GuardianSource[];
   questions?: string[];

@@ -29,8 +29,8 @@ const colorMap: Record<ExplorationItem["category"], string> = {
   chronologie: "bg-amber-500 text-white",
   musee: "bg-[var(--heritia-museum-accent)] text-white",
   articles: "bg-emerald-600 text-white",
-  expeditions: "bg-orange-500 text-white",
-  communautes: "bg-violet-500 text-white",
+  expeditions: "bg-emerald-800 text-white",
+  communautes: "bg-emerald-600 text-white",
 };
 
 export function ExplorationCard({ item }: ExplorationCardProps) {

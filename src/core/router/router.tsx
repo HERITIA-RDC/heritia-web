@@ -186,6 +186,20 @@ const ArticlePage = lazy(() =>
     default: module.ArticlePage,
   })),
 );
+const PublicExpeditionsPage = lazy(() =>
+  import("@/features/expeditions/pages/ExpeditionsPublicPage").then(
+    (module) => ({
+      default: module.ExpeditionsPublicPage,
+    }),
+  ),
+);
+const PublicCommunitiesPage = lazy(() =>
+  import("@/features/communities/pages/CommunitiesPublicPage").then(
+    (module) => ({
+      default: module.CommunitiesPublicPage,
+    }),
+  ),
+);
 
 function MuseumAlias() {
   const { sectionId } = useParams();
@@ -234,7 +248,11 @@ function PageEntrance({ children }: { children: ReactNode }) {
         ? "/musee"
         : location.pathname.startsWith("/articles")
           ? "/articles"
-          : location.pathname;
+          : location.pathname.startsWith("/expeditions")
+            ? "/expeditions"
+            : location.pathname.startsWith("/communautes")
+              ? "/communautes"
+              : location.pathname;
   return (
     <motion.div
       key={entranceKey}
@@ -279,8 +297,6 @@ export const PublicLayout = () => {
 // Les destinations annoncées dans la navigation restent identifiables,
 // même lorsque leurs modules ne sont pas encore développés.
 const plannedPublicSections = [
-  { paths: ["expeditions/*"], context: "Expéditions" },
-  { paths: ["communautes/*", "communities/*"], context: "Communautés" },
   { paths: ["search"], context: "Recherche" },
   { paths: ["notifications"], context: "Notifications" },
   {
@@ -425,6 +441,59 @@ export const router = createBrowserRouter([
             <ArticlesPage />
           </Suspense>
         ),
+      },
+      {
+        path: "expeditions",
+        element: (
+          <LazyPage>
+            <PublicExpeditionsPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "expeditions/parcours/:expeditionSlug",
+        element: (
+          <LazyPage>
+            <PublicExpeditionsPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "expeditions/:sectionSlug",
+        element: (
+          <LazyPage>
+            <PublicExpeditionsPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "communautes",
+        element: (
+          <LazyPage>
+            <PublicCommunitiesPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "communautes/discussions/:discussionId",
+        element: (
+          <LazyPage>
+            <PublicCommunitiesPage />
+          </LazyPage>
+        ),
+      },
+      {
+        path: "communautes/:sectionSlug",
+        element: (
+          <LazyPage>
+            <PublicCommunitiesPage />
+          </LazyPage>
+        ),
+      },
+      { path: "communities", element: <Navigate to="/communautes" replace /> },
+      {
+        path: "communities/*",
+        element: <Navigate to="/communautes" replace />,
       },
       { path: "museum", element: <MuseumAlias /> },
       { path: "museum/:sectionId", element: <MuseumAlias /> },

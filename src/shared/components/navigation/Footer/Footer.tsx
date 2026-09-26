@@ -55,6 +55,10 @@ export function Footer({ className }: FooterProps) {
       href: "/articles",
     },
     {
+      label: "Expéditions",
+      href: "/expeditions",
+    },
+    {
       label: "Communautés",
       href: "/communautes",
     },
