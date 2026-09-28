@@ -14,6 +14,15 @@ import {
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "@/shared/auth";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
+import { ConfirmDialog } from "@/shared/components/feedback/ConfirmDialog";
+import {
+  PROFILE_OPTIONS,
+  ProfileDetailsModal,
+  isUserProfileType,
+  normalizeProfileType,
+  type ProfileDetailsDraft,
+  type UserProfileType,
+} from "@/shared/profile";
 
 import { Button } from "@/shared/components/ui/Button/Button";
 import { Checkbox } from "@/shared/components/ui/Checkbox/Checkbox";
@@ -79,45 +88,6 @@ const sexOptions = [
   {
     value: "prefer-not-to-say",
     label: "Vaut mieux ne pas le dire",
-  },
-  {
-    value: "autre",
-    label: "Autre",
-  },
-];
-
-const profileOptions = [
-  {
-    value: "eleve",
-    label: "Élève",
-  },
-  {
-    value: "etudiant",
-    label: "Étudiant(e)",
-  },
-  {
-    value: "enseignant",
-    label: "Enseignant(e) / Professeur",
-  },
-  {
-    value: "chercheur",
-    label: "Chercheur / Historien",
-  },
-  {
-    value: "archeologue",
-    label: "Archéologue",
-  },
-  {
-    value: "professionnel-patrimoine",
-    label: "Professionnel(le) du patrimoine",
-  },
-  {
-    value: "professionnel-culture",
-    label: "Professionnel(le) de la culture",
-  },
-  {
-    value: "passionne",
-    label: "Passionné(e) d'histoire et de culture",
   },
   {
     value: "autre",
@@ -219,6 +189,10 @@ export function RegisterPage({
   const auth = useAuth();
   const toast = useToast();
   const [submitError, setSubmitError] = useState("");
+  const [profileDraft, setProfileDraft] = useState<ProfileDetailsDraft>();
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileChangeOpen, setProfileChangeOpen] = useState(false);
+  const [pendingProfileType, setPendingProfileType] = useState<UserProfileType>();
 
   const onLogin = () => {
     navigate("/login");
@@ -248,7 +222,7 @@ export function RegisterPage({
   const currentEmail = email ?? localEmail;
   const currentAge = age ?? localAge;
   const currentSex = sex ?? localSex;
-  const currentProfile = profile ?? localProfile;
+  const currentProfile = normalizeProfileType(profile ?? localProfile) ?? "";
   const currentPassword = password ?? localPassword;
   const currentConfirmPassword =
     confirmPassword ?? localConfirmPassword;
@@ -293,9 +267,22 @@ export function RegisterPage({
     onSexChange?.(value);
   }
 
+  function selectProfile(profileType: UserProfileType) {
+    setLocalProfile(profileType);
+    onProfileChange?.(profileType);
+    setProfileModalOpen(true);
+  }
+
   function handleProfileChange(value: string) {
-    setLocalProfile(value);
-    onProfileChange?.(value);
+    if (!isUserProfileType(value)) return;
+
+    if (profileDraft && profileDraft.details.type !== value) {
+      setPendingProfileType(value);
+      setProfileChangeOpen(true);
+      return;
+    }
+
+    selectProfile(value);
   }
 
   function handlePasswordChange(value: string) {
@@ -318,14 +305,29 @@ export function RegisterPage({
   ) {
     event.preventDefault();
 
-    if (onSubmit) { onSubmit(); return; }
     setSubmitError("");
-    if (!currentName.trim() || !currentFirstName.trim() || !/^\S+@\S+\.\S+$/.test(currentEmail) || currentPassword.length < 8 || currentPassword !== currentConfirmPassword || !currentAcceptedTerms) {
+    const parsedAge = Number(currentAge);
+    if (!currentName.trim() || !currentFirstName.trim() || !Number.isInteger(parsedAge) || parsedAge < 5 || parsedAge > 120 || !currentSex || !/^\S+@\S+\.\S+$/.test(currentEmail) || !currentProfile || currentPassword.length < 8 || currentPassword !== currentConfirmPassword || !currentAcceptedTerms) {
       setSubmitError("Vérifiez les champs requis, le mot de passe et l'acceptation des conditions.");
       return;
     }
+    if (!profileDraft || profileDraft.details.type !== currentProfile) {
+      setSubmitError("Complétez les informations correspondant au profil sélectionné.");
+      setProfileModalOpen(true);
+      return;
+    }
+    if (onSubmit) { onSubmit(); return; }
     try {
-      await auth.register({ name: currentName, firstName: currentFirstName, email: currentEmail, password: currentPassword, age: currentAge, sex: currentSex, profile: currentProfile });
+      await auth.register({
+        name: currentName,
+        firstName: currentFirstName,
+        email: currentEmail,
+        password: currentPassword,
+        age: currentAge,
+        sex: currentSex,
+        profileType: currentProfile,
+        profileDetails: profileDraft.details,
+      });
       toast.success("Compte créé", "Poursuivez la vérification de votre adresse.");
       navigate("/auth/verify-email");
     } catch (error) {
@@ -659,17 +661,17 @@ export function RegisterPage({
               ================================================= */}
 
               <div className="space-y-2">
-                <label
-                  htmlFor="heritia-profile"
-                  className="
-                    block
-                    text-sm
-                    font-medium
-                    text-slate-900
-                  "
-                >
-                  Votre profil
-                </label>
+                <div className="flex items-center justify-between gap-3">
+                  <label
+                    htmlFor="heritia-profile"
+                    className="block text-sm font-medium text-slate-900"
+                  >
+                    Votre profil
+                  </label>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                    Étape requise
+                  </span>
+                </div>
 
                 <div className="relative">
                   <div
@@ -720,7 +722,7 @@ export function RegisterPage({
                       Sélectionnez votre profil
                     </option>
 
-                    {profileOptions.map(
+                    {PROFILE_OPTIONS.map(
                       (option) => (
                         <option
                           key={option.value}
@@ -760,27 +762,54 @@ export function RegisterPage({
                   </div>
                 </div>
 
-                <p
-                  className="
-                    text-xs
-                    leading-5
-                    text-slate-400
-                  "
-                >
-                  Ce profil nous aide à adapter votre
-                  expérience. Vous pourrez le modifier
-                  à tout moment dans vos paramètres
-                  utilisateur.
-                </p>
+                {currentProfile && profileDraft?.details.type === currentProfile ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-800">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      Profil complété
+                    </span>
+                    <button
+                      type="button"
+                      className="text-xs font-semibold text-emerald-800 underline-offset-4 hover:underline"
+                      onClick={() => setProfileModalOpen(true)}
+                    >
+                      Modifier
+                    </button>
+                  </div>
+                ) : currentProfile ? (
+                  <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4">
+                    <p className="text-sm font-semibold text-red-950">
+                      Complétez maintenant les informations de votre profil
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-red-800">
+                      Une fenêtre dédiée vous demandera uniquement les informations
+                      correspondant au profil choisi.
+                    </p>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="mt-3 border-red-300 bg-white text-red-950 hover:bg-red-100"
+                      onClick={() => setProfileModalOpen(true)}
+                    >
+                      Renseigner mes informations
+                    </Button>
+                  </div>
+                ) : (
+                  <p className="text-xs leading-5 text-slate-500">
+                    Choisissez un profil : le formulaire adapté s’ouvrira dans une
+                    fenêtre dédiée sans allonger cette page.
+                  </p>
+                )}
 
-                {profileError && (
+                {(profileError || (submitError && currentProfile && !profileDraft)) && (
                   <p
                     className="
                       text-sm
                       text-red-500
                     "
                   >
-                    {profileError}
+                    {profileError ?? "Complétez les informations du profil."}
                   </p>
                 )}
               </div>
@@ -1051,10 +1080,10 @@ export function RegisterPage({
 
               <Button
                 type="submit"
-                disabled={isLoading}
+                disabled={isLoading || auth.isLoading}
                 className="w-full"
               >
-                {isLoading
+                {isLoading || auth.isLoading
                   ? "Création du compte..."
                   : "Créer mon compte"}
 
@@ -1136,6 +1165,44 @@ export function RegisterPage({
 
           </div>
         </main>
+
+        {currentProfile && (
+          <ProfileDetailsModal
+            key={currentProfile}
+            open={profileModalOpen}
+            profileType={currentProfile}
+            initialValue={
+              profileDraft?.details.type === currentProfile
+                ? profileDraft.details
+                : undefined
+            }
+            onOpenChange={setProfileModalOpen}
+            onConfirm={(draft) => {
+              setProfileDraft(draft);
+              setSubmitError("");
+              toast.success(
+                "Informations du profil enregistrées",
+                "Vous pouvez maintenant terminer votre inscription.",
+              );
+            }}
+          />
+        )}
+
+        <ConfirmDialog
+          open={profileChangeOpen}
+          title="Changer de profil ?"
+          description="Les informations déjà saisies pour ce profil seront supprimées. Cette action n'affecte pas les autres champs de l'inscription."
+          confirmLabel="Changer de profil"
+          cancelLabel="Conserver"
+          destructive
+          onOpenChange={setProfileChangeOpen}
+          onConfirm={() => {
+            if (!pendingProfileType) return;
+            setProfileDraft(undefined);
+            selectProfile(pendingProfileType);
+            setPendingProfileType(undefined);
+          }}
+        />
       </div>
     </AuthLayout>
   );

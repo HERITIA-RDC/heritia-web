@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPinned } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, FileCheck2, Link2, MapPinned, Pencil } from "lucide-react";
 import { Avatar } from "@/shared/components/ui/Avatar";
 import { useAuth } from "@/shared/auth";
 import { AUTH_INTERESTS } from "@/features/authentication/data/interests";
@@ -11,9 +12,26 @@ import { RoutePending } from "@/core/router/RoutePending";
 import { Panel, SectionTitle, DemoNote } from "../components/UserParts";
 import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
 import { useJourney } from "../contexts/JourneyContext";
+import { useToast } from "@/shared/components/feedback/Toast/useToast";
+import {
+  ProfileDetailsModal,
+  documentsFromProfile,
+  getProfileSummary,
+  linksFromProfile,
+} from "@/shared/profile";
 
 export function ProfilePage() {
-  const { user, interests, province, profileLabel } = useAuth();
+  const {
+    user,
+    interests,
+    province,
+    profileLabel,
+    profileType,
+    profileDetails,
+    updateProfileDetails,
+  } = useAuth();
+  const toast = useToast();
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
   const media = useCriticalImages([peopleImage, user?.avatar ?? ""]);
   const journey = useJourney();
   const favoriteThemes = AUTH_INTERESTS.filter((item) =>
@@ -31,6 +49,9 @@ export function ProfilePage() {
     (item) => journey.badgeStatus(item) === "unlocked",
   );
   const latestEvent = journey.state.events[0];
+  const profileSummary = getProfileSummary(profileDetails);
+  const profileDocuments = documentsFromProfile(profileDetails);
+  const profileLinks = linksFromProfile(profileDetails);
 
   if (!media.ready)
     return (
@@ -126,6 +147,92 @@ export function ProfilePage() {
         démonstration. Les seuils officiels de progression ne sont pas encore
         définis.
       </DemoNote>
+
+      {profileDetails && (
+        <div className="grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
+          <Panel>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <SectionTitle title="Informations de votre profil" />
+              <button
+                type="button"
+                onClick={() => setProfileModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-4 py-2 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-50"
+              >
+                <Pencil className="h-4 w-4" aria-hidden="true" />
+                Modifier
+              </button>
+            </div>
+            <dl className="grid gap-4 sm:grid-cols-2">
+              {profileSummary.map((item) => (
+                <div
+                  key={item.label}
+                  className={item.label === "Description" ? "sm:col-span-2" : undefined}
+                >
+                  <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1 text-sm leading-6 text-slate-900">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {profileLinks.length > 0 && (
+              <div className="mt-6 border-t border-slate-100 pt-5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Liens associés
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {profileLinks.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                    >
+                      <Link2 className="h-4 w-4" aria-hidden="true" />
+                      {link.label || "Lien professionnel"}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Panel>
+
+          <Panel>
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+                <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <SectionTitle title="Documents privés" />
+                <p className="-mt-2 text-xs leading-5 text-slate-500">
+                  Visibles uniquement dans votre espace. Fournis ne signifie pas vérifiés.
+                </p>
+              </div>
+            </div>
+            {profileDocuments.length ? (
+              <ul className="mt-5 space-y-3">
+                {profileDocuments.map((document) => (
+                  <li key={document.id} className="rounded-xl border border-slate-200 p-4">
+                    <p className="truncate text-sm font-semibold text-slate-900">
+                      {document.name}
+                    </p>
+                    <p className="mt-1 text-xs text-amber-700">
+                      Document fourni · En attente de vérification
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-5 text-sm text-slate-600">
+                Aucun justificatif n'est demandé pour ce type de profil.
+              </p>
+            )}
+          </Panel>
+        </div>
+      )}
 
       <div className="grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
         <Panel>
@@ -239,6 +346,22 @@ export function ProfilePage() {
           </div>
         </Panel>
       </div>
+
+      {profileType && (
+        <ProfileDetailsModal
+          open={profileModalOpen}
+          profileType={profileType}
+          initialValue={profileDetails}
+          onOpenChange={setProfileModalOpen}
+          onConfirm={(draft) => {
+            updateProfileDetails(draft.details);
+            toast.success(
+              "Informations du profil enregistrées",
+              "Votre espace personnel reflète maintenant ces changements.",
+            );
+          }}
+        />
+      )}
     </div>
   );
 }

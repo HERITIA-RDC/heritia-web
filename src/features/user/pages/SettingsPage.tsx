@@ -14,6 +14,13 @@ import {
 import { useAuth } from "@/shared/auth";
 import { Avatar } from "@/shared/components/ui/Avatar";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
+import { ConfirmDialog } from "@/shared/components/feedback/ConfirmDialog";
+import {
+  PROFILE_OPTIONS,
+  ProfileDetailsModal,
+  isUserProfileType,
+  type UserProfileType,
+} from "@/shared/profile";
 import { AUTH_INTERESTS } from "@/features/authentication/data/interests";
 import { RDC_PROVINCES } from "@/features/authentication/data/provinces";
 import { PageHeading, Panel, SectionTitle } from "../components/UserParts";
@@ -26,15 +33,22 @@ export function SettingsPage() {
     user,
     interests,
     province,
-    profileLabel,
+    profileType,
+    profileDetails,
     updateAccount,
+    updateProfileDetails,
     updatePreferences,
     saveAvatar,
     removeAvatar,
   } = useAuth();
   const toast = useToast();
   const [name, setName] = useState(user?.name ?? "");
-  const [profile, setProfile] = useState(profileLabel);
+  const [selectedProfileType, setSelectedProfileType] = useState<
+    UserProfileType | ""
+  >(profileType ?? "");
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileChangeOpen, setProfileChangeOpen] = useState(false);
+  const [pendingProfileType, setPendingProfileType] = useState<UserProfileType>();
   const [chosenInterests, setChosenInterests] = useState(interests);
   const [chosenProvince, setChosenProvince] = useState(province);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -97,7 +111,7 @@ export function SettingsPage() {
     try {
       if (!name.trim()) throw new Error("Saisissez votre nom.");
       if (pendingFile) await saveAvatar(pendingFile);
-      updateAccount({ name, profile });
+      updateAccount({ name });
       setPendingFile(null);
       setPreviewUrl(null);
       toast.success(
@@ -112,6 +126,17 @@ export function SettingsPage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  function chooseProfile(value: string) {
+    if (!isUserProfileType(value)) return;
+    if (profileDetails && profileDetails.type !== value) {
+      setPendingProfileType(value);
+      setProfileChangeOpen(true);
+      return;
+    }
+    setSelectedProfileType(value);
+    setProfileModalOpen(true);
   }
 
   function savePreferences(event: FormEvent) {
@@ -232,15 +257,6 @@ export function SettingsPage() {
               L'adresse e-mail est liée à votre connexion actuelle et ne peut
               pas être modifiée ici.
             </p>
-            <label className="block text-sm font-medium text-slate-700">
-              Profil ou activité
-              <input
-                value={profile}
-                onChange={(event) => setProfile(event.target.value)}
-                placeholder="Ex. Étudiant, chercheuse, passionné d'histoire"
-                className={fieldClassName}
-              />
-            </label>
             <button
               disabled={saving}
               className="rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900 disabled:opacity-60"
@@ -249,6 +265,42 @@ export function SettingsPage() {
             </button>
           </div>
         </form>
+      </Panel>
+
+      <Panel>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <SectionTitle title="Informations académiques ou professionnelles" />
+            <p className="-mt-2 text-sm leading-6 text-slate-600">
+              Ces données structurent votre profil. Les justificatifs restent
+              privés et leur ajout ne vaut pas vérification.
+            </p>
+            <label className="mt-5 block max-w-md text-sm font-medium text-slate-700">
+              Type de profil
+              <select
+                value={selectedProfileType}
+                onChange={(event) => chooseProfile(event.target.value)}
+                className={fieldClassName}
+              >
+                <option value="">Sélectionnez un profil</option>
+                {PROFILE_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {selectedProfileType && (
+            <button
+              type="button"
+              onClick={() => setProfileModalOpen(true)}
+              className="rounded-full border border-emerald-800 px-5 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50"
+            >
+              {profileDetails ? "Modifier les informations" : "Compléter le profil"}
+            </button>
+          )}
+        </div>
       </Panel>
 
       <Panel>
@@ -387,6 +439,43 @@ export function SettingsPage() {
           })}
         </div>
       </Panel>
+
+      {selectedProfileType && (
+        <ProfileDetailsModal
+          key={selectedProfileType}
+          open={profileModalOpen}
+          profileType={selectedProfileType}
+          initialValue={
+            profileDetails?.type === selectedProfileType
+              ? profileDetails
+              : undefined
+          }
+          onOpenChange={setProfileModalOpen}
+          onConfirm={(draft) => {
+            updateProfileDetails(draft.details);
+            toast.success(
+              "Informations du profil enregistrées",
+              "Votre profil HERITIA a été mis à jour.",
+            );
+          }}
+        />
+      )}
+
+      <ConfirmDialog
+        open={profileChangeOpen}
+        title="Changer de profil ?"
+        description="Le nouveau profil remplacera les informations structurées actuellement enregistrées."
+        confirmLabel="Continuer"
+        cancelLabel="Annuler"
+        destructive
+        onOpenChange={setProfileChangeOpen}
+        onConfirm={() => {
+          if (!pendingProfileType) return;
+          setSelectedProfileType(pendingProfileType);
+          setProfileModalOpen(true);
+          setPendingProfileType(undefined);
+        }}
+      />
     </div>
   );
 }

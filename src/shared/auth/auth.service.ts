@@ -1,4 +1,5 @@
 import type { AuthUser } from "./auth.types";
+import type { UserProfileType } from "@/shared/profile/profile.types";
 
 export interface StoredProfile {
   user: AuthUser;
@@ -11,6 +12,7 @@ export interface StoredProfile {
   age?: string;
   sex?: string;
   profile?: string;
+  profileType?: UserProfileType;
 }
 
 const profilesKey = "heritia.auth.profiles.v1";

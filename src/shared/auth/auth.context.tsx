@@ -3,6 +3,13 @@ import { createContext, useCallback, useEffect, useMemo, useRef, useState, type 
 import { authService, type StoredProfile } from "./auth.service";
 import { avatarService } from "./avatar.service";
 import type { AuthContextState, AuthUser } from "./auth.types";
+import { PROFILE_REQUIREMENTS, normalizeProfileType } from "@/shared/profile/profile.config";
+import { profileService } from "@/shared/profile/profile.service";
+import { getPublicProfile } from "@/shared/profile/profile.utils";
+import type {
+  ProfileDetails,
+  UserProfileType,
+} from "@/shared/profile/profile.types";
 
 export const AuthContext = createContext<AuthContextState | undefined>(undefined);
 AuthContext.displayName = "AuthContext";
@@ -28,7 +35,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user?.id]);
   const profile = useCallback(() => authService.profiles().find(item => item.user.id === user?.id), [user]);
 
-  const register = useCallback(async (details: { name: string; firstName: string; email: string; password: string; age?: string; sex?: string; profile?: string }) => {
+  const register = useCallback(async (details: {
+    name: string;
+    firstName: string;
+    email: string;
+    password: string;
+    age?: string;
+    sex?: string;
+    profileType: UserProfileType;
+    profileDetails: ProfileDetails;
+  }) => {
     setIsLoading(true);
     try {
       const profiles = authService.profiles();
@@ -38,10 +54,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const next: StoredProfile = {
         user: { id: crypto.randomUUID(), name: `${details.firstName.trim()} ${details.name.trim()}`.trim(), email, role: "Explorateur", level: 1, progress: 0 },
         salt, passwordHash: await authService.hash(details.password, salt), verified: false,
-        step: "verify-email", interests: [], age: details.age, sex: details.sex, profile: details.profile,
+        step: "verify-email",
+        interests: [],
+        age: details.age,
+        sex: details.sex,
+        profile: details.profileType,
+        profileType: details.profileType,
       };
       profiles.push(next);
       authService.saveProfiles(profiles);
+      profileService.save(next.user.id, details.profileDetails);
       authService.saveSession(next.user.id);
       setUser(next.user);
       return next.user;
@@ -80,9 +102,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     update(item => ({ ...item, interests, province }));
   }, [update]);
   const advanceToPersonalization = useCallback(() => update(item => ({ ...item, step: "personalization" })), [update]);
-  const updateAccount = useCallback((details: { name: string; profile?: string }) => {
-    update(item => ({ ...item, user: { ...item.user, name: details.name.trim() }, profile: details.profile }));
+  const updateAccount = useCallback((details: { name: string }) => {
+    update(item => ({ ...item, user: { ...item.user, name: details.name.trim() } }));
   }, [update]);
+  const updateProfileDetails = useCallback((details: ProfileDetails) => {
+    if (!user) throw new Error("Aucun utilisateur connecté.");
+    profileService.save(user.id, details);
+    update(item => ({
+      ...item,
+      profile: details.type,
+      profileType: details.type,
+    }));
+  }, [update, user]);
   const saveAvatar = useCallback(async (file: File) => {
     if (!user) throw new Error("Connectez-vous pour modifier votre photo.");
     const blob = await avatarService.prepare(file);
@@ -104,12 +135,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const complete = useCallback(() => update(item => ({ ...item, step: "done" })), [update]);
   const signOut = useCallback(() => { authService.saveSession(null); setUser(null); }, []);
   const signInDemo = useCallback(() => {}, []);
+  const storedProfile = profile();
+  const profileType = storedProfile
+    ? normalizeProfileType(storedProfile.profileType ?? storedProfile.profile)
+    : undefined;
+  const profileDetails = user ? profileService.get(user.id) : undefined;
   const value = useMemo<AuthContextState>(() => ({
     user, status: user ? "authenticated" : "visitor", isAuthenticated: !!user,
     isLoading, signInDemo, signOut, register, login, verifyEmail,
-    updatePersonalization, advanceToPersonalization, complete, step: profile()?.step ?? null,
-    interests: profile()?.interests ?? [], province: profile()?.province ?? "",
-    profileLabel: profile()?.profile ?? "", updateAccount, updatePreferences, saveAvatar, removeAvatar,
-  }), [user, isLoading, signInDemo, signOut, register, login, verifyEmail, updatePersonalization, updatePreferences, advanceToPersonalization, complete, profile, updateAccount, saveAvatar, removeAvatar]);
+    updatePersonalization, advanceToPersonalization, complete, step: storedProfile?.step ?? null,
+    interests: storedProfile?.interests ?? [], province: storedProfile?.province ?? "",
+    profileLabel: profileType ? PROFILE_REQUIREMENTS[profileType].label : "",
+    profileType,
+    profileDetails,
+    publicProfile: getPublicProfile(profileDetails),
+    updateAccount,
+    updateProfileDetails,
+    updatePreferences,
+    saveAvatar,
+    removeAvatar,
+  }), [user, isLoading, signInDemo, signOut, register, login, verifyEmail, updatePersonalization, updatePreferences, advanceToPersonalization, complete, storedProfile, profileType, profileDetails, updateAccount, updateProfileDetails, saveAvatar, removeAvatar]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
