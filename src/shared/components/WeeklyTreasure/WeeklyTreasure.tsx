@@ -47,20 +47,6 @@ interface WeeklyTreasureProps {
 
 /**
  * Trésor de la semaine HERITIA.
- *
- * Structure desktop :
- *
- * ┌────────────────┬────────────────────┬──────────────────┐
- * │                │                    │                  │
- * │     IMAGE      │       CONTENU      │      RÉSUMÉ      │
- * │                │                    │                  │
- * │ ✨ Trésor       │ Titre              │ Résumé           │
- * │   de la semaine│ Description         │                  │
- * │                │ Métadonnées         │ Informations     │
- * │                │ Actions             │ rapides          │
- * │                │                    │                  │
- * └────────────────┴────────────────────┴──────────────────┘
- *
  * Sur mobile et tablette, les trois zones deviennent
  * verticales afin de conserver une bonne lisibilité.
  */
