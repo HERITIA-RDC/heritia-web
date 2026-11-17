@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { referenceMedia } from "../data/chronology-media";
+import { chronologyFallbackMedia, referenceMedia } from "../data/chronology-media";
 import type { ChronologyReference } from "../types/chronology.types";
 
 export function ChronologyReferenceIndex({
@@ -31,7 +31,7 @@ export function ChronologyReferenceIndex({
       </div>
       <div className="grid gap-5 md:grid-cols-3">
         {references.map((reference, index) => {
-          const media = referenceMedia[reference.id];
+          const media = referenceMedia[reference.id] ?? chronologyFallbackMedia;
           return (
             <Link
               key={reference.id}

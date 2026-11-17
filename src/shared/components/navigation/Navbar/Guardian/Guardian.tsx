@@ -42,11 +42,11 @@ export function Guardian({
       aria-label="Ouvrir le Gardien de la Mémoire"
       title="Gardien de la Mémoire"
       className={cn(
-        "relative shrink-0 border border-slate-200 bg-white shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500",
+        "relative shrink-0 border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-emerald-600",
         compact
           ? `
-            h-10
-            w-10
+            h-11
+            w-11
             p-0
           `
           : `
@@ -71,6 +71,7 @@ export function Guardian({
               w-3
 
               animate-pulse
+              motion-reduce:animate-none
 
               text-amber-500
             "
@@ -109,6 +110,7 @@ export function Guardian({
                 w-4
 
                 animate-pulse
+                motion-reduce:animate-none
 
                 text-amber-500
               "

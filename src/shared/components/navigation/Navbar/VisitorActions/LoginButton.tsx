@@ -1,5 +1,3 @@
-import { LogIn } from "lucide-react";
-
 import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
@@ -19,9 +17,11 @@ export function LoginButton({
       variant="ghost"
       rounded="pill"
       loading={loading}
-      leftIcon={<LogIn size={18} />}
       onClick={onClick}
-      className={cn("shrink-0", className)}
+      className={cn(
+        "h-11 shrink-0 border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+        className,
+      )}
     >
       Se connecter
     </Button>

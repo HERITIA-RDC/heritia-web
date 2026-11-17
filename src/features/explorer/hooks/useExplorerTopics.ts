@@ -1,11 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { explorerService } from "../services/explorer.service";
 import type { ExplorerResource, ExplorerTopic } from "../types/explorer.types";
+import { publicContentErrorMessage } from "@/services/public-content.api";
 
-export function useExplorerTopics(): ExplorerResource<ExplorerTopic[]> {
+export function useExplorerTopics(): {
+  resource: ExplorerResource<ExplorerTopic[]>;
+  reload: () => void;
+} {
   const [resource, setResource] = useState<ExplorerResource<ExplorerTopic[]>>({
     status: "loading",
   });
+  const [requestKey, setRequestKey] = useState(0);
+  const reload = useCallback(() => {
+    setResource({ status: "loading" });
+    setRequestKey((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -19,12 +28,11 @@ export function useExplorerTopics(): ExplorerResource<ExplorerTopic[]> {
             : { status: "empty" },
         );
       },
-      () => {
+      (error) => {
         if (active) {
           setResource({
             status: "error",
-            message:
-              "Les chemins d'exploration sont momentanément indisponibles.",
+            message: publicContentErrorMessage(error, "Les contenus Explorer"),
           });
         }
       },
@@ -33,7 +41,7 @@ export function useExplorerTopics(): ExplorerResource<ExplorerTopic[]> {
     return () => {
       active = false;
     };
-  }, []);
+  }, [requestKey]);
 
-  return resource;
+  return { resource, reload };
 }

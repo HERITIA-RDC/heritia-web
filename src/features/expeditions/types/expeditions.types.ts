@@ -27,6 +27,12 @@ export interface ExpeditionStep {
   description: string;
   kind: "orientation" | "reading" | "exploration" | "reflection";
   relation?: ExpeditionRelation;
+  attachments?: Array<{
+    id: string;
+    kind: "BOOK" | "VIDEO" | "LINK" | "IMAGE";
+    title: string;
+    url: string;
+  }>;
 }
 
 export interface ExpeditionBadge {
@@ -43,7 +49,8 @@ export interface Expedition {
   theme: string;
   summary: string;
   objective: string;
-  image: string;
+  image?: string;
+  images?: string[];
   imageAlt: string;
   section: ExpeditionSectionSlug;
   featured?: boolean;

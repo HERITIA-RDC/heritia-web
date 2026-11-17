@@ -1,81 +1,47 @@
-import {
-  CircleAlert,
-  Info,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/shared/utils/cn";
 
-export type ToastVariant =
-  | "success"
-  | "info"
-  | "warning"
-  | "error";
+export type ToastVariant = "success" | "info" | "warning" | "error";
 
 export interface ToastProps {
   variant?: ToastVariant;
-
   title: string;
-
   description?: string;
-
   visible?: boolean;
-
   onClose?: () => void;
-
   className?: string;
-
+  order?: number;
+  /** Conservé pour la compatibilité de l’API. La durée est gérée par le provider. */
   duration?: number;
-
+  /** Conservé pour la compatibilité de l’API. Les Toasts n’affichent plus de progression. */
   showProgress?: boolean;
 }
 
 const variantConfig = {
   success: {
-    icon: Sparkles,
-    iconClass:
-      "bg-emerald-50 text-emerald-700 border-emerald-100",
-    accent: "bg-emerald-500",
-    progress: "bg-emerald-500",
+    surface: "border-emerald-200 bg-emerald-50/95 text-emerald-950",
+    description: "text-emerald-800",
     role: "status" as const,
   },
-
   info: {
-    icon: Info,
-    iconClass:
-      "bg-sky-50 text-sky-700 border-sky-100",
-    accent: "bg-sky-500",
-    progress: "bg-sky-500",
+    surface: "border-slate-200 bg-slate-50/95 text-slate-900",
+    description: "text-slate-600",
     role: "status" as const,
   },
-
   warning: {
-    icon: CircleAlert,
-    iconClass:
-      "bg-amber-50 text-amber-700 border-amber-100",
-    accent: "bg-amber-500",
-    progress: "bg-amber-500",
+    surface: "border-amber-200 bg-amber-50/95 text-amber-950",
+    description: "text-amber-800",
     role: "status" as const,
   },
-
   error: {
-    icon: CircleAlert,
-    iconClass:
-      "bg-red-50 text-red-700 border-red-100",
-    accent: "bg-red-500",
-    progress: "bg-red-500",
+    surface: "border-red-200 bg-red-50/95 text-red-950",
+    description: "text-red-800",
     role: "alert" as const,
   },
 };
 
-/**
- * Toast officiel HERITIA.
- *
- * Utilisé pour communiquer les événements importants,
- * découvertes, confirmations et erreurs sans interrompre
- * l'expérience d'exploration.
- */
+/** Toast temporaire HERITIA, compact et sans élément décoratif. */
 export function Toast({
   variant = "info",
   title,
@@ -83,240 +49,71 @@ export function Toast({
   visible = true,
   onClose,
   className,
-  duration = 5000,
-  showProgress = true,
+  order = 0,
 }: ToastProps) {
+  const [entered, setEntered] = useState(false);
   const config = variantConfig[variant];
+  const shown = visible && entered;
 
-  const Icon = config.icon;
+  useEffect(() => {
+    if (!visible) return;
+
+    const frame = window.requestAnimationFrame(() => setEntered(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [visible]);
 
   return (
     <div
       role={config.role}
       aria-live={variant === "error" ? "assertive" : "polite"}
+      aria-atomic="true"
+      style={{
+        transitionDelay: visible ? `${Math.min(order, 3) * 80}ms` : "0ms",
+      }}
       className={cn(
-        `
-        pointer-events-auto
-        relative
-        w-full
-        max-w-sm
-
-        overflow-hidden
-
-        rounded-2xl
-
-        border
-        border-slate-200/80
-
-        bg-white/95
-
-        shadow-[0_18px_50px_rgba(15,23,42,0.14)]
-
-        backdrop-blur-xl
-
-        transition-all
-        duration-300
-        `,
-
-        visible
-          ? `
-            translate-y-0
-            scale-100
-            opacity-100
-          `
-          : `
-            translate-y-2
-            scale-[0.98]
-            opacity-0
-          `,
-
+        "pointer-events-auto w-full max-w-sm rounded-lg border px-3.5 py-3",
+        "transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "motion-reduce:translate-y-0 motion-reduce:transition-none",
+        visible ? "duration-[340ms]" : "duration-[240ms]",
+        config.surface,
+        shown
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-2.5 opacity-0",
         className,
       )}
     >
-      {/* =====================================================
-          ACCENT
-      ====================================================== */}
-
-      <div
-        aria-hidden="true"
-        className={cn(
-          `
-          absolute
-          left-0
-          top-0
-          h-full
-          w-1
-          `,
-          config.accent,
-        )}
-      />
-
-      <div className="flex gap-3 p-4 pl-5">
-        {/* =====================================================
-            ICON
-        ====================================================== */}
-
-        <div
-          className={cn(
-            `
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
-
-            rounded-xl
-
-            border
-            `,
-            config.iconClass,
-          )}
-        >
-          <Icon
-            className="h-5 w-5"
-            strokeWidth={1.8}
-          />
-        </div>
-
-        {/* =====================================================
-            CONTENT
-        ====================================================== */}
-
-        <div className="min-w-0 flex-1 pt-0.5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3
-                className="
-                  truncate
-                  text-sm
-                  font-bold
-                  text-slate-900
-                "
-              >
-                {title}
-              </h3>
-
-              {description && (
-                <p
-                  className="
-                    mt-1
-                    text-sm
-                    leading-5
-                    text-slate-500
-                  "
-                >
-                  {description}
-                </p>
-              )}
-            </div>
-
-            {/* =================================================
-                CLOSE
-            ================================================== */}
-
-            {onClose && (
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Fermer la notification"
-                className="
-                  flex
-                  h-7
-                  w-7
-                  shrink-0
-                  items-center
-                  justify-center
-
-                  rounded-lg
-
-                  text-slate-400
-
-                  transition-colors
-                  duration-200
-
-                  hover:bg-slate-100
-                  hover:text-slate-700
-
-                  focus:outline-none
-                  focus:ring-2
-                  focus:ring-emerald-500/30
-                "
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          {/* ===================================================
-              HERITIA SIGNATURE
-          ==================================================== */}
-
-          <div
-            className="
-              mt-2.5
-              flex
-              items-center
-              gap-2
-            "
-          >
-            <span
-              aria-hidden="true"
-              className="
-                h-px
-                w-5
-                bg-slate-200
-              "
-            />
-
-            <span
-              className="
-                text-[9px]
-                font-bold
-                uppercase
-                tracking-[0.18em]
-                text-slate-400
-              "
-            >
-              HERITIA
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* =====================================================
-          AUTO DISMISS PROGRESS
-      ====================================================== */}
-
-      {showProgress &&
-        duration > 0 &&
-        visible && (
-          <div
-            aria-hidden="true"
-            className="
-              absolute
-              bottom-0
-              left-0
-              h-0.5
-              w-full
-              bg-slate-100
-            "
-          >
-            <div
+      <div className="flex min-w-0 items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-sm font-semibold leading-5">{title}</p>
+          {description && (
+            <p
               className={cn(
-                `
-                h-full
-                origin-left
-                animate-[toast-progress_linear_forwards]
-                `,
-                config.progress,
+                "mt-0.5 break-words text-xs leading-5",
+                config.description,
               )}
-              style={{
-                animationDuration: `${duration}ms`,
-              }}
-            />
-          </div>
+            >
+              {description}
+            </p>
+          )}
+        </div>
+
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer la notification"
+            className={cn(
+              "-mr-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md",
+              "text-lg font-normal leading-none opacity-55 transition-colors duration-200",
+              "hover:bg-black/5 hover:opacity-90",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-1",
+              "motion-reduce:transition-none",
+            )}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         )}
+      </div>
     </div>
   );
 }

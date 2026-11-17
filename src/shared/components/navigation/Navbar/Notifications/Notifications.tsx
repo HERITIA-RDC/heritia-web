@@ -14,6 +14,10 @@ interface NotificationsProps {
   className?: string;
 
   onClick?: () => void;
+
+  expanded?: boolean;
+
+  controls?: string;
 }
 
 /**
@@ -26,6 +30,8 @@ export function Notifications({
   hasUnread = false,
   className,
   onClick,
+  expanded = false,
+  controls,
 }: NotificationsProps) {
   return (
     <Button
@@ -33,6 +39,8 @@ export function Notifications({
       size="icon"
       rounded="pill"
       onClick={onClick}
+      aria-expanded={expanded}
+      aria-controls={controls}
       aria-label={
         count > 0
           ? `Notifications, ${count} non lues`
@@ -48,20 +56,17 @@ export function Notifications({
 
           bg-white
 
-          shadow-sm
-
           transition-all
           duration-200
 
           hover:border-slate-300
           hover:bg-slate-50
-          hover:shadow-md
 
           focus-visible:outline-none
           focus-visible:ring-2
-          focus-visible:ring-emerald-500
+          focus-visible:ring-emerald-600
         `,
-        "h-10 w-10 p-0",
+        "h-11 w-11 p-0",
         className,
       )}
     >

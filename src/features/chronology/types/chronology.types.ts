@@ -21,6 +21,7 @@ export interface HistoricalPeriod {
 export interface HistoricalEvent {
   id: string;
   title: string;
+  description?: string;
   dates: DateRange;
   periodIds: string[];
   relatedEntityIds: string[];

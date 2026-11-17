@@ -1,19 +1,15 @@
 import {
   ExplorationSection,
-  HeritageStats,
+  HeritiaStats,
   Hero,
   JoinAdventure,
+  heroCriticalImages,
 } from "@/features/home";
 
 import {
   WeeklyTreasure,
   type WeeklyTreasureData,
 } from "@/shared/components/WeeklyTreasure/WeeklyTreasure";
-import deerImage from "@/assets/images/deer.jpg";
-import waterfallImage from "@/assets/images/heritia-waterfall.jpg";
-import artImage from "@/assets/images/art.jpg";
-import historicalImage from "@/assets/images/african-culture.jpg";
-import womanImage from "@/assets/images/say.jpg";
 import { useCriticalImages } from "@/shared/loading/useCriticalImages";
 import { RoutePending } from "@/core/router/RoutePending";
 import {
@@ -21,8 +17,10 @@ import {
   useFeaturedArticle,
   type ArticleSummary,
 } from "@/features/articles";
+import { getPublicHeritiaStats, getPublishedWeeklyTreasures, usesCentralContentApi, type PublicHeritiaStats, type PublicWeeklyTreasure } from "@/services/public-content.api";
+import { WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 function toWeeklyTreasure(
   article: ArticleSummary | undefined,
@@ -46,18 +44,89 @@ function toWeeklyTreasure(
   };
 }
 
+function toPublishedWeeklyTreasure(treasure: PublicWeeklyTreasure): WeeklyTreasureData {
+  return {
+    id: treasure.id,
+    title: treasure.title,
+    description: treasure.description,
+    image: treasure.imageUrl,
+    category: { label: "Mémoire" },
+    readingTime: `${Math.max(1, Math.ceil(treasure.story.split(/\s+/).length / 220))} min de lecture`,
+    period: treasure.sourceDate,
+    summary: treasure.description,
+    quickInfo: [treasure.sourcePlace, treasure.sourceDate],
+    href: `/articles/lire/${treasure.slug}`,
+    featuredLabel: "Trésor de la semaine",
+  };
+}
+
 export function Home() {
   const navigate = useNavigate();
   const { resource: articlesResource } = useArticles();
   const featuredArticle = useFeaturedArticle();
-  const weeklyTreasure = toWeeklyTreasure(featuredArticle);
-  const criticalImages = useCriticalImages([
-    deerImage,
-    waterfallImage,
-    artImage,
-    historicalImage,
-    womanImage,
-  ]);
+  const central = usesCentralContentApi();
+  const [publishedTreasures, setPublishedTreasures] = useState<PublicWeeklyTreasure[]>([]);
+  const [stats, setStats] = useState<PublicHeritiaStats>();
+  const [statsLoading, setStatsLoading] = useState(central);
+  const [statsError, setStatsError] = useState(false);
+  const [slot, setSlot] = useState(weeklyTreasureSlot);
+  const weeklyTreasure = central
+    ? publishedTreasures.length ? toPublishedWeeklyTreasure(publishedTreasures[slot % publishedTreasures.length]!) : undefined
+    : toWeeklyTreasure(featuredArticle);
+  const criticalImages = useCriticalImages(heroCriticalImages);
+
+  useEffect(() => {
+    if (!central) return;
+    let active = true;
+    let rotationTimer: number;
+    const load = async () => {
+      try {
+        const items = await getPublishedWeeklyTreasures(true);
+        if (active) setPublishedTreasures(items);
+      } catch {
+        // Une indisponibilité ponctuelle ne remplace pas une sélection déjà chargée.
+      }
+    };
+    const scheduleRotation = () => {
+      const delay = WEEKLY_TREASURE_ROTATION_MS - (Date.now() % WEEKLY_TREASURE_ROTATION_MS) + 50;
+      rotationTimer = window.setTimeout(() => {
+        setSlot(weeklyTreasureSlot());
+        void load();
+        scheduleRotation();
+      }, delay);
+    };
+    void load();
+    scheduleRotation();
+    const refreshTimer = window.setInterval(() => { void load(); }, 30_000);
+    return () => {
+      active = false;
+      window.clearInterval(refreshTimer);
+      window.clearTimeout(rotationTimer);
+    };
+  }, [central]);
+
+  const loadStats = useCallback(async () => {
+    if (!central) return;
+    setStatsLoading(true);
+    setStatsError(false);
+    try {
+      setStats(await getPublicHeritiaStats());
+    } catch {
+      setStatsError(true);
+    } finally {
+      setStatsLoading(false);
+    }
+  }, [central]);
+
+  useEffect(() => {
+    if (!central) return;
+    const initialTimer = window.setTimeout(() => { void loadStats(); }, 0);
+    const refreshTimer = window.setInterval(() => { void loadStats(); }, 60_000);
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(refreshTimer);
+    };
+  }, [central, loadStats]);
 
   function handleExplore() {
     document.getElementById("exploration")?.scrollIntoView({
@@ -90,7 +159,14 @@ export function Home() {
         />
       )}
 
-      <HeritageStats />
+      {central ? (
+        <HeritiaStats
+          stats={stats}
+          loading={statsLoading}
+          error={statsError}
+          onRetry={() => void loadStats()}
+        />
+      ) : null}
 
       <JoinAdventure
       // onCreateAccount={handleCreateAccount}

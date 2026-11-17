@@ -11,7 +11,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Expedition } from "../types/expeditions.types";
 import { useExpeditions } from "../hooks/useExpeditions";
 import { FragmentFrame } from "@/shared/components/progression/ProgressFragment";
-import { SafeImage } from "@/shared/components/media/SafeImage";
+import { ExpeditionImages } from "../components/ExpeditionImages";
 import { Button } from "@/shared/components/ui/Button";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { useJourney } from "@/features/user/contexts/JourneyContext";
@@ -49,7 +49,7 @@ function ExpeditionCard({ expedition }: { expedition: Expedition }) {
   const fragmentState = status === "completed" ? "unlocked" : "locked";
   return (
     <article
-      className={`overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl ${expedition.featured ? "md:col-span-2 xl:col-span-2" : ""}`}
+      className={`overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-sm ${expedition.featured ? "md:col-span-2 xl:col-span-2" : ""}`}
     >
       <FragmentFrame
         state={fragmentState}
@@ -60,11 +60,7 @@ function ExpeditionCard({ expedition }: { expedition: Expedition }) {
         }
         className={expedition.featured ? "h-72" : "h-56"}
       >
-        <SafeImage
-          src={expedition.image}
-          alt={expedition.imageAlt}
-          className={`${expedition.featured ? "h-72" : "h-56"} w-full object-cover`}
-        />
+        <ExpeditionImages images={expedition.images ?? (expedition.image ? [expedition.image] : [])} alt={expedition.imageAlt} className={`${expedition.featured ? "h-72" : "h-56"} w-full`} />
       </FragmentFrame>
       <div className="p-6">
         <div className="flex items-center justify-between gap-3">
@@ -176,11 +172,7 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
               </Button>
             </div>
           </div>
-          <SafeImage
-            src={expedition.image}
-            alt={expedition.imageAlt}
-            className="h-full min-h-72 w-full object-cover"
-          />
+          <ExpeditionImages images={expedition.images ?? (expedition.image ? [expedition.image] : [])} alt={expedition.imageAlt} className="h-full min-h-72 w-full" />
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]">
           <section>
@@ -217,6 +209,15 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
                         <p className="mt-2 text-sm leading-6 text-slate-600">
                           {step.description}
                         </p>
+                        {step.attachments?.length ? (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {step.attachments.map((attachment) => (
+                              <a key={attachment.id} href={attachment.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-50">
+                                {attachment.kind === "BOOK" ? "Livre" : attachment.kind === "VIDEO" ? "Vidéo" : attachment.kind === "IMAGE" ? "Image" : "Lien"} · {attachment.title}
+                              </a>
+                            ))}
+                          </div>
+                        ) : null}
                         {isAuthenticated && status === "active" && !done && (
                           <Button
                             size="sm"
@@ -344,8 +345,8 @@ export function ExpeditionsPublicPage() {
           <div className="mt-10 flex gap-3 text-sm text-emerald-200">
             <Map className="h-5 w-5" />
             <span>
-              Catalogue de démonstration — les règles définitives restent à
-              définir.
+              {expeditions.length} parcours publié
+              {expeditions.length > 1 ? "s" : ""} par HERITIA.
             </span>
           </div>
         </div>
@@ -353,7 +354,8 @@ export function ExpeditionsPublicPage() {
       <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         {section?.slug === "badges" ? (
           <section>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {badges.length ? (
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {badges.map((badge) => (
                 <article
                   key={badge.id}
@@ -366,7 +368,14 @@ export function ExpeditionsPublicPage() {
                   </p>
                 </article>
               ))}
-            </div>
+              </div>
+            ) : (
+              <EmptyState
+                icon={Award}
+                title="Aucune distinction publiée"
+                description="Les distinctions apparaîtront avec les récompenses des prochaines expéditions."
+              />
+            )}
             <Button asChild className="mt-8">
               <Link to="/profile/badges">Voir mes badges</Link>
             </Button>

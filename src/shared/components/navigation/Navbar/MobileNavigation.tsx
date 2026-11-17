@@ -23,7 +23,7 @@ export function MobileNavigation() {
 
   const handleLogin = () => {
     setMobileOpen(false);
-    navigate("/login");
+    navigate("/auth/login");
   };
 
   const { mobileOpen, setMobileOpen } = useNavbar();
@@ -44,7 +44,7 @@ export function MobileNavigation() {
   return (
     <>
       {/* Navigation compacte sous la largeur nécessaire au menu complet. */}
-      <div className="contents 2xl:hidden">
+      <div className="contents xl:hidden">
         <Button
           type="button"
           onClick={handleMenu}
@@ -54,7 +54,7 @@ export function MobileNavigation() {
           variant="ghost"
           size="icon"
           rounded="pill"
-          className="h-10 w-10 shrink-0 border border-slate-200 bg-white p-0 text-slate-700 shadow-sm hover:border-slate-300 hover:bg-slate-50 hover:shadow-md focus-visible:ring-emerald-500"
+          className="h-11 w-11 shrink-0 border border-slate-200 bg-white p-0 text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-emerald-600"
         >
           {mobileOpen ? (
             <X
@@ -91,12 +91,12 @@ export function MobileNavigation() {
           border-b
           border-slate-200/80
           bg-white
-          shadow-xl
+          shadow-sm
           backdrop-blur-xl
           transition-all
           duration-300
           ease-out
-          2xl:hidden
+          xl:hidden
           `,
           mobileOpen
             ? `
@@ -125,7 +125,7 @@ export function MobileNavigation() {
             md:mx-auto
             md:max-w-3xl
             lg:max-w-5xl
-            2xl:hidden
+            xl:hidden
           "
           aria-label="Navigation mobile"
         >

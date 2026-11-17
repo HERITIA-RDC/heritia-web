@@ -293,7 +293,7 @@ function MuseumSectionView({
 
 export function MuseumDashboard() {
   const { sectionId, recordId } = useParams();
-  const resource = useMuseum();
+  const { resource, reload } = useMuseum();
   const { setActive } = useExplorerContext();
   const data =
     resource.status === "ready" || resource.status === "empty"
@@ -358,13 +358,14 @@ export function MuseumDashboard() {
     );
   if (resource.status === "error")
     return (
-      <UnavailablePage
-        type="under-development"
-        context="Musée"
-        title="Le Musée ne peut pas être ouvert."
-        description={resource.message}
-        primaryAction={{ label: "Réessayer", to: "/musee" }}
-      />
+      <main className="mx-auto min-h-[60vh] max-w-7xl px-5 py-20 sm:px-8 lg:px-12">
+        <EmptyState
+          eyebrow="Musée"
+          title="Le Musée ne peut pas être ouvert"
+          description={resource.message}
+          action={{ label: "Réessayer", onClick: reload }}
+        />
+      </main>
     );
   if (recordId && !object && !collection)
     return (

@@ -44,8 +44,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ToastProvider>
       <AuthProvider>
-        <JourneyProvider>
-          <ExpeditionsProvider>
+        <ExpeditionsProvider>
+          <JourneyProvider>
             <CommunitiesProvider>
               <ArticlesProvider>
                 <GuardianProvider>
@@ -55,8 +55,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                 </GuardianProvider>
               </ArticlesProvider>
             </CommunitiesProvider>
-          </ExpeditionsProvider>
-        </JourneyProvider>
+          </JourneyProvider>
+        </ExpeditionsProvider>
       </AuthProvider>
     </ToastProvider>
   </React.StrictMode>,

@@ -12,7 +12,6 @@ import {
   DemoNote,
 } from "../components/UserParts";
 import { useJourney } from "../contexts/JourneyContext";
-import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
 import { passportMapSnapshot } from "../data/passport-map";
 
 function MemoryMap() {
@@ -81,6 +80,8 @@ export function PassportPage() {
   const { user, profileLabel } = useAuth();
   const media = useCriticalImages([user?.avatar ?? ""]);
   const journey = useJourney();
+  const journeyBadges = journey.badges;
+  const journeyExpeditions = journey.expeditions;
   const reducedMotion = useReducedMotion();
   const unlocked = journeyBadges.filter(
     (item) => journey.badgeStatus(item) === "unlocked",
@@ -173,12 +174,12 @@ export function PassportPage() {
           </div>
           <div className="relative mt-4 rounded-xl border border-white/15 bg-white/[.07] px-4 py-3">
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
-              Parcours de démonstration
+              Parcours culturel
             </p>
             <p className="mt-1 text-sm font-medium">
               {nextExpedition
                 ? `À poursuivre : ${nextExpedition.title}`
-                : "Expéditions de démonstration parcourues"}
+                : "Expéditions publiées parcourues"}
             </p>
             <p className="mt-1 text-xs text-emerald-100">
               {journey.completedCount} étape
@@ -190,9 +191,9 @@ export function PassportPage() {
         <MemoryMap />
       </div>
       <DemoNote>
-        Les étapes et distinctions ci-dessous proviennent du parcours interactif
-        de démonstration. La carte culturelle 3D et ses futures règles de
-        révélation restent à développer.
+        Les étapes et distinctions sont conservées dans votre espace personnel.
+        La carte culturelle 3D et ses futures règles de révélation restent à
+        développer.
       </DemoNote>
       <div className="grid gap-5 md:grid-cols-2">
         <Panel>
@@ -263,7 +264,7 @@ export function PassportPage() {
             </p>
             <p className="mt-2 text-sm text-slate-600">
               expédition{completed.length > 1 ? "s" : ""} terminée
-              {completed.length > 1 ? "s" : ""} dans la démonstration
+              {completed.length > 1 ? "s" : ""}
             </p>
           </div>
           <div className="rounded-xl bg-[var(--heritia-memory-wash)] p-5">

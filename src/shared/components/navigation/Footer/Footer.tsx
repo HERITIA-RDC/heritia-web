@@ -248,7 +248,7 @@ export function Footer({ className }: FooterProps) {
 
                   rounded-xl
 
-                  shadow-lg
+                  shadow-sm
                   shadow-emerald-950/20
                 "
               >

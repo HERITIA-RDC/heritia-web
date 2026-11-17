@@ -31,7 +31,7 @@ export function ArticlesHero() {
 
         <figure className="relative mx-auto w-full max-w-2xl lg:mx-0">
           <div className="absolute -inset-5 -z-10 rounded-[2rem] bg-emerald-50" />
-          <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-slate-100 shadow-[0_24px_70px_rgba(6,78,59,0.16)] sm:aspect-[16/11]">
+          <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-slate-200 bg-slate-100 sm:aspect-[16/11]">
             <SafeImage
               src={heroImage}
               alt="Portrait graphique de Patrice Lumumba accompagné d’une citation"

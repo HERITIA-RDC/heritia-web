@@ -175,7 +175,7 @@ export function MegaMenuCard({
             duration-300
 
             hover:translate-x-1
-            hover:shadow-xl
+            hover:shadow-sm
           "
         >
           {card.buttonLabel}

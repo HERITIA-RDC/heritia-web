@@ -20,11 +20,15 @@ import { ChronologyHeroVisual } from "../components/ChronologyHeroVisual";
 import { ChronologyTimeline } from "../components/ChronologyTimeline";
 import { ChronologyReferenceVisual } from "../components/ChronologyReferenceVisual";
 import { ChronologyReferenceIndex } from "../components/ChronologyReferenceIndex";
-import { periodMedia, referenceMedia } from "../data/chronology-media";
+import {
+  chronologyFallbackMedia,
+  periodMedia,
+  referenceMedia,
+} from "../data/chronology-media";
 import "../chronology.css";
 
 export function ChronologyDashboard() {
-  const resource = useChronology();
+  const { resource, reload } = useChronology();
   const dataset = resource.status === "ready" ? resource.data : null;
   const historicalPeriods = dataset?.periods ?? [];
   const { periodSlug } = useParams();
@@ -35,9 +39,9 @@ export function ChronologyDashboard() {
     ? chronologyService.findReference(dataset, periodSlug)
     : undefined;
   const heroImage = activePeriod
-    ? periodMedia[activePeriod.id]?.src
+    ? (periodMedia[activePeriod.id] ?? chronologyFallbackMedia).src
     : activeReference
-      ? referenceMedia[activeReference.id]?.src
+      ? (referenceMedia[activeReference.id] ?? chronologyFallbackMedia).src
       : chronologyIllustration;
   const media = useCriticalImages(dataset ? [heroImage] : []);
   const activeIndex = activePeriod
@@ -80,6 +84,11 @@ export function ChronologyDashboard() {
             resource.status === "error"
               ? resource.message
               : "Les données apparaîtront ici après publication par l’API HERITIA."
+          }
+          action={
+            resource.status === "error"
+              ? { label: "Réessayer", onClick: reload }
+              : undefined
           }
         />
       </div>
@@ -190,7 +199,8 @@ export function ChronologyDashboard() {
                 </p>
                 <div>
                   <p className="text-5xl font-bold tracking-tight text-emerald-950 sm:text-6xl">
-                    01—07
+                    {String(historicalPeriods.length).padStart(2, "0")} repère
+                    {historicalPeriods.length > 1 ? "s" : ""}
                   </p>
                   <div
                     aria-hidden="true"
@@ -236,7 +246,30 @@ export function ChronologyDashboard() {
       ) : (
         <>
           <ChronologyReferenceIndex references={dataset.references} />
-          <section className="mx-auto max-w-7xl border-t border-slate-200 px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+          {dataset.events.length > 0 && (
+            <section className="mx-auto max-w-7xl border-t border-slate-200 px-5 py-14 sm:px-8 lg:px-12">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
+                Événements publiés
+              </p>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {dataset.events.map((event) => (
+                  <article key={event.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+                    <h2 className="text-lg font-bold text-emerald-950">{event.title}</h2>
+                    {event.dates.start && (
+                      <time className="mt-2 block text-xs font-semibold text-emerald-700">
+                        {event.dates.start}
+                      </time>
+                    )}
+                    {event.description && (
+                      <p className="mt-3 text-sm leading-7 text-slate-600">{event.description}</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+          {historicalPeriods[0] && (
+            <section className="mx-auto max-w-7xl border-t border-slate-200 px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
               Commencer le parcours
             </p>
@@ -255,7 +288,8 @@ export function ChronologyDashboard() {
             >
               Commencer par {historicalPeriods[0].title} →
             </Link>
-          </section>
+            </section>
+          )}
         </>
       )}
     </div>

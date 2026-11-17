@@ -4,11 +4,11 @@ import {
   FragmentFrame,
   type FragmentState,
 } from "@/shared/components/progression";
-import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
 import { useJourney } from "../contexts/JourneyContext";
 import { heritiaMotion } from "@/shared/motion/heritiaMotion";
+import { EmptyState, Loader } from "@/shared/components/feedback";
+import { useExpeditions } from "@/features/expeditions/hooks/useExpeditions";
 import {
-  DemoNote,
   PageHeading,
   Panel,
   SectionTitle,
@@ -22,7 +22,22 @@ const statusLabel = {
 
 export function BadgesPage() {
   const journey = useJourney();
+  const { resource, reload } = useExpeditions();
+  const journeyBadges = journey.badges;
+  const journeyExpeditions = journey.expeditions;
   const reducedMotion = useReducedMotion();
+  if (resource.status === "loading") {
+    return <Loader label="Chargement des distinctions" />;
+  }
+  if (resource.status === "error") {
+    return (
+      <EmptyState
+        title="Les distinctions sont indisponibles"
+        description={resource.message}
+        action={{ label: "Réessayer", onClick: reload }}
+      />
+    );
+  }
   const badgesInProgress = journeyBadges.filter(
     (badge) => journey.badgeStatus(badge) === "progress",
   ).length;
@@ -155,17 +170,19 @@ export function BadgesPage() {
           </div>
         </div>
       </section>
-      <DemoNote>
-        Catalogue de démonstration : les conditions des trois premiers badges
-        servent à tester le lien entre expéditions et Passeport. Les deux autres
-        conditions ne sont pas encore définies.
-      </DemoNote>
       <Panel>
         <SectionTitle
           title="Toutes les distinctions"
           href="/profile/expeditions"
           link="Voir les expéditions"
         />
+        {journeyBadges.length === 0 ? (
+          <EmptyState
+            compact
+            title="Aucune distinction publiée"
+            description="Les badges apparaîtront lorsqu’une expédition publiée leur associera une récompense."
+          />
+        ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {journeyBadges.map((badge, index) => {
             const status = journey.badgeStatus(badge);
@@ -223,7 +240,7 @@ export function BadgesPage() {
                         <p className="mt-4 text-xs font-medium text-slate-600">
                           {status === "unlocked"
                             ? "Parcours achevé"
-                            : `Prototype : terminer « ${expedition.title} »`}
+                            : `Terminer « ${expedition.title} »`}
                         </p>
                         <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200">
                           <div
@@ -232,7 +249,7 @@ export function BadgesPage() {
                           />
                         </div>
                         <p className="mt-2 text-xs text-slate-500">
-                          {progress} % des étapes de démonstration
+                          {progress} % des étapes
                         </p>
                         <Link
                           to="/profile/expeditions"
@@ -252,6 +269,7 @@ export function BadgesPage() {
             );
           })}
         </div>
+        )}
       </Panel>
     </div>
   );

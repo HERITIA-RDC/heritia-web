@@ -6,62 +6,30 @@ export function ExplorationSection() {
   return (
     <section
       id="exploration"
-      className="
-        bg-white
-        px-4
-        py-16
-        sm:px-6
-        lg:px-8
-        lg:py-20
-      "
+      className="relative overflow-hidden border-b border-emerald-950/5 bg-[#f6f8f4] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Heading */}
+      <div className="pointer-events-none absolute -left-28 top-20 size-56 rounded-full border border-emerald-700/10" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-20 bottom-12 size-44 rounded-full bg-amber-300" aria-hidden="true" />
 
+      <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-8 bg-emerald-600" />
-
-            <h2
-              className="
-                text-2xl
-                font-bold
-                tracking-tight
-                text-emerald-900
-
-                sm:text-3xl
-              "
-            >
+            <span className="h-px w-9 bg-emerald-600" aria-hidden="true" />
+            <h2 className="text-3xl font-bold tracking-[-0.035em] text-emerald-950 sm:text-4xl">
               Commencez votre exploration
             </h2>
-
-            <span className="h-px w-8 bg-emerald-600" />
+            <span className="h-px w-9 bg-emerald-600" aria-hidden="true" />
           </div>
 
-          <p className="mt-3 text-sm leading-6 text-slate-500 sm:text-base">
-            Plongez dans les univers riches et variés de l'histoire et de la
-            culture de la République Démocratique du Congo.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+            Choisissez une porte d’entrée et parcourez les récits, les peuples,
+            les langues et les lieux qui composent la mémoire congolaise.
           </p>
         </div>
 
-        {/* Cards */}
-
-        <div
-          className="
-            mt-10
-            grid
-            grid-cols-1
-            gap-4
-
-            sm:grid-cols-2
-
-            lg:grid-cols-3
-
-            xl:grid-cols-6
-          "
-        >
-          {explorationItems.map((item) => (
-            <ExplorationCard key={item.id} item={item} />
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:mt-11 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+          {explorationItems.map((item, index) => (
+            <ExplorationCard key={item.id} item={item} index={index} />
           ))}
         </div>
       </div>

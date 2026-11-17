@@ -6,7 +6,6 @@ import { BookOpen, Pause, Play, Square, Volume2 } from "lucide-react";
 import { EmptyState } from "@/shared/components/feedback/EmptyState";
 import { useAuth } from "@/shared/auth";
 import { useJourney } from "@/features/user/contexts/JourneyContext";
-import { journeyExpeditions } from "@/features/user/data/journey-catalog";
 import { useNavbar } from "@/shared/components/navigation/Navbar/use-navbar";
 import { useExplorerContext } from "../context/ExplorerContext";
 import { useAssistedReading } from "../hooks/useAssistedReading";
@@ -64,7 +63,7 @@ export function ExplorerExperience({ topic }: { topic: ExplorerTopic }) {
     (item) => item.kind === "narrative",
   );
   const learning = explorerLearningService.forTopic(topic.id);
-  const expedition = journeyExpeditions.find(
+  const expedition = journey.expeditions.find(
     (item) => item.id === expeditionByTopic[topic.id],
   );
 

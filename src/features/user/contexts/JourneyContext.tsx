@@ -2,18 +2,19 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useAuth } from "@/shared/auth";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
-import {
-  journeyBadges,
-  journeyExpeditions,
-  type JourneyBadge,
-  type JourneyExpedition,
-} from "../data/journey-catalog";
+import { useExpeditions } from "@/features/expeditions/hooks/useExpeditions";
+import type {
+  Expedition as JourneyExpedition,
+  ExpeditionBadge as JourneyBadge,
+} from "@/features/expeditions/types/expeditions.types";
 import { journeyService, type JourneyState } from "../services/journey.service";
 
 export type ExpeditionStatus = "locked" | "available" | "active" | "completed";
 export type BadgeStatus = "locked" | "progress" | "unlocked";
 interface JourneyValue {
   state: JourneyState;
+  expeditions: readonly JourneyExpedition[];
+  badges: readonly JourneyBadge[];
   completedCount: number;
   badgeCount: number;
   expeditionStatus: (expedition: JourneyExpedition) => ExpeditionStatus;
@@ -45,6 +46,15 @@ function JourneyStore({
   userId?: string;
 }) {
   const toast = useToast();
+  const { resource } = useExpeditions();
+  const journeyExpeditions =
+    resource.status === "ready" || resource.status === "empty"
+      ? resource.data.expeditions
+      : [];
+  const journeyBadges =
+    resource.status === "ready" || resource.status === "empty"
+      ? resource.data.badges
+      : [];
   const [state, setState] = useState<JourneyState>(() =>
     userId
       ? journeyService.load(userId)
@@ -56,8 +66,6 @@ function JourneyStore({
   const completed = (expedition: JourneyExpedition) =>
     expedition.steps.every((step) => state.completedStepIds.includes(step.id));
 
-  // Ces prérequis servent uniquement au parcours de démonstration.
-  // Les règles définitives seront fournies par le domaine HERITIA.
   const expeditionStatus = (
     expedition: JourneyExpedition,
   ): ExpeditionStatus => {
@@ -97,8 +105,6 @@ function JourneyStore({
     return hasDiscoveredStep ? "progress" : "locked";
   };
 
-  // Le service de stockage local isole la simulation frontend.
-  // Il pourra être remplacé par une API sans changer les pages consommatrices.
   function persist(next: JourneyState) {
     if (!userId) {
       throw new Error("Connectez-vous pour suivre votre parcours.");
@@ -165,7 +171,7 @@ function JourneyStore({
     } else {
       toast.success(
         "Étape découverte",
-        "Votre parcours de démonstration progresse.",
+        "Votre parcours progresse.",
       );
     }
   }
@@ -173,6 +179,8 @@ function JourneyStore({
     <Context.Provider
       value={{
         state,
+        expeditions: journeyExpeditions,
+        badges: journeyBadges,
         completedCount,
         badgeCount: journeyBadges.filter(
           (badge) => badgeStatus(badge) === "unlocked",

@@ -1,6 +1,6 @@
 // MegaMenu/MegaMenu.tsx
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import { isNavigationDestinationActive } from "../navigation-destination";
 
@@ -21,22 +21,20 @@ interface MegaMenuProps {
 export function MegaMenu({ menu, open, onNavigate }: MegaMenuProps) {
   const hasFeatured = Boolean(menu.featured);
   const location = useLocation();
+  const reducedMotion = useReducedMotion();
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 10,
-          }}
+          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{
             opacity: 1,
             y: 0,
           }}
           exit={{ opacity: 0, transition: { duration: 0 } }}
           transition={{
-            duration: 0.22,
+            duration: reducedMotion ? 0 : 0.18,
             ease: "easeOut",
           }}
           onClickCapture={(event) => {
@@ -82,9 +80,7 @@ export function MegaMenu({ menu, open, onNavigate }: MegaMenuProps) {
 
             bg-white
 
-            shadow-[0_24px_60px_rgba(15,23,42,0.12)]
-
-            backdrop-blur-xl
+            shadow-md
           "
         >
           {/* =================================================

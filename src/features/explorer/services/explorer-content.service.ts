@@ -10,8 +10,8 @@ export const explorerContentService = {
       id: `orientation-${topic.id}`,
       topicId: topic.id,
       title: `Découvrir ${topic.title}`,
-      kind: "orientation",
-      paragraphs: [topic.description],
+      kind: topic.source.nature === "contenu" ? "article" : "orientation",
+      paragraphs: topic.description.split(/\n{2,}/).filter(Boolean),
       source: topic.source,
     };
   },

@@ -9,6 +9,7 @@ import {
 import { articlesService } from "../services/articles.service";
 import type { ArticlesResource } from "../types/articles.types";
 import { ArticlesContext } from "./articles-context";
+import { publicContentErrorMessage, usesCentralContentApi } from "@/services/public-content.api";
 
 // Le provider reste dans un module de composants dédié pour préserver le HMR.
 export function ArticlesProvider({ children }: { children: ReactNode }) {
@@ -34,12 +35,11 @@ export function ArticlesProvider({ children }: { children: ReactNode }) {
             : { status: "empty", data },
         );
       },
-      () => {
+      (error) => {
         if (!active) return;
         setResource({
           status: "error",
-          message:
-            "Les récits HERITIA sont momentanément indisponibles. Vous pouvez réessayer dans quelques instants.",
+          message: publicContentErrorMessage(error, "Les récits HERITIA"),
         });
       },
     );
@@ -48,6 +48,20 @@ export function ArticlesProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, [requestKey]);
+
+  useEffect(() => {
+    if (!usesCentralContentApi()) return;
+    let active = true;
+    const timer = window.setInterval(() => {
+      void articlesService.snapshot().then((data) => {
+        if (!active) return;
+        setResource(data.articles.length > 0 ? { status: "ready", data } : { status: "empty", data });
+      }).catch(() => {
+        // Conserver les articles visibles lors d'une indisponibilité temporaire.
+      });
+    }, 30_000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, []);
 
   const value = useMemo(() => ({ resource, reload }), [reload, resource]);
 

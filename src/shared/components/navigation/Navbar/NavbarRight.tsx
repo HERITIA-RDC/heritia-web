@@ -1,38 +1,50 @@
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/shared/auth";
-import { useToast } from "@/shared/components/feedback/Toast/useToast";
 
 import { lazy, Suspense } from "react";
-import { Guardian } from "./Guardian/Guardian";
 const GuardianPanel = lazy(() =>
   import("@/features/guardian/components/GuardianPanel").then((module) => ({
     default: module.GuardianPanel,
   })),
 );
 import { MobileNavigation } from "./MobileNavigation";
-import { Notifications } from "./Notifications";
+import {
+  NotificationPanel,
+  NOTIFICATION_PANEL_ID,
+  Notifications,
+} from "./Notifications";
 import { Search } from "./Search";
 import { UserMenu } from "./UserMenu";
 import { GetStartedButton, LoginButton } from "./VisitorActions";
 import { useNavbar } from "./use-navbar";
 
 export function NavbarRight() {
-  const { guardianOpen, setGuardianOpen } = useNavbar();
+  const {
+    guardianOpen,
+    notificationsOpen,
+    setGuardianOpen,
+    setNotificationsOpen,
+  } = useNavbar();
   const { isAuthenticated, user } = useAuth();
-  const toast = useToast();
   const navigate = useNavigate();
-  const showNotifications = () =>
-    toast.info("Notifications", "Vous n'avez aucune nouvelle notification.");
+  const toggleNotifications = () => {
+    setGuardianOpen(false);
+    setNotificationsOpen(!notificationsOpen);
+  };
 
   return (
     <>
-      <div className="flex shrink-0 items-center gap-1.5 2xl:hidden">
+      <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
         <Search compact />
-        <Guardian compact onClick={() => setGuardianOpen(!guardianOpen)} />
         {isAuthenticated && (
           <>
-            <Notifications compact onClick={showNotifications} />
+            <Notifications
+              compact
+              onClick={toggleNotifications}
+              expanded={notificationsOpen}
+              controls={NOTIFICATION_PANEL_ID}
+            />
             <UserMenu
               compact
               name={user?.name}
@@ -44,12 +56,16 @@ export function NavbarRight() {
         <MobileNavigation />
       </div>
 
-      <div className="hidden shrink-0 items-center gap-2 2xl:flex">
+      <div className="ml-2 hidden shrink-0 items-center gap-2 xl:flex">
         <Search compact />
-        <Guardian compact onClick={() => setGuardianOpen(!guardianOpen)} />
         {isAuthenticated ? (
           <>
-            <Notifications compact onClick={showNotifications} />
+            <Notifications
+              compact
+              onClick={toggleNotifications}
+              expanded={notificationsOpen}
+              controls={NOTIFICATION_PANEL_ID}
+            />
             <UserMenu
               compact
               name={user?.name}
@@ -79,6 +95,13 @@ export function NavbarRight() {
         >
           <GuardianPanel open onClose={() => setGuardianOpen(false)} />
         </Suspense>
+      )}
+
+      {isAuthenticated && (
+        <NotificationPanel
+          open={notificationsOpen}
+          onClose={() => setNotificationsOpen(false)}
+        />
       )}
     </>
   );

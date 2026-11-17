@@ -8,13 +8,17 @@ interface NavigationProps {
 export function Navigation({
   className,
 }: NavigationProps) {
+  const desktopNavigation = navbarConfig.navigation.filter(
+    (item) => item.id !== "communities",
+  );
+
   return (
     <nav
       className={className}
-      aria-label="Main Navigation"
+      aria-label="Navigation principale"
     >
-      <ul className="flex h-full items-center">
-        {navbarConfig.navigation.map((item) => (
+      <ul className="flex h-full items-center gap-1">
+        {desktopNavigation.map((item) => (
           <NavigationItem key={item.id} item={item} />
         ))}
       </ul>

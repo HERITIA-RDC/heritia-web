@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { Badge } from "@/shared/components/ui/Badge";
 import { cn } from "@/shared/utils/cn";
@@ -26,6 +27,12 @@ export function NavigationLink({
   onClick,
 }: NavigationLinkProps) {
   const hasDropdown = Boolean(item.megaMenu);
+  const { pathname } = useLocation();
+  const itemPath = item.href?.replace(/\/+$/, "") || "/";
+  const isActive =
+    active ||
+    pathname === itemPath ||
+    (itemPath !== "/" && pathname.startsWith(`${itemPath}/`));
 
   return (
     <Link
@@ -33,36 +40,15 @@ export function NavigationLink({
       onClick={onClick}
       target={item.target}
       aria-disabled={item.disabled}
-      aria-current={active ? "page" : undefined}
+      aria-current={isActive ? "page" : undefined}
       className={cn(
         `
-        group
-        relative
-
-        inline-flex
-        items-center
-        justify-center
-        gap-2
-
-        py-3
-        px-2
-
-        text-[15px]
-        font-semibold
-
-        text-slate-700
-
-        transition-all
-        duration-300
-
-        hover:text-emerald-700
-
-        focus-visible:outline-none
-        focus-visible:ring-2
-        focus-visible:ring-emerald-500
-        focus-visible:ring-offset-2
+        group relative inline-flex items-center justify-center gap-1.5 rounded-full
+        px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-200
+        hover:bg-slate-50 hover:text-emerald-800 focus-visible:outline-none
+        focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2
         `,
-        active && "text-emerald-700",
+        isActive && "bg-emerald-50 text-emerald-800",
         item.disabled &&
           `
           pointer-events-none
@@ -98,46 +84,18 @@ export function NavigationLink({
               h-4
               w-4
 
-              text-slate-500
+              text-slate-400
 
               transition-transform
               duration-300
 
               group-hover:rotate-180
-              group-hover:text-emerald-600
+              group-hover:text-emerald-700
               `,
-              active && "text-emerald-600",
+              isActive && "text-emerald-700",
             )}
           />
         )}
-
-        <span
-          className={cn(
-            `
-            absolute
-
-            -bottom-2
-            left-0
-
-            h-0.5
-            w-full
-
-            origin-left
-            scale-x-0
-
-            rounded-full
-
-            bg-emerald-600
-
-            transition-transform
-            duration-300
-            ease-out
-
-            group-hover:scale-x-100
-            `,
-            active && "scale-x-100",
-          )}
-        />
       </span>
     </Link>
   );

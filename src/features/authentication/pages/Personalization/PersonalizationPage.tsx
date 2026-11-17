@@ -49,7 +49,7 @@ export function PersonalizationPage({
             HEADER
         ====================================================== */}
 
-        <AuthHeader />
+        <AuthHeader step={3} totalSteps={3} />
 
         {/* =====================================================
             MAIN

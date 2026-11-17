@@ -15,9 +15,9 @@ export const inputVariants = cva(
     "placeholder:text-slate-400",
     "disabled:cursor-not-allowed",
     "disabled:opacity-60",
-    "focus-visible:border-slate-400",
+    "focus-visible:border-emerald-600",
     "focus-visible:ring-4",
-    "focus-visible:ring-slate-200/60",
+    "focus-visible:ring-emerald-100/80",
   ].join(" "),
   {
     variants: {
