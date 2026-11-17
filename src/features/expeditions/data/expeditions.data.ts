@@ -37,7 +37,7 @@ export const expeditionSections: ExpeditionSection[] = [
     id: "badges",
     slug: "badges",
     label: "Badges",
-    description: "Les distinctions du parcours personnel de démonstration.",
+    description: "Les distinctions liées aux parcours publiés.",
     emptyMessage: "Les prochaines distinctions seront annoncées ici.",
   },
 ];

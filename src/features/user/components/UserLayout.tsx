@@ -1,14 +1,32 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import { Building2, FileText, LayoutDashboard } from "lucide-react";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 import { Footer } from "@/shared/components/navigation/Footer";
 import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
+import { useAuth } from "@/shared/auth";
 import { userDestinations } from "../data/user-content";
+
+const institutionDestinations = [
+  { href: "/profile", label: "Tableau de bord", icon: LayoutDashboard },
+  {
+    href: "/communautes/mes-contributions",
+    label: "Contributions",
+    icon: FileText,
+  },
+  { href: "/profile/settings", label: "Profil et documents", icon: Building2 },
+];
 
 export function UserLayout() {
   const location = useLocation();
   const reducedMotion = useReducedMotion();
+  const { profileType } = useAuth();
+  const destinations = ["school", "university", "museum"].includes(
+    profileType ?? "",
+  )
+    ? institutionDestinations
+    : userDestinations;
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
@@ -25,7 +43,7 @@ export function UserLayout() {
             Espace personnel
           </p>
           <div className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible">
-            {userDestinations.map(({ href, label, icon: Icon }) => (
+            {destinations.map(({ href, label, icon: Icon }) => (
               <NavLink
                 key={href}
                 to={href}

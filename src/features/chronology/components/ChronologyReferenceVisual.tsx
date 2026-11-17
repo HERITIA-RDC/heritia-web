@@ -1,4 +1,4 @@
-import { referenceMedia } from "../data/chronology-media";
+import { chronologyFallbackMedia, referenceMedia } from "../data/chronology-media";
 import { SafeImage } from "@/shared/components/media/SafeImage";
 import type { ChronologyReference } from "../types/chronology.types";
 
@@ -7,7 +7,7 @@ export function ChronologyReferenceVisual({
 }: {
   reference: ChronologyReference;
 }) {
-  const media = referenceMedia[reference.id];
+  const media = referenceMedia[reference.id] ?? chronologyFallbackMedia;
   const territories = reference.id === "territories-through-time";
   return (
     <figure className="relative grid min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[#f6f1ed] sm:min-h-96 lg:min-h-112 lg:grid-cols-[1.1fr_0.9fr]">

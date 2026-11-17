@@ -232,7 +232,7 @@ export function VerifyEmailPage({
             HEADER
         ====================================================== */}
 
-        <AuthHeader />
+        <AuthHeader step={2} totalSteps={3} />
 
         {/* =====================================================
             MAIN

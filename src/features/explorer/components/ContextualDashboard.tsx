@@ -81,7 +81,9 @@ export function ContextualDashboard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <DomainComposition topic={topic} onSelect={onSelect} />
+      {topic.source.nature === "cadrage" && (
+        <DomainComposition topic={topic} onSelect={onSelect} />
+      )}
       <ExplorerExperience key={topic.id} topic={topic} />
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pb-20">
         <section
@@ -126,12 +128,24 @@ export function ContextualDashboard({
           )}
         </section>
         <div>
-          <EmptyState
-            compact
-            eyebrow="Collection en préparation"
-            title={`${topic.title} : contenus à documenter`}
-            description={availability[topic.domain]}
-          />
+          {topic.source.nature === "contenu" ? (
+            <div className="rounded-3xl border border-emerald-100 bg-emerald-50/60 p-6 sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
+                Publication validée
+              </p>
+              <h2 className="mt-3 text-xl font-bold text-emerald-950">{topic.source.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-600">
+                Ce contenu provient du circuit de publication central HERITIA.
+              </p>
+            </div>
+          ) : (
+            <EmptyState
+              compact
+              eyebrow="Collection en préparation"
+              title={`${topic.title} : contenus à documenter`}
+              description={availability[topic.domain]}
+            />
+          )}
           <p className="mt-3 text-xs leading-5 text-slate-500">
             Cadre des thèmes : {topic.source.title}. Les faits détaillés
             nécessitent des références historiques distinctes.

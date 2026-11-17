@@ -24,11 +24,11 @@ export function WelcomePage () {
    const navigate = useNavigate();
 
   const onStart = () => {
-    navigate("/register");
+    navigate("/auth/register");
   };
 
   const onLogin = () => {
-    navigate("/login");
+    navigate("/auth/login");
   };
 
   return (
@@ -161,14 +161,14 @@ export function WelcomePage () {
                   text-sm
                   font-semibold
                   text-white
-                  shadow-lg
+                  shadow-sm
                   shadow-emerald-900/15
                   transition-all
                   duration-200
 
                   hover:-translate-y-0.5
                   hover:bg-emerald-800
-                  hover:shadow-xl
+                  hover:shadow-sm
 
                   focus-visible:outline-none
                   focus-visible:ring-2

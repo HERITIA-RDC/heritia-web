@@ -9,22 +9,15 @@ import sayImage from "@/assets/images/say.jpg";
 import womenImage from "@/assets/images/womenC.jpg";
 import biodiversityImage from "@/assets/images/bio2.jpg";
 import cultureImage from "@/assets/images/culture.jpg";
+import heritiaLogo from "@/assets/images/logo-Herita2.png";
 
 interface AuthLayoutProps {
   children: ReactNode;
   className?: string;
   contentClassName?: string;
-  maxWidth?: "sm" | "md" | "lg" | "xl";
   showBackground?: boolean;
   [key: string]: unknown;
 }
-
-const maxWidthClasses = {
-  sm: "max-w-sm",
-  md: "max-w-md",
-  lg: "max-w-lg",
-  xl: "max-w-xl",
-};
 
 type AuthPage = keyof typeof AUTH_CONTENT;
 
@@ -71,7 +64,6 @@ export function AuthLayout({
   children,
   className,
   contentClassName,
-  maxWidth = "md",
   showBackground = true,
 }: AuthLayoutProps) {
   const location = useLocation();
@@ -92,13 +84,8 @@ export function AuthLayout({
           items-center
           justify-center
           overflow-x-hidden
-          px-4
-          py-8
-
-          sm:px-6
-          sm:py-10
-
-          lg:px-8
+          p-5
+          lg:p-7
         `,
         showBackground && "bg-[#F8FAF8]",
         className,
@@ -115,13 +102,13 @@ export function AuthLayout({
             className="
               pointer-events-none
               absolute
-              -left-32
-              -top-32
+              -left-20
+              -top-20
               h-72
               w-72
               rounded-full
-              bg-emerald-100/50
-              blur-3xl
+              bg-emerald-100/30
+              blur-[100px]
             "
           />
 
@@ -129,14 +116,14 @@ export function AuthLayout({
             aria-hidden="true"
             className="
               pointer-events-none
-              -bottom-40
-              -right-32
+              -bottom-20
+              -right-20
               absolute
               h-80
               w-80
               rounded-full
-              bg-emerald-50
-              blur-3xl
+              bg-emerald-50/50
+              blur-[100px]
             "
           />
         </>
@@ -146,35 +133,42 @@ export function AuthLayout({
           CONTENT
       ================================================= */}
 
-      <div className="relative z-10 grid w-full max-w-7xl overflow-hidden rounded-3xl bg-white shadow-xl lg:min-h-[min(760px,calc(100vh-4rem))] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <aside className="relative hidden min-h-[600px] overflow-hidden bg-emerald-950 text-white lg:flex lg:flex-col lg:justify-end">
+      <div
+        className={cn(
+          "relative z-10 flex w-full max-w-6xl flex-col overflow-hidden rounded-[1.5rem] border border-slate-200/60 bg-white shadow-sm lg:flex-row",
+          page === "login" &&
+            "lg:h-[min(720px,calc(100vh-3.5rem))] lg:min-h-[600px]",
+        )}
+      >
+        <aside className="relative hidden min-h-[500px] w-full overflow-hidden bg-emerald-950 text-white lg:flex lg:w-[48%] lg:flex-col lg:justify-end">
           <img
             src={image.src}
             alt={image.alt}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] hover:scale-105 motion-reduce:transition-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/45 to-transparent" />
-          <div className="relative p-10 xl:p-14">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
-              HERITIA RDC
-            </p>
-            <h2 className="max-w-lg text-4xl font-bold leading-tight tracking-tight xl:text-5xl">
+          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/40 to-transparent" />
+          <div className="relative p-10 xl:p-12">
+            <div className="mb-4 flex items-center gap-2">
+              <img
+                src={heritiaLogo}
+                alt=""
+                className="h-6 w-6 rounded-md object-contain brightness-0 invert"
+              />
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-200/80">
+                HERITIA RDC
+              </p>
+            </div>
+            <h2 className="max-w-lg text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
               {scene.title}
             </h2>
-            <p className="mt-5 max-w-md text-base leading-7 text-emerald-50">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-emerald-50/80">
               {scene.subtitle}
             </p>
           </div>
         </aside>
         <div
           className={cn(
-            `
-            relative
-            z-10
-            w-full
-          `,
-            maxWidthClasses[maxWidth],
-            "mx-auto min-w-0 lg:max-w-[560px] lg:overflow-y-auto",
+            "relative z-10 flex min-w-0 flex-1 flex-col bg-white",
             contentClassName,
           )}
         >

@@ -13,7 +13,6 @@ import { UnavailablePage } from "@/pages/Unavailable/UnavailablePage";
 import { ContextualDashboard } from "../components/ContextualDashboard";
 import { ExplorerNavigation } from "../components/ExplorerNavigation";
 import { useExplorerContext } from "../context/ExplorerContext";
-import { topicById } from "../data/explorer-catalog";
 import { explorerCriticalImages } from "../data/explorer-critical-images";
 import { useExplorerTopics } from "../hooks/useExplorerTopics";
 import { CultureSection } from "../modules/culture/CultureSection";
@@ -140,7 +139,7 @@ export function ExplorerDashboard() {
   const { topicSlug } = useParams();
   const navigate = useNavigate();
   const { setActive } = useExplorerContext();
-  const resource = useExplorerTopics();
+  const { resource, reload } = useExplorerTopics();
   const selected = topicSlug ? explorerService.findTopic(topicSlug) : undefined;
   const media = useCriticalImages(explorerCriticalImages(selected?.id));
 
@@ -162,7 +161,7 @@ export function ExplorerDashboard() {
   }, [selected, setActive]);
 
   const select = (id: string) => {
-    const topic = topicById.get(id);
+    const topic = explorerService.findTopicById(id);
     if (topic) navigate(`/explorer/${topic.slug}`);
   };
 
@@ -199,7 +198,7 @@ export function ExplorerDashboard() {
           <p>{resource.message}</p>
           <button
             type="button"
-            onClick={() => window.location.reload()}
+            onClick={reload}
             className="mt-4 font-semibold text-emerald-800 underline"
           >
             Réessayer

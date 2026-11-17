@@ -3,7 +3,6 @@ import {
   ArrowRight,
   LockKeyhole,
   Mail,
-  UserRoundKey,
 } from "lucide-react";
 
 import { Button } from "@/shared/components/ui/Button/Button";
@@ -13,7 +12,7 @@ import { Input } from "@/shared/components/ui/Input/Input";
 import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/shared/auth";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
 
@@ -57,12 +56,15 @@ export function LoginPage({
   isLoading = false,
 }: LoginPageProps) {
   const navigate = useNavigate();
+  const location = useLocation();
   const auth = useAuth();
   const toast = useToast();
   const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const busy = isLoading || submitting;
 
   const onCreateAccount = () => {
-    navigate("/register");
+    navigate("/auth/register");
   };
   /* =========================================================
      LOCAL FORM STATE
@@ -102,13 +104,25 @@ export function LoginPage({
     event.preventDefault();
 
     if (onSubmit) { onSubmit(); return; }
+    if (busy) return;
     setSubmitError("");
+    setSubmitting(true);
     try {
       const step = await auth.login(currentEmail, currentPassword);
       toast.success("Connexion réussie");
-      navigate(step === "done" ? "/" : `/auth/${step}`);
+      const requestedPath = (location.state as { from?: unknown } | null)?.from;
+      const returnTo = typeof requestedPath === "string"
+        && requestedPath.startsWith("/")
+        && !requestedPath.startsWith("//")
+        ? requestedPath
+        : "/";
+      navigate(step === "done" ? returnTo : `/auth/${step}`, {
+        replace: true,
+      });
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Connexion impossible.");
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -126,7 +140,7 @@ export function LoginPage({
             HEADER
         ====================================================== */}
 
-        <AuthHeader />
+        <AuthHeader step={1} totalSteps={3} />
 
         {/* =====================================================
             MAIN
@@ -138,14 +152,11 @@ export function LoginPage({
             flex-1
             items-center
             justify-center
-            px-4
-            py-8
+            px-8
+            pb-8
+            pt-2
 
-            sm:px-6
-            sm:py-12
-
-            lg:px-8
-            lg:py-12
+            lg:px-14
           "
         >
 
@@ -156,17 +167,7 @@ export function LoginPage({
           <div
             className="
               w-full
-              max-w-md
-
-              sm:rounded-2xl
-              sm:border
-              sm:border-slate-200/80
-              sm:bg-white
-              sm:p-8
-              sm:shadow-[0_12px_40px_rgba(15,23,42,0.06)]
-
-              lg:max-w-lg
-              lg:p-9
+              max-w-[380px]
             "
           >
 
@@ -174,33 +175,7 @@ export function LoginPage({
                 INTRO
             ================================================= */}
 
-            <div className="text-center">
-
-              {/* =================================================
-                  LOGIN ICON
-              ================================================= */}
-
-              <div
-                className="
-                  mx-auto
-                  flex
-                  h-11
-                  w-11
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  border
-                  border-emerald-200/60
-                  bg-emerald-50/70
-                  text-emerald-700
-                  shadow-sm
-                "
-              >
-                <UserRoundKey
-                  className="h-5 w-5"
-                  strokeWidth={1.8}
-                />
-              </div>
+            <div className="mb-6">
 
               {/* =================================================
                   TITLE
@@ -208,13 +183,11 @@ export function LoginPage({
 
               <h1
                 className="
-                  mt-5
                   text-2xl
                   font-bold
                   tracking-tight
                   text-slate-950
 
-                  sm:text-3xl
                 "
               >
                 Connexion
@@ -226,13 +199,13 @@ export function LoginPage({
 
               <p
                 className="
-                  mt-1.5
+                  mt-1
                   text-sm
                   leading-6
                   text-slate-500
                 "
               >
-                Bon retour parmi nous !
+                Ravis de vous revoir parmi nous.
               </p>
 
             </div>
@@ -244,8 +217,7 @@ export function LoginPage({
             <form
               onSubmit={handleSubmit}
               className="
-                mt-7
-                space-y-5
+                space-y-4
               "
             >
               {submitError && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{submitError}</p>}
@@ -258,7 +230,7 @@ export function LoginPage({
                 label="Adresse e-mail"
                 type="email"
                 value={currentEmail}
-                placeholder="Entrez votre adresse e-mail"
+                placeholder="nom@exemple.com"
                 onChange={(event) =>
                   handleEmailChange(
                     event.target.value,
@@ -268,6 +240,8 @@ export function LoginPage({
                 leftIcon={
                   <Mail className="h-4 w-4" />
                 }
+                size="sm"
+                className="rounded-lg border-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-600/5"
               />
 
               {/* =================================================
@@ -278,7 +252,7 @@ export function LoginPage({
                 label="Mot de passe"
                 type="password"
                 value={currentPassword}
-                placeholder="Entrez votre mot de passe"
+                placeholder="••••••••"
                 onChange={(event) =>
                   handlePasswordChange(
                     event.target.value,
@@ -289,6 +263,8 @@ export function LoginPage({
                   <LockKeyhole className="h-4 w-4" />
                 }
                 showPasswordToggle
+                size="sm"
+                className="rounded-lg border-slate-200 focus-visible:ring-2 focus-visible:ring-emerald-600/5"
               />
 
               {/* =================================================
@@ -314,9 +290,10 @@ export function LoginPage({
                   label={
                     <span
                       className="
-                        text-xs
+                        text-[12px]
+                        font-medium
                         leading-5
-                        text-slate-600
+                        text-slate-500
                       "
                     >
                       Se souvenir de moi
@@ -334,8 +311,8 @@ export function LoginPage({
                   onClick={onForgotPassword ?? (() => toast.info("Bientôt disponible", "La récupération du mot de passe sera disponible avec le backend."))}
                   className="
                     shrink-0
-                    text-[11px]
-                    font-medium
+                    text-[12px]
+                    font-semibold
                     text-emerald-700
                     transition-colors
 
@@ -351,7 +328,7 @@ export function LoginPage({
                     sm:text-xs
                   "
                 >
-                  Mot de passe oublié ?
+                  Oublié ?
                 </button>
 
               </div>
@@ -362,14 +339,15 @@ export function LoginPage({
 
               <Button
                 type="submit"
-                disabled={isLoading}
-                className="w-full"
+                disabled={busy}
+                loading={busy}
+                className="h-11 w-full rounded-lg bg-emerald-700 text-sm font-semibold shadow-sm hover:bg-emerald-800 active:scale-[0.98]"
               >
-                {isLoading
+                {busy
                   ? "Connexion..."
                   : "Se connecter"}
 
-                {!isLoading && (
+                {!busy && (
                   <ArrowRight className="h-4 w-4" />
                 )}
               </Button>
@@ -382,27 +360,30 @@ export function LoginPage({
 
             <div
               className="
-                my-6
+                mb-6
+                mt-6
                 flex
                 items-center
                 gap-3
               "
             >
 
-              <div className="h-px flex-1 bg-slate-200" />
+              <div className="h-px flex-1 bg-slate-100" />
 
               <span
                 className="
                   shrink-0
                   text-[11px]
-                  font-medium
-                  text-slate-400
+                  font-bold
+                  uppercase
+                  tracking-widest
+                  text-slate-300
                 "
               >
-                ou continuer avec
+                ou
               </span>
 
-              <div className="h-px flex-1 bg-slate-200" />
+              <div className="h-px flex-1 bg-slate-100" />
 
             </div>
 
@@ -412,10 +393,10 @@ export function LoginPage({
 
             <div
               className="
-                flex
+                grid
                 w-full
-                flex-col
-                gap-2.5
+                grid-cols-2
+                gap-3
               "
             >
 
@@ -429,7 +410,6 @@ export function LoginPage({
                 className="
                   inline-flex
                   h-10
-                  w-full
                   items-center
                   justify-center
                   gap-2.5
@@ -437,17 +417,13 @@ export function LoginPage({
                   border
                   border-slate-200
                   bg-white
-                  px-4
+                  px-3
                   text-sm
                   font-medium
                   text-slate-700
-                  transition-all
-                  duration-200
+                  transition-colors
 
-                  hover:-translate-y-0.5
-                  hover:border-slate-300
                   hover:bg-slate-50
-                  hover:shadow
 
                   focus-visible:outline-none
                   focus-visible:ring-2
@@ -458,7 +434,7 @@ export function LoginPage({
                 <GoogleIcon />
 
                 <span>
-                  Continuer avec Google
+                  Google
                 </span>
               </button>
 
@@ -472,7 +448,6 @@ export function LoginPage({
                 className="
                   inline-flex
                   h-10
-                  w-full
                   items-center
                   justify-center
                   gap-2.5
@@ -480,17 +455,13 @@ export function LoginPage({
                   border
                   border-slate-200
                   bg-white
-                  px-4
+                  px-3
                   text-sm
                   font-medium
                   text-slate-700
-                  transition-all
-                  duration-200
+                  transition-colors
 
-                  hover:-translate-y-0.5
-                  hover:border-slate-300
                   hover:bg-slate-50
-                  hover:shadow
 
                   focus-visible:outline-none
                   focus-visible:ring-2
@@ -501,7 +472,7 @@ export function LoginPage({
                 <AppleIcon />
 
                 <span>
-                  Continuer avec Apple
+                  Apple
                 </span>
               </button>
 
@@ -513,13 +484,13 @@ export function LoginPage({
 
             <p
               className="
-                mt-7
+                mt-8
                 text-center
                 text-sm
                 text-slate-500
               "
             >
-              Pas encore de compte ?{" "}
+              Pas encore membre ?{" "}
 
               <button
                 type="button"
@@ -550,9 +521,9 @@ export function LoginPage({
             <div
               className="
                 mx-auto
-                mt-6
+                mt-8
                 flex
-                max-w-sm
+                max-w-md
                 items-center
                 justify-center
                 gap-2
@@ -571,9 +542,8 @@ export function LoginPage({
               />
 
               <span>
-                Vos informations sont protégées et
-                utilisées uniquement pour votre
-                expérience HERITIA.
+                Vos informations sont protégées et utilisées uniquement pour
+                votre expérience HERITIA.
               </span>
             </div>
 

@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { FragmentFrame } from "@/shared/components/progression";
-import { journeyBadges, journeyExpeditions } from "../data/journey-catalog";
 import { useJourney, type ExpeditionStatus } from "../contexts/JourneyContext";
-import { DemoNote, PageHeading } from "../components/UserParts";
+import { PageHeading } from "../components/UserParts";
+import { EmptyState, Loader } from "@/shared/components/feedback";
+import { useExpeditions } from "@/features/expeditions/hooks/useExpeditions";
 
 const statusText: Record<ExpeditionStatus, string> = {
   locked: "Verrouillée",
@@ -14,19 +15,35 @@ const statusText: Record<ExpeditionStatus, string> = {
 
 export function ExpeditionsPage() {
   const journey = useJourney();
+  const { resource, reload } = useExpeditions();
+  const journeyExpeditions = journey.expeditions;
+  const journeyBadges = journey.badges;
   const reducedMotion = useReducedMotion();
+  if (resource.status === "loading") {
+    return <Loader label="Chargement des expéditions" />;
+  }
+  if (resource.status === "error") {
+    return (
+      <EmptyState
+        title="Les expéditions sont indisponibles"
+        description={resource.message}
+        action={{ label: "Réessayer", onClick: reload }}
+      />
+    );
+  }
   return (
     <div className="space-y-6">
       <PageHeading
         eyebrow="Parcours d'exploration"
         title="Mes expéditions"
-        description="Avancez d'une trace à l'autre pour relier mémoire, cultures et patrimoine. Les étapes interactives ci-dessous servent à éprouver le futur système."
+        description="Avancez d'une trace à l'autre pour relier mémoire, cultures et patrimoine."
       />
-      <DemoNote>
-        Expéditions de démonstration. Les prérequis, les étapes et les liens
-        vers les badges ne sont pas des règles officielles HERITIA. Chaque
-        action est conservée localement pour ce compte.
-      </DemoNote>
+      {journeyExpeditions.length === 0 && (
+        <EmptyState
+          title="Aucune expédition publiée"
+          description="Les parcours validés apparaîtront ici après leur publication par HERITIA."
+        />
+      )}
       <div className="grid gap-6 xl:grid-cols-2">
         {journeyExpeditions.map((expedition, index) => {
           const status = journey.expeditionStatus(expedition);
@@ -109,7 +126,7 @@ export function ExpeditionsPage() {
                     </div>
                     {status === "locked" && (
                       <p className="mt-5 rounded-xl bg-slate-100 p-3 text-sm text-slate-700">
-                        Prototype : terminer « {prerequisite?.title} » pour
+                        Terminez « {prerequisite?.title} » pour
                         ouvrir ce parcours.
                       </p>
                     )}
@@ -155,7 +172,7 @@ export function ExpeditionsPage() {
                                   }
                                   className="mt-3 rounded-full border border-emerald-700 px-4 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-50"
                                 >
-                                  Valider cette étape de démonstration
+                                  Valider cette étape
                                 </button>
                               )}
                             </div>
@@ -165,8 +182,7 @@ export function ExpeditionsPage() {
                     )}
                     {status === "completed" && (
                       <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-950">
-                        Parcours terminé dans la démonstration. Distinction
-                        révélée : {badge?.name}.
+                        Parcours terminé. Distinction révélée : {badge?.name}.
                       </p>
                     )}
                     <div className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-500">

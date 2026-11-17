@@ -12,7 +12,7 @@ export function FeaturedArticle({ article }: { article: ArticleSummary }) {
   const readingTime = formatReadingTime(article.readingTimeMinutes);
 
   return (
-    <article className="grid overflow-hidden rounded-[1.75rem] border border-emerald-900/10 bg-emerald-950 text-white shadow-[0_24px_70px_rgba(6,78,59,0.18)] lg:grid-cols-[1.08fr_0.92fr]">
+    <article className="grid overflow-hidden rounded-[1.75rem] border border-emerald-900/10 bg-emerald-950 text-white lg:grid-cols-[1.08fr_0.92fr]">
       <div className="relative min-h-72 overflow-hidden bg-emerald-900 sm:min-h-96 lg:min-h-125">
         {article.coverImage && (
           <SafeImage

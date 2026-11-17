@@ -7,14 +7,17 @@
 
 :root {
   --heritia-navbar-height: calc(5rem + 1px);
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: oklch(0.922 0 0);
+  --heritia-ink: #173b32;
+  --heritia-green: #047857;
+  --heritia-surface: #f8faf8;
+  --text: #475b55;
+  --text-h: var(--heritia-ink);
+  --bg: var(--heritia-surface);
+  --border: #dce7df;
   --code-bg: #f4f3ec;
-  --accent: oklch(0.97 0 0);
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
+  --accent: #e9f5ee;
+  --accent-bg: #e9f5ee;
+  --accent-border: #b7ddc8;
   --social-bg: rgba(244, 243, 236, 0.5);
   --heritia-memory-accent: #8f3d32;
   --heritia-memory-ink: #71352d;
@@ -24,16 +27,15 @@
   --heritia-museum-ink: #2f414d;
   --heritia-museum-line: #b9c5cc;
   --heritia-museum-wash: #eef2f4;
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --shadow: 0 1px 2px rgb(23 59 50 / 0.05);
 
-  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
-  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --sans: "Geist Variable", system-ui, sans-serif;
+  --heading: "Geist Variable", system-ui, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  font: 16px/1.55 var(--sans);
+  letter-spacing: 0;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -45,65 +47,68 @@
     font-size: 16px;
   }
 
-  --background: oklch(1 0 0);
+  --background: #f8faf8;
 
-  --foreground: oklch(0.145 0 0);
+  --foreground: #173b32;
 
   --card: oklch(1 0 0);
 
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #173b32;
 
   --popover: oklch(1 0 0);
 
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: #173b32;
 
-  --primary: oklch(0.205 0 0);
+  --primary: #047857;
 
   --primary-foreground: oklch(0.985 0 0);
 
-  --secondary: oklch(0.97 0 0);
+  --secondary: #e9f5ee;
 
-  --secondary-foreground: oklch(0.205 0 0);
+  --secondary-foreground: #065f46;
 
-  --muted: oklch(0.97 0 0);
+  --muted: #f1f5f2;
 
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #516b60;
 
-  --accent-foreground: oklch(0.205 0 0);
+  --accent-foreground: #065f46;
 
   --destructive: oklch(0.577 0.245 27.325);
+  --success: #047857;
+  --warning: #b45309;
+  --info: #245c9a;
 
-  --input: oklch(0.922 0 0);
+  --input: #bed3c5;
 
-  --ring: oklch(0.708 0 0);
+  --ring: #047857;
 
-  --chart-1: oklch(0.87 0 0);
+  --chart-1: #047857;
 
-  --chart-2: oklch(0.556 0 0);
+  --chart-2: #34a882;
 
-  --chart-3: oklch(0.439 0 0);
+  --chart-3: #245c9a;
 
-  --chart-4: oklch(0.371 0 0);
+  --chart-4: #b45309;
 
-  --chart-5: oklch(0.269 0 0);
+  --chart-5: #173b32;
 
-  --radius: 0.625rem;
+  --radius: 0.875rem;
 
   --sidebar: oklch(0.985 0 0);
 
-  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-foreground: #173b32;
 
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary: #047857;
 
-  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-primary-foreground: #ffffff;
 
-  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent: #e9f5ee;
 
-  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-accent-foreground: #065f46;
 
-  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-border: #dce7df;
 
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-ring: #047857;
 }
 
 html,
@@ -117,24 +122,22 @@ body {
   margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #d8efe1;
+  color: var(--heritia-ink);
 }
 
 @theme inline {
@@ -157,6 +160,9 @@ body {
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -258,6 +264,7 @@ body {
     transform: scaleX(0);
   }
 }
+
 /* Descriptions des entrées Chronologie, limitées à deux lignes sur laptop. */
 .chronology-menu-description {
   display: block;

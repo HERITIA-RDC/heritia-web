@@ -48,25 +48,27 @@ export function UserMenu({
 
               bg-white
 
-              shadow-sm
-
               transition-all
               duration-200
 
               hover:border-slate-300
               hover:bg-slate-50
-              hover:shadow-md
 
               focus-visible:outline-none
               focus-visible:ring-2
-              focus-visible:ring-emerald-500
+              focus-visible:ring-emerald-600
             `,
             compact
               ? `
-                h-10
-                w-10
+                h-11
+                w-11
                 justify-center
+                border-transparent
+                bg-emerald-800
                 px-0
+                text-white
+                hover:border-transparent
+                hover:bg-emerald-900
               `
               : `
                 h-11
@@ -77,21 +79,10 @@ export function UserMenu({
           )}
         >
           <div
-            className="
-              flex
-              h-8
-              w-8
-              shrink-0
-
-              items-center
-              justify-center
-
-              overflow-hidden
-
-              rounded-full
-
-              bg-emerald-100
-            "
+            className={cn(
+              "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full",
+              compact ? "bg-transparent" : "bg-emerald-100",
+            )}
           >
             {avatar ? (
               <img
@@ -105,11 +96,10 @@ export function UserMenu({
               />
             ) : (
               <User
-                className="
-                  h-5
-                  w-5
-                  text-emerald-700
-                "
+                className={cn(
+                  "h-5 w-5",
+                  compact ? "text-white" : "text-emerald-700",
+                )}
               />
             )}
           </div>

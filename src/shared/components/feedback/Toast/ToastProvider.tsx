@@ -1,18 +1,6 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { cn } from "@/shared/utils/cn";
-
-import {
-  Toast,
-} from "./Toast";
-
+import { Toast, type ToastVariant } from "./Toast";
 import {
   ToastContext,
   type ToastItem,
@@ -21,92 +9,97 @@ import {
 
 interface ToastProviderProps {
   children: React.ReactNode;
-
   maxToasts?: number;
 }
 
-const DEFAULT_DURATION = 5000;
+const EXIT_DURATION = 240;
+const DEFAULT_DURATION: Record<ToastVariant, number> = {
+  success: 4500,
+  info: 4500,
+  warning: 5500,
+  error: 6000,
+};
 
 export function ToastProvider({
   children,
-  maxToasts = 4,
+  maxToasts = 3,
 }: ToastProviderProps) {
-  const [toasts, setToasts] = useState<ToastItem[]>(
-    [],
-  );
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [closingIds, setClosingIds] = useState<Set<string>>(() => new Set());
+  const timers = useRef(new Map<string, number>());
+  const exitTimers = useRef(new Map<string, number>());
+  const activeToasts = useRef<ToastItem[]>([]);
+  const closingIdsRef = useRef(new Set<string>());
 
-  const timers = useRef(
-    new Map<string, number>(),
-  );
-
-  /*
-   * ---------------------------------------------------------
-   * DISMISS
-   * ---------------------------------------------------------
-   */
-
-  const dismiss = useCallback((id: string) => {
-    const timer = timers.current.get(id);
-
-    if (timer) {
-      window.clearTimeout(timer);
-      timers.current.delete(id);
-    }
-
-    setToasts((current) =>
-      current.filter((toast) => toast.id !== id),
-    );
+  const remove = useCallback((id: string) => {
+    activeToasts.current = activeToasts.current.filter((item) => item.id !== id);
+    closingIdsRef.current.delete(id);
+    setClosingIds(new Set(closingIdsRef.current));
+    setToasts(activeToasts.current);
+    exitTimers.current.delete(id);
   }, []);
 
-  /*
-   * ---------------------------------------------------------
-   * CREATE TOAST
-   * ---------------------------------------------------------
-   */
+  const dismiss = useCallback(
+    (id: string) => {
+      const timer = timers.current.get(id);
+      if (timer !== undefined) window.clearTimeout(timer);
+      timers.current.delete(id);
+
+      if (
+        closingIdsRef.current.has(id) ||
+        !activeToasts.current.some((item) => item.id === id)
+      ) {
+        return;
+      }
+
+      closingIdsRef.current.add(id);
+      setClosingIds(new Set(closingIdsRef.current));
+
+      const exitTimer = window.setTimeout(() => remove(id), EXIT_DURATION);
+      exitTimers.current.set(id, exitTimer);
+    },
+    [remove],
+  );
 
   const toast = useCallback(
     (options: ToastOptions): string => {
-      const id = `toast-${Date.now()}-${Math.random()
-        .toString(36)
-        .slice(2, 8)}`;
+      const variant = options.variant ?? "info";
+      const existing = activeToasts.current.find(
+        (item) =>
+          !closingIdsRef.current.has(item.id) &&
+          item.variant === variant &&
+          item.title === options.title &&
+          item.description === options.description,
+      );
+      if (existing) return existing.id;
 
-      const duration =
-        options.duration ?? DEFAULT_DURATION;
-
+      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      const duration = options.duration ?? DEFAULT_DURATION[variant];
       const newToast: ToastItem = {
         id,
         title: options.title,
         description: options.description,
         duration,
-        variant: options.variant ?? "info",
+        variant,
       };
 
-      setToasts((current) => {
-        const next = [
-          ...current,
-          newToast,
-        ];
+      const openToasts = activeToasts.current.filter(
+        (item) => !closingIdsRef.current.has(item.id),
+      );
+      const exitingToasts = activeToasts.current.filter((item) =>
+        closingIdsRef.current.has(item.id),
+      );
+      const orderedOpenToasts = [newToast, ...openToasts];
+      const next = [...orderedOpenToasts, ...exitingToasts];
+      activeToasts.current = next;
+      setToasts(next);
 
-        if (next.length <= maxToasts) {
-          return next;
-        }
-
-        return next.slice(
-          next.length - maxToasts,
-        );
-      });
-
-      /*
-       * -----------------------------------------------------
-       * AUTO DISMISS
-       * -----------------------------------------------------
-       */
+      orderedOpenToasts
+        .slice(Math.max(1, maxToasts))
+        .forEach((item) => dismiss(item.id));
 
       if (duration > 0) {
-        const timer = window.setTimeout(() => {
-          dismiss(id);
-        }, duration);
-
+        const timer = window.setTimeout(() => dismiss(id), duration);
         timers.current.set(id, timer);
       }
 
@@ -115,105 +108,45 @@ export function ToastProvider({
     [dismiss, maxToasts],
   );
 
-  /*
-   * ---------------------------------------------------------
-   * SHORTCUTS
-   * ---------------------------------------------------------
-   */
-
   const success = useCallback(
-    (
-      title: string,
-      description?: string,
-    ) => {
-      return toast({
-        title,
-        description,
-        variant: "success",
-      });
-    },
+    (title: string, description?: string) =>
+      toast({ title, description, variant: "success" }),
     [toast],
   );
-
   const info = useCallback(
-    (
-      title: string,
-      description?: string,
-    ) => {
-      return toast({
-        title,
-        description,
-        variant: "info",
-      });
-    },
+    (title: string, description?: string) =>
+      toast({ title, description, variant: "info" }),
     [toast],
   );
-
   const warning = useCallback(
-    (
-      title: string,
-      description?: string,
-    ) => {
-      return toast({
-        title,
-        description,
-        variant: "warning",
-      });
-    },
+    (title: string, description?: string) =>
+      toast({ title, description, variant: "warning" }),
     [toast],
   );
-
   const error = useCallback(
-    (
-      title: string,
-      description?: string,
-    ) => {
-      return toast({
-        title,
-        description,
-        variant: "error",
-      });
-    },
+    (title: string, description?: string) =>
+      toast({ title, description, variant: "error" }),
     [toast],
   );
-
-  /*
-   * ---------------------------------------------------------
-   * CLEAR ALL
-   * ---------------------------------------------------------
-   */
 
   const clearAll = useCallback(() => {
-    timers.current.forEach((timer) => {
-      window.clearTimeout(timer);
-    });
-
+    timers.current.forEach((timer) => window.clearTimeout(timer));
+    exitTimers.current.forEach((timer) => window.clearTimeout(timer));
     timers.current.clear();
-
+    exitTimers.current.clear();
+    closingIdsRef.current.clear();
+    activeToasts.current = [];
+    setClosingIds(new Set());
     setToasts([]);
   }, []);
 
-  /*
-   * ---------------------------------------------------------
-   * CLEANUP
-   * ---------------------------------------------------------
-   */
-
-  useEffect(() => {
-    return () => {
-      timers.current.forEach((timer) => {
-        window.clearTimeout(timer);
-      });
-
-      timers.current.clear();
-    };
-  }, []);
-
-  /*
-   * ---------------------------------------------------------
-   * CONTEXT
-   * ---------------------------------------------------------
-   */
+  useEffect(
+    () => () => {
+      timers.current.forEach((timer) => window.clearTimeout(timer));
+      exitTimers.current.forEach((timer) => window.clearTimeout(timer));
+    },
+    [],
+  );
 
   const value = useMemo(
     () => ({
@@ -226,73 +159,27 @@ export function ToastProvider({
       dismiss,
       clearAll,
     }),
-    [
-      toasts,
-      toast,
-      success,
-      info,
-      warning,
-      error,
-      dismiss,
-      clearAll,
-    ],
+    [toasts, toast, success, info, warning, error, dismiss, clearAll],
   );
 
   return (
     <ToastContext.Provider value={value}>
       {children}
 
-      {/* =====================================================
-          TOAST CONTAINER
-      ====================================================== */}
-
       <div
-        aria-label="Notifications HERITIA"
-        className="
-          pointer-events-none
-
-          fixed
-          inset-x-0
-          bottom-0
-          z-100
-
-          flex
-          flex-col
-          items-center
-          gap-3
-
-          p-4
-
-          sm:left-auto
-          sm:right-0
-          sm:items-end
-
-          sm:p-6
-        "
+        aria-label="Messages temporaires HERITIA"
+        className="pointer-events-none fixed inset-x-4 top-[calc(var(--heritia-navbar-height,0px)+1rem)] z-100 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm"
       >
-        <div
-          className={cn(
-            `
-            flex
-            w-full
-            max-w-sm
-            flex-col
-            gap-3
-            `,
-          )}
-        >
-          {toasts.map((item) => (
+        <div className="flex w-full flex-col gap-2.5">
+          {toasts.map((item, index) => (
             <Toast
               key={item.id}
               variant={item.variant}
               title={item.title}
               description={item.description}
-              duration={item.duration}
-              visible
+              visible={!closingIds.has(item.id)}
+              order={index}
               onClose={() => dismiss(item.id)}
-              className="
-                pointer-events-auto
-              "
             />
           ))}
         </div>

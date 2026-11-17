@@ -35,11 +35,11 @@ export function JoinAdventure() {
   const navigate = useNavigate();
 
   const onCreateAccount = () => {
-    navigate("/register");
+    navigate("/auth/register");
   };
 
   const onLogin = () => {
-    navigate("/login");
+    navigate("/auth/login");
   };
   return (
     <section
@@ -177,14 +177,14 @@ export function JoinAdventure() {
               text-sm
               font-semibold
               text-white
-              shadow-lg
+              shadow-sm
               shadow-black/15
               transition-all
               duration-200
 
               hover:-translate-y-0.5
               hover:bg-emerald-900
-              hover:shadow-xl
+              hover:shadow-sm
             "
           >
             Créer un compte

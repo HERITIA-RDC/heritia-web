@@ -1,1 +1,0 @@
-export { HeritageStats } from "./HeritageStats";

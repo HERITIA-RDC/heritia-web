@@ -183,7 +183,7 @@ export function AccordionItem({
         hover:shadow-md
 
         data-[state=open]:border-emerald-200
-        data-[state=open]:shadow-[0_12px_35px_rgba(16,185,129,0.08)]
+        data-[state=open]:shadow-sm
         `,
         disabled &&
           "pointer-events-none opacity-60",

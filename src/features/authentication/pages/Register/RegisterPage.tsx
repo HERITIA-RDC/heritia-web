@@ -189,13 +189,15 @@ export function RegisterPage({
   const auth = useAuth();
   const toast = useToast();
   const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const busy = isLoading || auth.isLoading || submitting;
   const [profileDraft, setProfileDraft] = useState<ProfileDetailsDraft>();
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileChangeOpen, setProfileChangeOpen] = useState(false);
   const [pendingProfileType, setPendingProfileType] = useState<UserProfileType>();
 
   const onLogin = () => {
-    navigate("/login");
+    navigate("/auth/login");
   };
   /* =========================================================
      LOCAL FORM STATE
@@ -304,6 +306,7 @@ export function RegisterPage({
     event: React.FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
+    if (busy) return;
 
     setSubmitError("");
     const parsedAge = Number(currentAge);
@@ -317,6 +320,7 @@ export function RegisterPage({
       return;
     }
     if (onSubmit) { onSubmit(); return; }
+    setSubmitting(true);
     try {
       await auth.register({
         name: currentName,
@@ -332,6 +336,8 @@ export function RegisterPage({
       navigate("/auth/verify-email");
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Inscription impossible.");
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -347,7 +353,7 @@ export function RegisterPage({
             HEADER
         ====================================================== */}
 
-        <AuthHeader />
+        <AuthHeader step={1} totalSteps={3} />
 
         {/* =====================================================
             MAIN
@@ -1080,14 +1086,15 @@ export function RegisterPage({
 
               <Button
                 type="submit"
-                disabled={isLoading || auth.isLoading}
+                disabled={busy}
+                loading={busy}
                 className="w-full"
               >
-                {isLoading || auth.isLoading
+                {busy
                   ? "Création du compte..."
                   : "Créer mon compte"}
 
-                {!isLoading && (
+                {!busy && (
                   <ArrowRight className="h-4 w-4" />
                 )}
               </Button>

@@ -47,7 +47,7 @@ export function ArticleCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_36px_rgba(15,23,42,0.06)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_18px_45px_rgba(6,78,59,0.12)]",
+        "group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-emerald-200 motion-reduce:transform-none",
         catalog && "lg:flex-row",
         className,
       )}

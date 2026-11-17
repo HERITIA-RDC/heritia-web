@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { periodMedia } from "../data/chronology-media";
+import { chronologyFallbackMedia, periodMedia } from "../data/chronology-media";
 import type { HistoricalPeriod } from "../types/chronology.types";
 
 interface ChronologyTimelineProps {
@@ -51,7 +51,7 @@ export function ChronologyTimeline({
         <ol className="relative min-w-0 border-l-2 border-[var(--chronicle-line)] pl-4 sm:pl-8">
           {periods.map((period, index) => {
             const active = period.id === activeId;
-            const media = periodMedia[period.id];
+            const media = periodMedia[period.id] ?? chronologyFallbackMedia;
             return (
               <li key={period.id} className="relative pb-5 last:pb-0 sm:pb-7">
                 <span

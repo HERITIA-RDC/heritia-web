@@ -425,6 +425,7 @@ export function TimelineItem({
                 h-1.5
                 w-1.5
                 animate-pulse
+                motion-reduce:animate-none
                 rounded-full
                 bg-emerald-500
               "

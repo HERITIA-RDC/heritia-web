@@ -1,5 +1,3 @@
-import { ArrowRight } from "lucide-react";
-
 import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
@@ -18,9 +16,11 @@ export function GetStartedButton({
     <Button
       rounded="pill"
       loading={loading}
-      rightIcon={<ArrowRight size={18} />}
       onClick={onClick}
-      className={cn("shrink-0", className)}
+      className={cn(
+        "h-11 shrink-0 bg-emerald-800 px-4 text-sm font-medium text-white hover:bg-emerald-900",
+        className,
+      )}
     >
       Commencer
     </Button>

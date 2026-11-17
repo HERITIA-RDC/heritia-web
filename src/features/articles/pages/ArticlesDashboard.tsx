@@ -137,9 +137,8 @@ export function ArticlesDashboard() {
                 Perspectives éditoriales
               </h2>
               <p className="mt-4 text-sm leading-7 text-slate-600">
-                Ces aperçus servent à valider la future expérience Articles. Ils
-                sont identifiés comme démonstrations et ne remplacent pas des
-                publications documentées.
+                Parcourez les dernières publications validées et les regards
+                documentés qui enrichissent la mémoire HERITIA.
               </p>
             </div>
             {regularArticles.length > 0 ? (

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { periodMedia } from "../data/chronology-media";
+import { chronologyFallbackMedia, periodMedia } from "../data/chronology-media";
 import { SafeImage } from "@/shared/components/media/SafeImage";
 import type { HistoricalPeriod } from "../types/chronology.types";
 
@@ -18,7 +18,7 @@ export function ChronologyHeroVisual({
   previous,
   next,
 }: ChronologyHeroVisualProps) {
-  const media = periodMedia[period.id];
+  const media = periodMedia[period.id] ?? chronologyFallbackMedia;
   return (
     <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-emerald-950 shadow-sm">
       <div className="relative h-64 overflow-hidden bg-stone-200 sm:h-72 lg:h-80">

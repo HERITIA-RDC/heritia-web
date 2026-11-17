@@ -27,6 +27,10 @@ export function NavigationDropdown({
   const location = useLocation();
 
   const isOpen = openedMegaMenu === item.id;
+  const itemPath = item.href?.replace(/\/+$/, "") || "/";
+  const isActive =
+    location.pathname === itemPath ||
+    (itemPath !== "/" && location.pathname.startsWith(`${itemPath}/`));
 
   const openMenu = useCallback(() => {
     setOpenedMegaMenu(item.id);
@@ -84,26 +88,12 @@ export function NavigationDropdown({
         onClick={openMenu}
         className={cn(
           `
-          group
-          relative
-
-          flex
-          h-20
-          items-center
-          gap-2
-
-          px-2
-
-          text-sm
-          font-semibold
-
-          text-slate-700
-
-          transition-all
-          duration-300
-
-          hover:text-emerald-700
+          group relative flex items-center gap-1.5 rounded-full px-3 py-2
+          text-sm font-medium text-slate-700 transition-colors duration-200
+          hover:bg-slate-50 hover:text-emerald-800 focus-visible:outline-none
+          focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2
           `,
+          (isOpen || isActive) && "bg-emerald-50 text-emerald-800",
           className,
         )}
       >
@@ -111,30 +101,9 @@ export function NavigationDropdown({
 
         <ChevronDown
           className={cn(
-            "h-4 w-4 transition-transform duration-300",
+            "h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:text-emerald-700",
+            (isOpen || isActive) && "text-emerald-700",
             isOpen && "rotate-180",
-          )}
-        />
-
-        <span
-          className={cn(
-            `
-            absolute
-            bottom-0
-            left-4
-            right-4
-
-            h-0.75
-
-            origin-left
-            rounded-full
-
-            bg-emerald-600
-
-            transition-transform
-            duration-300
-            `,
-            isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
           )}
         />
       </button>

@@ -1,0 +1,1 @@
+export { HeritiaStats } from "./HeritiaStats";

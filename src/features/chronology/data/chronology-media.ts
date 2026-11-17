@@ -15,6 +15,12 @@ export interface ChronologyMedia {
   position?: string;
 }
 
+export const chronologyFallbackMedia: ChronologyMedia = {
+  src: today,
+  alt: "Transmission de la mémoire entre plusieurs personnes",
+  position: "center 40%",
+};
+
 // Associations éditoriales de visuels d'évocation. Aucune image ne prouve
 // à elle seule un fait, une date ou l'appartenance à une période historique.
 export const periodMedia: Record<string, ChronologyMedia> = {

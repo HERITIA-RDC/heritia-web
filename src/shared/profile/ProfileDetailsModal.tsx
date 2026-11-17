@@ -54,6 +54,12 @@ interface ProfileDetailsModalProps {
 
 type FieldErrors = Record<string, string>;
 
+const fileStatus = {
+  pending: { label: "En attente de vérification", className: "text-amber-700" },
+  verified: { label: "Vérifié", className: "text-emerald-700" },
+  rejected: { label: "À corriger", className: "text-red-700" },
+} as const;
+
 function formatFileSize(size: number): string {
   if (size < 1024 * 1024) return `${Math.max(1, Math.round(size / 1024))} Ko`;
   return `${(size / (1024 * 1024)).toFixed(1)} Mo`;
@@ -132,8 +138,8 @@ function FileList({
           <FileCheck2 className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium text-slate-800">{file.name}</span>
-            <span className="block text-xs text-slate-500">
-              {formatFileSize(file.size)} · Ajouté, en attente de vérification
+            <span className={`block text-xs ${fileStatus[file.status].className}`}>
+              {formatFileSize(file.size)} · {fileStatus[file.status].label}
             </span>
           </span>
           <button
@@ -158,6 +164,9 @@ export function ProfileDetailsModal({
   onConfirm,
 }: ProfileDetailsModalProps) {
   const config = PROFILE_REQUIREMENTS[profileType];
+  const institutionProfile = ["school", "university", "museum"].includes(
+    profileType,
+  );
   const documentInputId = useId();
   const imageInputId = useId();
   const documentInput = useRef<HTMLInputElement>(null);
@@ -298,15 +307,15 @@ export function ProfileDetailsModal({
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-80 bg-slate-950/50 backdrop-blur-[2px] transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <Dialog.Viewport className="fixed inset-0 z-90 flex items-end justify-center overflow-hidden sm:items-center sm:p-6">
-          <Dialog.Popup className="flex max-h-[96dvh] w-full max-w-2xl flex-col rounded-t-[1.75rem] border border-slate-200 bg-white shadow-[0_28px_90px_rgba(15,23,42,.28)] outline-none transition duration-200 data-[ending-style]:translate-y-3 data-[ending-style]:opacity-0 data-[starting-style]:translate-y-3 data-[starting-style]:opacity-0 sm:max-h-[90dvh] sm:rounded-[1.75rem]">
-            <header className="flex shrink-0 items-start gap-4 border-b border-slate-200 px-5 py-5 sm:px-7">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+          <Dialog.Popup className={`flex max-h-[96dvh] w-full flex-col rounded-t-[1.75rem] border border-slate-200 bg-white shadow-[0_28px_90px_rgba(15,23,42,.28)] outline-none transition duration-200 data-[ending-style]:translate-y-3 data-[ending-style]:opacity-0 data-[starting-style]:translate-y-3 data-[starting-style]:opacity-0 sm:max-h-[90dvh] sm:rounded-[1.75rem] ${institutionProfile ? "max-w-5xl" : "max-w-2xl"}`}>
+            <header className="flex shrink-0 items-start gap-3 border-b border-slate-200 px-5 py-4 sm:px-7">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold uppercase tracking-[.16em] text-emerald-800">Complétez votre profil</p>
                 <Dialog.Title className="mt-1 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl">{config.title}</Dialog.Title>
-                <Dialog.Description className="mt-2 text-sm leading-6 text-slate-600">{config.description}</Dialog.Description>
+                <Dialog.Description className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600">{config.description}</Dialog.Description>
               </div>
               <Dialog.Close className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700" aria-label="Fermer">
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -314,8 +323,8 @@ export function ProfileDetailsModal({
             </header>
 
             <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-              <div className="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7">
-                <section aria-labelledby="profile-information-title">
+              <div className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-7 ${institutionProfile ? "grid gap-8 lg:grid-cols-12 lg:gap-x-10" : "space-y-7"}`}>
+                <section aria-labelledby="profile-information-title" className={institutionProfile ? "lg:col-span-7" : undefined}>
                   <h3 id="profile-information-title" className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Informations</h3>
                   <div className="mt-4 grid gap-5 sm:grid-cols-2">
                     {config.fields.map((field) => (
@@ -335,7 +344,7 @@ export function ProfileDetailsModal({
                 </section>
 
                 {config.documents && (
-                  <section aria-labelledby="profile-documents-title">
+                  <section aria-labelledby="profile-documents-title" className={institutionProfile ? "lg:col-span-5 lg:border-l lg:border-slate-100 lg:pl-8" : undefined}>
                     <div className="flex items-start gap-3">
                       <div className="flex-1">
                         <h3 id="profile-documents-title" className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">{config.documents.label}</h3>
@@ -374,7 +383,7 @@ export function ProfileDetailsModal({
                 )}
 
                 {config.externalLinks && (
-                  <section aria-labelledby="profile-links-title">
+                  <section aria-labelledby="profile-links-title" className={institutionProfile ? "lg:col-span-7" : undefined}>
                     <div className="flex items-center justify-between gap-4">
                       <div>
                         <h3 id="profile-links-title" className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Liens associés</h3>
@@ -395,7 +404,7 @@ export function ProfileDetailsModal({
                 )}
 
                 {config.images && (
-                  <section aria-labelledby="profile-images-title">
+                  <section aria-labelledby="profile-images-title" className={institutionProfile ? "lg:col-span-5 lg:border-l lg:border-slate-100 lg:pl-8" : undefined}>
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 id="profile-images-title" className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Images de l’établissement</h3>
@@ -426,7 +435,7 @@ export function ProfileDetailsModal({
                 )}
               </div>
 
-              <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200 bg-white px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
+              <footer className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50/60 px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
                 <Dialog.Close className="inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">Annuler</Dialog.Close>
                 <Button type="submit" rightIcon={<Plus className="hidden" aria-hidden="true" />}>Valider les informations</Button>
               </footer>

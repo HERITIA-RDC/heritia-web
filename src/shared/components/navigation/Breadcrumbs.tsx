@@ -32,6 +32,22 @@ const museumTitles: Record<string, string> = {
   bibliotheque: "Bibliothèque",
 };
 
+const sectionTitles: Record<string, string> = {
+  "a-la-une": "À la une",
+  "culture-societe": "Culture & société",
+  temoignages: "Témoignages",
+  actualites: "Actualités",
+  "lieux-historiques": "Lieux historiques",
+  "patrimoine-naturel": "Patrimoine naturel",
+  defis: "Défis",
+  badges: "Badges",
+};
+
+function readableSegment(segment: string): string {
+  const normalized = segment.replace(/[-_]+/g, " ");
+  return normalized.charAt(0).toLocaleUpperCase("fr") + normalized.slice(1);
+}
+
 function trail(pathname: string): Crumb[] {
   const parts = pathname.split("/").filter(Boolean);
   if (!parts.length) return [];
@@ -59,7 +75,31 @@ function trail(pathname: string): Crumb[] {
     return [
       home,
       { label: "Musée", to: parts[1] ? "/musee" : undefined },
-      ...(parts[1] ? [{ label: museumTitles[parts[1]] ?? parts[1] }] : []),
+      ...(parts[1]
+        ? [{
+            label: museumTitles[parts[1]] ?? readableSegment(parts[1]),
+            ...(parts[2] ? { to: `/musee/${parts[1]}` } : {}),
+          }]
+        : []),
+      ...(parts[2] ? [{ label: readableSegment(parts[2]) }] : []),
+    ];
+  }
+  if (parts[0] === "articles" || parts[0] === "expeditions") {
+    const articles = parts[0] === "articles";
+    const root = articles ? "Articles" : "Expéditions";
+    const detail = parts[1] === "lire" || parts[1] === "parcours";
+    return [
+      home,
+      { label: root, to: parts[1] ? `/${parts[0]}` : undefined },
+      ...(parts[1]
+        ? [{
+            label: detail
+              ? articles ? "Lecture" : "Parcours"
+              : sectionTitles[parts[1]] ?? readableSegment(parts[1]),
+            ...(parts[2] ? { to: `/${parts[0]}` } : {}),
+          }]
+        : []),
+      ...(parts[2] ? [{ label: readableSegment(parts[2]) }] : []),
     ];
   }
   if (parts[0] === "profile") {
@@ -67,7 +107,9 @@ function trail(pathname: string): Crumb[] {
     return [
       home,
       { label: "Mon profil", to: parts[1] ? "/profile" : undefined },
-      ...(parts[1] ? [{ label: destination?.label ?? parts[1] }] : []),
+      ...(parts[1]
+        ? [{ label: destination?.label ?? readableSegment(parts[1]) }]
+        : []),
     ];
   }
   const destination = userDestinations.find((item) => item.href === pathname);

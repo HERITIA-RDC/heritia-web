@@ -8,6 +8,7 @@ import {
 import { expeditionsService } from "../services/expeditions.service";
 import type { ExpeditionsResource } from "../types/expeditions.types";
 import { ExpeditionsContext } from "./expeditions-context";
+import { publicContentErrorMessage } from "@/services/public-content.api";
 
 export function ExpeditionsProvider({ children }: { children: ReactNode }) {
   const [resource, setResource] = useState<ExpeditionsResource>({
@@ -30,12 +31,11 @@ export function ExpeditionsProvider({ children }: { children: ReactNode }) {
               : { status: "empty", data },
           );
       },
-      () => {
+      (error) => {
         if (active)
           setResource({
             status: "error",
-            message:
-              "Les chemins d’exploration sont momentanément indisponibles.",
+            message: publicContentErrorMessage(error, "Les expéditions"),
           });
       },
     );

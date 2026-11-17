@@ -1,11 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { museumService } from "../services/museum.service";
 import type { MuseumResource, MuseumSnapshot } from "../types/museum.types";
+import { publicContentErrorMessage } from "@/services/public-content.api";
 
-export function useMuseum(): MuseumResource<MuseumSnapshot> {
+export function useMuseum(): {
+  resource: MuseumResource<MuseumSnapshot>;
+  reload: () => void;
+} {
   const [resource, setResource] = useState<MuseumResource<MuseumSnapshot>>({
     status: "loading",
   });
+  const [requestKey, setRequestKey] = useState(0);
+  const reload = useCallback(() => {
+    setResource({ status: "loading" });
+    setRequestKey((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -20,17 +29,17 @@ export function useMuseum(): MuseumResource<MuseumSnapshot> {
           isEmpty ? { status: "empty", data } : { status: "ready", data },
         );
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (active)
           setResource({
             status: "error",
-            message: "Le Musée ne peut pas charger ses données pour le moment.",
+            message: publicContentErrorMessage(error, "Le Musée"),
           });
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [requestKey]);
 
-  return resource;
+  return { resource, reload };
 }

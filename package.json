@@ -8,7 +8,7 @@
     "build": "tsc -b && node scripts/vite.mjs build",
     "lint": "eslint .",
     "preview": "node scripts/vite.mjs preview",
-    "test": "node --test --test-concurrency=1 src/tests/guardian.test.mjs src/tests/articles.test.mjs src/tests/expeditions-communities.test.mjs src/tests/profile.test.mjs"
+    "test": "node --test --test-concurrency=1 src/tests/guardian.test.mjs src/tests/articles.test.mjs src/tests/public-content.test.mjs src/tests/expeditions-communities.test.mjs src/tests/profile.test.mjs src/tests/toast.test.mjs src/tests/hero.test.mjs src/tests/home-stats.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

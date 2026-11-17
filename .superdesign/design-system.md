@@ -1,45 +1,85 @@
-# HERITIA — Direction de design du module Articles
+# HERITIA Web — Direction de design 2026
 
 ## Produit et intention
 
-HERITIA est une plateforme de mémoire, culture et apprentissage sur le patrimoine congolais. Articles est sa couche éditoriale : il transforme les connaissances d’Explorer, Chronologie et Musée en récits structurés, puis reconduit le lecteur vers ces modules et le Gardien de la Mémoire.
+HERITIA est une plateforme publique de mémoire, culture et apprentissage consacrée au patrimoine de la République démocratique du Congo. L’expérience doit donner envie d’explorer, tout en restant crédible, accessible et calme. Le design associe la force d’une revue culturelle contemporaine à la clarté fonctionnelle des dashboards HERITIA Admin.
 
-Le module ne doit jamais ressembler à un blog générique. Le sentiment recherché est celui d’une revue culturelle contemporaine, calme et crédible, intégrée au produit HERITIA.
+## Identité obligatoire
 
-## Identité existante — contraintes strictes
+- Utiliser uniquement `Geist Variable`.
+- Conserver le vert HERITIA comme couleur structurante : emerald-950 pour les fonds profonds, emerald-700/800 pour les actions, emerald-50/100 pour les surfaces légères.
+- Utiliser principalement le blanc et les neutres slate. Les accents terre, ambre ou brique restent rares et servent à distinguer un statut ou une mémoire éditoriale.
+- Utiliser le logo réel `src/assets/images/logo-Herita2.png` dans toute position de marque. Aucun monogramme, emoji, pictogramme générique ou logo inventé.
+- Largeur principale `max-w-7xl`, gouttières de 1rem sur mobile, 1.5rem sur tablette et 2rem sur desktop.
+- Rayons de 0.75 à 1.5rem. Bordures fines. Ombres très légères réservées à la séparation ou aux overlays.
+- Cibles tactiles d’au moins 44 px, focus visible, contraste lisible et structure sémantique.
+- Motion de 180 à 650 ms, easing fluide, translations courtes et zoom d’image subtil. Respecter `prefers-reduced-motion`.
 
-- Utiliser uniquement `Geist Variable`, sans nouvelle police éditoriale.
-- Palette dominante : blanc, emerald HERITIA et neutres slate.
-- Ne pas ajouter de couleur de section forte ; laisser les images porter l’atmosphère.
-- Réutiliser les boutons, inputs, cards, rayons et ombres existants.
-- Largeur maximale `max-w-7xl`, gouttières mobile 1rem, tablette 1.5rem, desktop 2rem.
-- Surfaces : radius 1 à 1.5rem, bordures slate très légères, ombres discrètes.
-- Motion sobre : fade/translation légère, zoom image subtil, aucune carte bondissante.
+## Principes repris de HERITIA Admin
 
-## Dashboard Articles
+- Les pages commencent par une hiérarchie claire : contexte, titre, description et action principale.
+- Les statistiques utilisent une grille responsive de cartes sobres, avec libellé, valeur réelle, icône et destination existante.
+- Les zones de travail associent une surface blanche, une bordure slate et un espacement régulier. Elles évitent les ombres décoratives.
+- Les statuts utilisent une couleur fonctionnelle et un libellé explicite.
+- Les formulaires présentent un label court, un champ compact, une aide optionnelle et un message d’erreur proche du champ.
+- Les états vides expliquent ce qui manque et proposent une action uniquement lorsqu’une destination réelle existe.
+- Les Toasts temporaires apparaissent en haut à droite sur desktop et sous la zone sûre sur mobile. Ils peuvent s’empiler et distinguent succès, erreur, avertissement et information.
+- Les notifications persistantes sont présentées dans un panneau séparé du système de Toasts.
 
-1. Hero éditorial aéré avec un seul `h1`, un texte manifeste et un visuel significatif.
-2. Navigation contextuelle sticky : Vue générale, À la une, Histoire, Culture & société, Patrimoine, Dossiers, Témoignages, Actualités du patrimoine. Mobile : scroll horizontal accessible.
-3. Section À la une très présente, alimentée par la même donnée que le Trésor de la semaine sur la Home.
-4. Grille éditoriale contrôlée : une carte majeure, deux cartes compactes adjacentes, puis grille standard. Pas de masonry aléatoire.
-5. Zone de transition “Poursuivre l’exploration” reliant Explorer, Chronologie, Musée et Gardien seulement lorsque les relations existent.
-6. EmptyState et Loader officiels pour tous les états.
+## Hero de l’accueil
 
-## ArticleCard
+- Composition inspirée de la référence fournie : texte compact et centré verticalement dans la colonne gauche, deux rubans d’images dans la colonne droite et fond blanc continu avec la page.
+- Sur desktop, limiter le titre principal à environ 2.25–2.75rem. Sur mobile, viser 1.85–2.25rem. Le paragraphe reste à 0.9–1rem avec une largeur de lecture courte.
+- Utiliser quatorze images réelles du dossier `src/assets/images`, réparties dans deux colonnes aux cartes verticales régulières. Aucun chiffre, avatar ou contenu fictif.
+- Les deux rubans descendent lentement et en boucle continue, comme une ceinture. Les vitesses peuvent différer légèrement pour éviter un mouvement mécanique.
+- Un masque court et des nappes de brume blanches légères aux bords supérieur et inférieur font apparaître puis disparaître les images dans la page. La zone pleinement visible couvre environ 88 % de la hauteur afin que l’effet reste discret.
+- Sur mobile, le texte est centré puis les deux rubans apparaissent sous les actions dans une fenêtre plus courte. Le mouvement respecte `prefers-reduced-motion` et devient statique lorsque cette préférence est active.
+- Le texte existant est conservé : redécouverte de l’histoire et du patrimoine de la RDC, mémoire collective, exploration et transmission.
+- Deux actions réelles : descendre vers l’exploration et ouvrir Explorer.
+- Ajouter des repères sobres issus du contenu réel, par exemple les grands domaines disponibles dans la navigation. Ne pas afficher de nombre de membres ou de statistique fictive.
+- Desktop : grille texte/visuel ou scène plein cadre avec texte intégré, hauteur maîtrisée sous la navbar.
+- Mobile : texte avant image, titres sans débordement, actions empilables et image principale au ratio stable.
 
-Une seule abstraction avec variantes `featured`, `large`, `standard`, `compact`. Ratios stables, `object-fit: cover`, fallback, titres et résumés tronqués visuellement. Lien accessible couvrant la destination sans interactions imbriquées invalides.
+## Authentification
 
-## Lecture
+- Sur desktop, image et formulaire doivent tenir ensemble dans la hauteur visible lorsque le contenu le permet.
+- Le défilement appartient à la page. Éviter les colonnes avec `overflow-y-auto` et les scrolls imbriqués.
+- Les formulaires denses peuvent utiliser deux colonnes pour les champs courts à partir de 768 px.
+- Chaque étape garde la même structure : identité HERITIA, progression, titre, aide, formulaire, feedback et actions.
+- Les pages courtes utilisent un panneau centré et compact. Les inscriptions longues gardent un flux de page naturel.
+- Le modal documentaire devient une feuille responsive : en-tête compact, sections claires, zone de dépôt accessible, fichiers listés avec métadonnées, statut et suppression. Un seul conteneur peut défiler si la hauteur réelle l’exige.
 
-Vraie page éditoriale et non carte agrandie : en-tête, sous-titre, métadonnées, image principale, introduction, corps à largeur de lecture confortable, médias ponctuels, sources, connexions HERITIA, puis contenus liés contextuels. Le Gardien reçoit le contexte de l’article.
+## Dashboard joueur
 
-## Responsive
+- En-tête d’identité compact avec avatar, rôle, accès aux paramètres et Passeport.
+- Première rangée : expéditions commencées, expéditions terminées, étapes découvertes et badges obtenus, calculés depuis `JourneyState`.
+- Afficher la progression du parcours actif, l’activité récente et les contributions communautaires de l’utilisateur lorsqu’elles existent.
+- Les quiz restent en état indisponible tant qu’aucun résultat validé n’est relié au profil.
+- Les favoris n’apparaissent que si la persistance existante permet de les identifier.
+- Les cartes de progression doivent guider vers `/profile/expeditions`, `/profile/badges` ou `/profile/passport`.
 
-- Desktop : asymétrie éditoriale structurée.
-- Tablette : deux colonnes équilibrées.
-- Mobile : une colonne, navigation contextuelle défilable, métadonnées simplifiées.
-- Aucun overflow horizontal de 320 à 1440 px.
+## Dashboard institutionnel
 
-## Contenu et assets
+- Détecter les profils `school`, `university` et `museum`.
+- Présenter l’identité, l’adresse, l’année de création, la description, les liens, les documents et leurs vrais statuts.
+- Calculer les contributions à partir des contributions communautaires du compte actif et regrouper leurs statuts réels.
+- Afficher des états vides pour les indicateurs sans données. Ne jamais inventer publications, événements, expéditions proposées ou tendances.
+- Donner accès aux paramètres du profil et aux contributions existantes, sans introduire des routes administratives.
 
-Les mocks sont explicitement éditoriaux/démonstratifs et ne prétendent pas établir des faits historiques. Les assets Articles existants comprennent une couverture de roman dupliquée, un mémorial “Ne jamais trahir le Congo” et un portrait-citation de Patrice Lumumba. Ne pas répéter la même image dans plusieurs catégories pour remplir l’écran.
+## Feedback
+
+- Toast horizontal compact de largeur maximale 24rem, avec bordure fine, fond très légèrement teinté, coins peu arrondis et texte court. Aucune icône, aucune barre latérale colorée et aucune ombre décorative.
+- Le statut se distingue uniquement par la teinte du fond et de la bordure : vert pâle pour le succès, rouge pâle pour l’erreur, ambre pâle pour l’avertissement et neutre pour l’information.
+- Un petit caractère `×` ferme le Toast à droite. L’entrée combine un fondu et une translation verticale courte depuis le haut sur 280 à 360 ms. Lorsqu’une pile est créée, les boîtes apparaissent du haut vers le bas avec un décalage progressif de 60 à 90 ms. La sortie utilise un fondu et une translation verticale légère. Aucune translation latérale, aucune animation permanente. Respecter `prefers-reduced-motion`.
+- Position desktop : `top: navbar + 1rem`, droite 1.5rem. Position mobile : sous la zone sûre, largeur disponible avec 1rem de marge. Les Toasts s’empilent avec un espacement régulier et le plus récent apparaît en premier.
+- Durée automatique de 4 à 6 secondes selon le niveau. Les erreurs importantes peuvent rester visibles jusqu’à leur fermeture manuelle.
+- Panneau de notifications ancré à la cloche, largeur maximale 24rem, clairement séparé des Toasts temporaires. En absence de données, afficher un état vide compact.
+- Dialogues de confirmation : titre précis, conséquence, annulation puis action principale.
+
+## Responsive et performance
+
+- Aucun débordement horizontal entre 320 et 1440 px.
+- Les sidebars deviennent des navigations horizontales défilables sur petit écran.
+- Les graphiques ne sont utilisés que lorsqu’une série réelle existe. Une barre de progression est préférable pour une seule valeur.
+- Les images utilisent `object-fit: cover`, un cadrage explicite et un fallback accessible.
+- Éviter les animations permanentes, les grands flous et les ombres lourdes.

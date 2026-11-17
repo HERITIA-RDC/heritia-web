@@ -193,7 +193,7 @@ export function SettingsPage() {
                   name={name || user?.name}
                   size="xl"
                   shape="circle"
-                  className="ring-4 ring-white shadow-lg"
+                  className="ring-4 ring-white shadow-sm"
                 />
                 <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-emerald-800 text-white">
                   <Camera className="h-4 w-4" aria-hidden="true" />

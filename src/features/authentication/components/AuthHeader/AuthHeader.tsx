@@ -2,7 +2,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-import heritiaLogo from "@/assets/images/logo-Herita-blanc.ico";
+import heritiaLogo from "@/assets/images/logo-Herita2.png";
 import { cn } from "@/shared/utils/cn";
 
 interface AuthHeaderProps {
@@ -34,7 +34,7 @@ export function AuthHeader({
   return (
     <header
       className={cn(
-        "w-full",
+        "w-full px-8 pb-4 pt-8",
         className,
       )}
     >
@@ -42,45 +42,19 @@ export function AuthHeader({
           TOP ROW
       ================================================= */}
 
-      <div className="flex items-center justify-between lg:pl-2.5 lg:pt-2.5">
+      <div className="flex items-center justify-between">
         {/* Logo */}
 
         {showLogo ? (
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2.5
-            "
-          >
-            <span
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-xl
-                bg-emerald-700
-                text-white
-                shadow-sm
-              "
-            >
+          <div className="inline-flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 p-1">
               <img
-    src={heritiaLogo}
-    alt="HERITIA"
-    className="h-6 w-6 object-contain"
-  />
+                src={heritiaLogo}
+                alt=""
+                className="h-full w-full object-contain brightness-0 invert"
+              />
             </span>
-
-            <span
-              className="
-                text-base
-                font-bold
-                tracking-tight
-                text-slate-950
-              "
-            >
+            <span className="text-sm font-bold uppercase tracking-tight text-slate-900">
               HERITIA
             </span>
           </div>
@@ -88,92 +62,45 @@ export function AuthHeader({
           <div />
         )}
 
-        {/* Back */}
-
-        {showBackButton && (
-          <button
-            type="button"
-            onClick={onBack}
-            className="
-              inline-flex
-              items-center
-              gap-1.5
-              rounded-lg
-              px-2
-              py-1.5
-              text-sm
-              font-medium
-              text-slate-500
-              transition-colors
-              hover:bg-slate-100
-              hover:text-slate-900
-            "
-          >
-            <ArrowLeft className="h-4 w-4" />
-
-            <span>{backLabel}</span>
-          </button>
-        )}
-      </div>
-
-      {/* ================================================
-          PROGRESS
-      ================================================= */}
-
-      {step !== undefined &&
-        totalSteps !== undefined &&
-        totalSteps > 0 && (
-          <div className="mt-6">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">
-                Étape {step} sur {totalSteps}
-              </span>
-
-              <span className="text-xs font-medium text-emerald-700">
-                {Math.round(
-                  (step / totalSteps) * 100,
-                )}
-                %
-              </span>
-            </div>
-
-            <div
-              className="
-                h-1.5
-                w-full
-                overflow-hidden
-                rounded-full
-                bg-slate-100
-              "
-            >
+        <div className="flex items-center gap-3">
+          {step !== undefined &&
+            totalSteps !== undefined &&
+            totalSteps > 0 && (
               <div
-                className="
-                  h-full
-                  rounded-full
-                  bg-emerald-700
-                  transition-all
-                  duration-300
-                "
-                style={{
-                  width: `${Math.min(
-                    100,
-                    Math.max(
-                      0,
-                      (step / totalSteps) * 100,
-                    ),
-                  )}%`,
-                }}
-              />
-            </div>
+                className="hidden items-center gap-2 md:flex"
+                aria-label={`Étape ${step} sur ${totalSteps}`}
+              >
+                {Array.from({ length: totalSteps }, (_, index) => (
+                  <span
+                    key={index}
+                    className={cn(
+                      "h-1 w-8 rounded-full",
+                      index < step ? "bg-emerald-700" : "bg-slate-100",
+                    )}
+                  />
+                ))}
+              </div>
+            )}
+
+          {showBackButton && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{backLabel}</span>
+            </button>
+          )}
           </div>
-        )}
+      </div>
 
       {/* ================================================
           TITLE
       ================================================= */}
 
       {(eyebrow || title || subtitle) && (
-        <div className="mt-8">
+        <div className="mt-6">
           {eyebrow && (
             <p
               className="
