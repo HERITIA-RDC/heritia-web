@@ -115,6 +115,12 @@ export interface PublicWeeklyTreasure {
   sourcePlace: string;
   sourceReference: string;
   linkedArticleSlug?: string | null;
+  linkedResources?: Array<{
+    id: string;
+    kind: "ARTICLE" | "LINK" | "DOCUMENT";
+    title: string;
+    url: string;
+  }>;
   authorId: string;
   authorName: string;
   workspaceName: string;

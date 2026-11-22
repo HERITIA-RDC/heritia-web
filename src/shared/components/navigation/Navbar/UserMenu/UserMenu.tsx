@@ -2,9 +2,9 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 
 import {
   ChevronDown,
-  User,
 } from "lucide-react";
 
+import { Avatar } from "@/shared/components/ui/Avatar";
 import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
@@ -58,8 +58,19 @@ export function UserMenu({
               focus-visible:ring-2
               focus-visible:ring-emerald-600
             `,
-            compact
+            compact && avatar
               ? `
+                h-11
+                w-11
+                justify-center
+                border-0
+                bg-transparent
+                p-0
+                hover:border-transparent
+                hover:bg-slate-50
+              `
+              : compact
+                ? `
                 h-11
                 w-11
                 justify-center
@@ -69,40 +80,27 @@ export function UserMenu({
                 text-white
                 hover:border-transparent
                 hover:bg-emerald-900
-              `
-              : `
+                `
+                : `
                 h-11
                 gap-3
                 px-3
-              `,
+                `,
             className,
           )}
         >
-          <div
+          <Avatar
+            src={avatar}
+            name={name}
+            alt={`Photo de profil de ${name}`}
+            size={compact && avatar ? "md" : "sm"}
+            shape="circle"
+            variant="soft"
             className={cn(
-              "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full",
-              compact ? "bg-transparent" : "bg-emerald-100",
+              "shrink-0",
+              avatar && "border-0 ring-0 shadow-none",
             )}
-          >
-            {avatar ? (
-              <img
-                src={avatar}
-                alt={name}
-                className="
-                  h-full
-                  w-full
-                  object-cover
-                "
-              />
-            ) : (
-              <User
-                className={cn(
-                  "h-5 w-5",
-                  compact ? "text-white" : "text-emerald-700",
-                )}
-              />
-            )}
-          </div>
+          />
 
           {!compact && (
             <div

@@ -18,7 +18,7 @@ import {
   type ArticleSummary,
 } from "@/features/articles";
 import { getPublicHeritiaStats, getPublishedWeeklyTreasures, usesCentralContentApi, type PublicHeritiaStats, type PublicWeeklyTreasure } from "@/services/public-content.api";
-import { WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
+import { formatTreasureDate, WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
 import { useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 
@@ -45,6 +45,7 @@ function toWeeklyTreasure(
 }
 
 function toPublishedWeeklyTreasure(treasure: PublicWeeklyTreasure): WeeklyTreasureData {
+  const sourceDate = formatTreasureDate(treasure.sourceDate);
   return {
     id: treasure.id,
     title: treasure.title,
@@ -52,9 +53,9 @@ function toPublishedWeeklyTreasure(treasure: PublicWeeklyTreasure): WeeklyTreasu
     image: treasure.imageUrl,
     category: { label: "Mémoire" },
     readingTime: `${Math.max(1, Math.ceil(treasure.story.split(/\s+/).length / 220))} min de lecture`,
-    period: treasure.sourceDate,
+    period: sourceDate,
     summary: treasure.description,
-    quickInfo: [treasure.sourcePlace, treasure.sourceDate],
+    quickInfo: [treasure.sourcePlace, sourceDate],
     href: `/articles/lire/${treasure.slug}`,
     featuredLabel: "Trésor de la semaine",
   };

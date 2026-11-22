@@ -9,6 +9,7 @@ const GuardianPanel = lazy(() =>
   })),
 );
 import { MobileNavigation } from "./MobileNavigation";
+import { Guardian } from "./Guardian";
 import {
   NotificationPanel,
   NOTIFICATION_PANEL_ID,
@@ -32,15 +33,21 @@ export function NavbarRight() {
     setGuardianOpen(false);
     setNotificationsOpen(!notificationsOpen);
   };
+  const toggleGuardian = () => {
+    setNotificationsOpen(false);
+    setGuardianOpen(!guardianOpen);
+  };
 
   return (
     <>
       <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
-        <Search compact />
+        <Search compact className="hidden sm:inline-flex" />
+        <Guardian compact onClick={toggleGuardian} />
         {isAuthenticated && (
           <>
             <Notifications
               compact
+              className="hidden sm:inline-flex"
               onClick={toggleNotifications}
               expanded={notificationsOpen}
               controls={NOTIFICATION_PANEL_ID}
@@ -58,6 +65,7 @@ export function NavbarRight() {
 
       <div className="ml-2 hidden shrink-0 items-center gap-2 xl:flex">
         <Search compact />
+        <Guardian compact onClick={toggleGuardian} />
         {isAuthenticated ? (
           <>
             <Notifications

@@ -33,12 +33,12 @@
         "src/shared/components/media/SafeImage.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "db514aeca22e91944d44434f01e156e9e6409c1debff545e385bc2cbe48bd9e9",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "d5c603bf068b97f283f240fd997002ef2a89a16ae758a95d7e2d42ecc5809509",
-        "src/shared/components/navigation/Navbar/Navbar.tsx": "7ca6f00771524204b349d04f3287c4a6bea70fe6b2872094428757c2026d6782",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
         "src/shared/components/navigation/Navbar/config/articles.ts": "8365b6f02f363a33ce8c0397c97516dd2c0b050c97825c369dc01ca99c8cfa28",
-        "src/shared/components/navigation/Footer/Footer.tsx": "17e661e7cc9a1e404371fd9491a8f05a9282fa21540a99da7726a5d12415d523",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
         "src/features/explorer/components/ExplorerNavigation.tsx": "66441ae3623fc8d7872f1327471482abbbb93f5c4c58ca26fa32fa58984f4c0f",
         "src/features/explorer/pages/ExplorerDashboard.tsx": "14a9c4ae209972ecfa60e18cf3778daa2b259db4c4b13cd503c25e5eea01ebad",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
@@ -89,10 +89,15 @@
         "src/shared/components/ui/Button/buttonVariants.ts",
         "src/features/home/components/JoinAdventure/JoinAdventure.tsx",
         "src/features/home/index.ts",
-        "src/features/home/types/home.types.ts"
+        "src/features/home/types/home.types.ts",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/shared/components/ui/Avatar/Avatar.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "0475d48be8440c8f89c616690b39223c676764198bceeea21c71962a68f07782",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "903b1eb9d53c4f1a307cc032bcb49800ca2c443dbbdaa70987903687114c78c4",
         "src/pages/Home/HomePage.tsx": "2cad18816e43bcf7b441d06b77e296971699420c0229ec83f67d46e7c3e37c09",
@@ -103,7 +108,12 @@
         "src/shared/components/ui/Button/buttonVariants.ts": "52981991e852b75d313be7a650b899dfd11b30e5402e80a06dfabf5ed1ae122e",
         "src/features/home/components/JoinAdventure/JoinAdventure.tsx": "a33f5a7372826932af59ef6e55d0018459a6a340e2548ed24a6856a5ed893970",
         "src/features/home/index.ts": "28a414954b9ae0ec7d77473d95ef978d5d5f4b0b13b61bd5cdb37ac2d86c4f21",
-        "src/features/home/types/home.types.ts": "83279882fd45c361e4e423a604dfaabe65c44a16dc4d54498f41ed3065bcac82"
+        "src/features/home/types/home.types.ts": "83279882fd45c361e4e423a604dfaabe65c44a16dc4d54498f41ed3065bcac82",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
+        "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e"
       },
       "components": [
         {
@@ -132,7 +142,7 @@
           "currentVersion": 7
         }
       },
-      "updatedAt": "2026-11-12T19:15:02.6446893Z"
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
     },
     "/auth/login": {
       "targetKind": "existing-ui",
@@ -167,7 +177,7 @@
         "src/features/authentication/pages/Welcome/WelcomePage.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "cee5fea99991ce7d8e2c4f1ddb43cb5ae24f863ff9789414b672b53d78ab18d2",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
         "src/features/authentication/components/AuthLayout/AuthLayout.tsx": "48cfbf1d0b0e33657ddcb4c8a67daf52b807edb57bcf10ff12209ddd9ad8ebfb",
@@ -224,7 +234,7 @@
         "src/shared/components/ui/Button/buttonVariants.ts"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "cee5fea99991ce7d8e2c4f1ddb43cb5ae24f863ff9789414b672b53d78ab18d2",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
         "src/shared/profile/ProfileDetailsModal.tsx": "508d278425bc2d0dfc53eab24ea13b526207ded4e6bf5ae66a6507da407cc6a8",
@@ -281,10 +291,14 @@
         "src/shared/profile/profile.types.ts",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx",
         "src/shared/components/ui/Avatar/Avatar.tsx",
-        "src/features/user/components/dashboard/PlayerDashboard.tsx"
+        "src/features/user/components/dashboard/PlayerDashboard.tsx",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "cee5fea99991ce7d8e2c4f1ddb43cb5ae24f863ff9789414b672b53d78ab18d2",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
         "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
@@ -297,7 +311,11 @@
         "src/shared/profile/profile.types.ts": "45fea82bce8272b9bb9c2654e468216542915aef494819ed3c2203788444278c",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
         "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e",
-        "src/features/user/components/dashboard/PlayerDashboard.tsx": "fb78b0d26fa421fc767fec00b7fbbb892566f6de156bc178a4144cb49805ea58"
+        "src/features/user/components/dashboard/PlayerDashboard.tsx": "fb78b0d26fa421fc767fec00b7fbbb892566f6de156bc178a4144cb49805ea58",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f"
       },
       "components": [
         {
@@ -326,7 +344,7 @@
           "currentVersion": 2
         }
       },
-      "updatedAt": "2026-11-12T19:12:57.9475831Z"
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
     },
     "profile:institution": {
       "targetKind": "new-ui",
@@ -356,10 +374,15 @@
         "src/shared/profile/profile.types.ts",
         "src/shared/profile/profile.config.ts",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx",
-        "src/features/user/components/dashboard/InstitutionDashboard.tsx"
+        "src/features/user/components/dashboard/InstitutionDashboard.tsx",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/shared/components/ui/Avatar/Avatar.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "cee5fea99991ce7d8e2c4f1ddb43cb5ae24f863ff9789414b672b53d78ab18d2",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
         "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
@@ -370,7 +393,12 @@
         "src/shared/profile/profile.types.ts": "45fea82bce8272b9bb9c2654e468216542915aef494819ed3c2203788444278c",
         "src/shared/profile/profile.config.ts": "60a861b35f6981175ef131c25c9d2766bf6321267eb26a1e559f5e22e27570b7",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
-        "src/features/user/components/dashboard/InstitutionDashboard.tsx": "aaadc42ec8adb3bdebfea5f64711f7b0e0e874f360f732af7bd0882c2386319f"
+        "src/features/user/components/dashboard/InstitutionDashboard.tsx": "aaadc42ec8adb3bdebfea5f64711f7b0e0e874f360f732af7bd0882c2386319f",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
+        "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e"
       },
       "components": [
         {
@@ -393,7 +421,7 @@
           "currentVersion": 2
         }
       },
-      "updatedAt": "2026-11-12T19:12:57.9475831Z"
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
     },
     "feedback-system": {
       "targetKind": "new-ui",
@@ -423,13 +451,13 @@
         "src/shared/components/navigation/Navbar/navbar.context.tsx"
       ],
       "fingerprints": {
-        ".superdesign/design-system.md": "ba7f952b79f460c2c272ed3246a92d017e5cc9bd75a64c9703d34a55e0994b06",
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
         ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
         "src/index.css": "81ca6370a8a9a6554e6ab4f66d5481d9567c14c28a954afc7113ac3ba1d14709",
         "src/shared/components/feedback/Toast/Toast.tsx": "1bf0321077eb437b04101dd95e8577cc5ffa7f612c8d43f18732f87dde52aa8f",
         "src/shared/components/feedback/Toast/ToastProvider.tsx": "9e3f429b0a6de37dae2d0668e2e59f0b8c14f427afed53a84f68d1b99a951968",
         "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
-        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "2653e60f30477f734da77adff70999f5c0a5a06dafbd39422396ba15427d22b1",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
         "src/shared/components/navigation/Navbar/Notifications/Notifications.tsx": "74eca75ac3520ce517e34494566cd30015474442c1d75bc88cbe79a43e58cc02",
         "src/shared/components/navigation/Navbar/Notifications/NotificationPanel.tsx": "5eede1b40efb49911806961f1a514bf96b9b017c55d0852a631274163aa0046b",
         "src/shared/components/navigation/Navbar/navbar.context.tsx": "3f62f6bb6d87e03c438a673884bc1a18e5b4991bfb1c1cede112e1b88a16911c"
@@ -449,7 +477,41 @@
           "currentVersion": 5
         }
       },
-      "updatedAt": "2026-11-12T18:44:05.6818248Z"
+      "updatedAt": "2026-11-18T17:29:03.3641698Z"
+    },
+    "home:weekly-treasure": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "abf8e947-907d-465f-889f-5bbc8298b6ea",
+      "activeDraftId": "abf8e947-907d-465f-889f-5bbc8298b6ea",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [],
+      "brandAssets": {},
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/components/WeeklyTreasure/WeeklyTreasure.tsx",
+        "src/features/home/components/Exploration/ExplorationSection.tsx",
+        "src/pages/Home/HomePage.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "caa8c3793ed5427b372b6f62006577993ea65acb3f766a07f0b1e356d9e7da8a",
+        "src/shared/components/WeeklyTreasure/WeeklyTreasure.tsx": "c212dda0d0bb21b59d6f4934d47c30b3f4ef2de1becead9ec2b7b914b4004db2",
+        "src/features/home/components/Exploration/ExplorationSection.tsx": "d56308d4bf4eef641591980f26591d4b87490c42c2de2c6604c370120ac4b7c0",
+        "src/pages/Home/HomePage.tsx": "7c015ee80d209f477b49dfa80ac2f60285294f5f784aa9dc24a6b8819e7d0fed"
+      },
+      "components": [],
+      "drafts": {
+        "abf8e947-907d-465f-889f-5bbc8298b6ea": {
+          "title": "Trésor de la semaine — affiche éditoriale",
+          "visualDirection": "Bandeau éditorial compact sans arrondi ni marge propre, image à 30 %, contenu à 70 %, avec une respiration de 6rem portée par le bloc d’exploration",
+          "currentVersion": 5
+        }
+      },
+      "updatedAt": "2026-11-18T12:49:03.8906802Z"
     }
   }
 }

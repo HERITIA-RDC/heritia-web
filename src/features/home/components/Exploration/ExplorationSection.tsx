@@ -6,10 +6,10 @@ export function ExplorationSection() {
   return (
     <section
       id="exploration"
-      className="relative overflow-hidden border-b border-emerald-950/5 bg-[#f6f8f4] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+      className="relative overflow-hidden border-b border-emerald-950/5 bg-[#f6f8f4] px-4 pb-24 pt-16 sm:px-6 lg:px-8 lg:pb-24 lg:pt-24"
     >
       <div className="pointer-events-none absolute -left-28 top-20 size-56 rounded-full border border-emerald-700/10" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-20 bottom-12 size-44 rounded-full bg-amber-300" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-20 bottom-12 size-44 rounded-full bg-orange-400" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">

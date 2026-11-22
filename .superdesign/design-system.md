@@ -26,6 +26,13 @@ HERITIA est une plateforme publique de mémoire, culture et apprentissage consac
 - Les Toasts temporaires apparaissent en haut à droite sur desktop et sous la zone sûre sur mobile. Ils peuvent s’empiler et distinguent succès, erreur, avertissement et information.
 - Les notifications persistantes sont présentées dans un panneau séparé du système de Toasts.
 
+## Navigation, profil et footer
+
+- La navbar est l’exception à la largeur principale `max-w-7xl` : son contenu utilise toute la largeur de l’écran, avec les gouttières globales de 1rem, 1.5rem et 2rem.
+- Le Gardien de la mémoire reste visible directement dans la navbar à toutes les largeurs, y compris sur mobile. La recherche et les notifications peuvent se masquer sous 640 px afin de préserver cette action, le profil et le menu mobile sans débordement.
+- Le bouton de profil réutilise le composant `Avatar` partagé. Lorsqu’une photo utilisateur existe, elle est affichée dans un cercle sans bordure, sans anneau, sans fond vert et sans ombre.
+- Le footer conserve son vert profond historique (`emerald-950`). Ses panneaux secondaires utilisent `emerald-900/40` et ses séparateurs `emerald-800/70`, afin de garder davantage de profondeur que le Trésor de la semaine.
+
 ## Hero de l’accueil
 
 - Composition inspirée de la référence fournie : texte compact et centré verticalement dans la colonne gauche, deux rubans d’images dans la colonne droite et fond blanc continu avec la page.
@@ -48,6 +55,16 @@ HERITIA est une plateforme publique de mémoire, culture et apprentissage consac
 - Chaque étape garde la même structure : identité HERITIA, progression, titre, aide, formulaire, feedback et actions.
 - Les pages courtes utilisent un panneau centré et compact. Les inscriptions longues gardent un flux de page naturel.
 - Le modal documentaire devient une feuille responsive : en-tête compact, sections claires, zone de dépôt accessible, fichiers listés avec métadonnées, statut et suppression. Un seul conteneur peut défiler si la hauteur réelle l’exige.
+
+## Trésor de la semaine
+
+- Le « Trésor de la semaine » ne porte aucune marge supérieure. La respiration avec « Commencez votre exploration » vient du `padding-bottom` de 6rem appliqué au bloc d’exploration après ses cartes. Le trésor occupe toute la largeur disponible sans rayon extérieur.
+- Sur desktop, la hauteur reste compacte, autour de 340 px : l’image occupe 30 % de la largeur et le contenu éditorial les 70 % restants.
+- Les informations sont réparties en deux zones lisibles : titre, description, métadonnées et actions au centre ; résumé et repères hebdomadaires dans un panneau latéral discret.
+- Le fond utilise un vert HERITIA adouci (`#0f5f4d`) et les accents autrefois jaunes deviennent orange. Les contrastes restent sobres et institutionnels.
+- L’action « Ouvrir le trésor » est compacte, semi-transparente et intégrée au fond. Le favori reste une action secondaire.
+- Les animations se limitent à un léger zoom de l’image et au déplacement court de la flèche, avec respect de `prefers-reduced-motion`.
+- Sur mobile, l’image précède le contenu empilé. Aucun texte ne doit déborder entre 320 et 1440 px.
 
 ## Dashboard joueur
 

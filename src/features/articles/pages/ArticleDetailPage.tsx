@@ -16,6 +16,7 @@ import { useNavbar } from "@/shared/components/navigation/Navbar/use-navbar";
 import { Button } from "@/shared/components/ui/Button";
 
 import { ArticlesNavigation } from "../components/ArticlesNavigation";
+import { ArticleResources } from "../components/ArticleResources";
 import { RelatedExploration } from "../components/RelatedExploration";
 import { useArticle, useArticles } from "../hooks/useArticles";
 import { articleGuardianContext } from "../services/article-guardian-context";
@@ -208,6 +209,8 @@ export function ArticleDetailPage() {
               );
             })}
           </div>
+
+          <ArticleResources resources={article.resources ?? []} />
 
           {article.sources.length > 0 && (
             <section

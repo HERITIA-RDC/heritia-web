@@ -39,7 +39,7 @@ export function Navbar({ className }: NavbarProps) {
         )}
       >
         <div
-          className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8"
+          className="flex h-20 w-full min-w-0 items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8"
         >
           <NavbarLeft />
 

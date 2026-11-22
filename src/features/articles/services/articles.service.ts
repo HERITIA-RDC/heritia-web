@@ -9,7 +9,7 @@ import {
   type PublicResourceRecord,
   type PublicWeeklyTreasure,
 } from "@/services/public-content.api";
-import { currentWeekStart, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
+import { currentWeekStart, formatTreasureDate, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
 import type {
   Article,
   ArticleSearchResult,
@@ -136,11 +136,21 @@ function resourceToArticle(item: PublicResourceRecord): Article {
 }
 
 function treasureToArticle(item: PublicWeeklyTreasure): Article {
+  const sourceDate = formatTreasureDate(item.sourceDate);
+  const resources = [...(item.linkedResources ?? [])];
+  if (item.linkedArticleSlug && !resources.some((resource) => resource.kind === "ARTICLE")) {
+    resources.push({
+      id: `${item.id}-legacy-article`,
+      kind: "ARTICLE",
+      title: "Approfondir cette histoire",
+      url: `/articles/lire/${item.linkedArticleSlug}`,
+    });
+  }
   return {
     id: item.id,
     slug: item.slug,
     title: item.title,
-    subtitle: `${item.sourceDate} · ${item.sourcePlace}`,
+    subtitle: `${sourceDate} · ${item.sourcePlace}`,
     excerpt: item.description,
     category: categoryFor({ category: "Histoire", type: "STORY" }),
     coverImage: { src: item.imageUrl, alt: `Illustration de ${item.title}` },
@@ -160,16 +170,17 @@ function treasureToArticle(item: PublicWeeklyTreasure): Article {
     sources: [{
       id: `${item.id}-source`,
       title: item.sourceReference,
-      reference: `${item.sourceDate} · ${item.sourcePlace}`,
+      reference: `${sourceDate} · ${item.sourcePlace}`,
       ...(/^https?:\/\//.test(item.sourceReference) ? { url: item.sourceReference } : {}),
     }],
-    relations: item.linkedArticleSlug ? [{
-      id: `${item.id}-linked-article`,
+    resources,
+    relations: resources.filter((resource) => resource.kind === "ARTICLE").map((resource) => ({
+      id: `${item.id}-linked-${resource.id}`,
       type: "article",
       label: "Article lié",
-      title: "Approfondir cette histoire",
-      href: `/articles/lire/${item.linkedArticleSlug}`,
-    }] : [],
+      title: resource.title,
+      href: resource.url,
+    })),
   };
 }
 
