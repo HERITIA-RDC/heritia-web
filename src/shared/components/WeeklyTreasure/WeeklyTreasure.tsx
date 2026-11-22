@@ -35,8 +35,8 @@ interface WeeklyTreasureProps {
 }
 
 /**
- * Affiche éditoriale compacte du Trésor de la semaine.
- * Sur grand écran, l'image occupe 30 % et l'ensemble du contenu 70 %.
+ * Affiche éditoriale du Trésor de la semaine.
+ * Design sobre et charismatique aux tons Bleu Fleuve & Ardoise.
  */
 export function WeeklyTreasure({
   treasure,
@@ -51,33 +51,33 @@ export function WeeklyTreasure({
     <section
       aria-labelledby={titleId}
       className={cn(
-        "group relative isolate w-full max-w-none overflow-hidden bg-[#0f5f4d] text-white",
+        "group relative isolate w-full max-w-none overflow-hidden bg-[#0c1f2e] text-white border-y border-slate-800",
         className,
       )}
     >
-      <div className="grid lg:min-h-[340px] lg:grid-cols-[30%_70%]">
-        <div className="relative h-56 overflow-hidden sm:h-72 lg:h-auto lg:min-h-[340px]">
+      <div className="grid lg:min-h-[360px] lg:grid-cols-[32%_68%]">
+        <div className="relative h-60 overflow-hidden sm:h-72 lg:h-auto lg:min-h-[360px]">
           <SafeImage
             src={treasure.image}
             alt=""
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-linear-to-t from-[#0f5f4d]/45 via-transparent to-black/5 lg:bg-linear-to-r lg:from-transparent lg:via-[#0f5f4d]/20 lg:to-[#0f5f4d]"
+            className="absolute inset-0 bg-gradient-to-t from-[#0c1f2e] via-[#0c1f2e]/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#0c1f2e]/40 lg:to-[#0c1f2e]"
           />
         </div>
 
-        <div className="grid min-w-0 gap-7 px-5 py-7 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(240px,0.65fr)] lg:gap-9 lg:px-10 lg:py-8 xl:px-12">
+        <div className="grid min-w-0 gap-7 px-5 py-8 sm:px-8 sm:py-9 lg:grid-cols-[minmax(0,1.4fr)_minmax(250px,0.6fr)] lg:gap-10 lg:px-11 lg:py-10">
           <div className="flex min-w-0 flex-col justify-center">
             <div className="flex items-center justify-between gap-4">
-              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-orange-300">
+              <p className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-950/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300">
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 shrink-0 rounded-full bg-orange-400"
+                  className="h-2 w-2 shrink-0 rounded-full bg-blue-400"
                 />
                 {treasure.featuredLabel ?? "Trésor de la semaine"}
               </p>
@@ -92,8 +92,8 @@ export function WeeklyTreasure({
                 }
                 aria-pressed={isFavorite}
                 className={cn(
-                  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 motion-reduce:transition-none",
-                  isFavorite && "border-orange-300/60 bg-orange-400/15 text-orange-200",
+                  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-800/60 text-slate-300 transition-colors hover:bg-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+                  isFavorite && "border-blue-400/60 bg-blue-950 text-blue-300",
                 )}
               >
                 <Bookmark
@@ -105,20 +105,20 @@ export function WeeklyTreasure({
 
             <h2
               id={titleId}
-              className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl"
             >
               {treasure.title}
             </h2>
 
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-emerald-50/80">
+            <p className="mt-3.5 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
               {treasure.description}
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-white/75">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300">
               <span className="inline-flex items-center gap-2">
                 <BookOpen
                   aria-hidden="true"
-                  className="h-4 w-4 text-orange-300"
+                  className="h-4 w-4 text-blue-400"
                 />
                 {treasure.category.label}
               </span>
@@ -126,7 +126,7 @@ export function WeeklyTreasure({
               <span className="inline-flex items-center gap-2">
                 <Clock3
                   aria-hidden="true"
-                  className="h-4 w-4 text-orange-300"
+                  className="h-4 w-4 text-blue-400"
                 />
                 {treasure.readingTime}
               </span>
@@ -135,20 +135,20 @@ export function WeeklyTreasure({
                 <span className="inline-flex items-center gap-2">
                   <CalendarDays
                     aria-hidden="true"
-                    className="h-4 w-4 text-orange-300"
+                    className="h-4 w-4 text-blue-400"
                   />
                   {treasure.period}
                 </span>
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onDiscover?.(treasure)}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f5f4d] motion-reduce:transition-none"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white transition-all hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
-                Ouvrir le trésor
+                <span>Consulter le trésor</span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </button>
 
@@ -156,23 +156,23 @@ export function WeeklyTreasure({
                 type="button"
                 onClick={() => onFavorite?.(treasure)}
                 aria-pressed={isFavorite}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 motion-reduce:transition-none"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/40 px-4 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 <Bookmark
                   aria-hidden="true"
                   className={cn("h-4 w-4", isFavorite && "fill-current")}
                 />
-                {isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+                <span>{isFavorite ? "Enregistré" : "Mettre en favori"}</span>
               </button>
             </div>
           </div>
 
-          <aside className="flex min-w-0 flex-col justify-center border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300">
-              À découvrir cette semaine
+          <aside className="flex min-w-0 flex-col justify-center border-t border-slate-800 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300">
+              Éclairage éditorial
             </p>
 
-            <p className="mt-3 text-sm leading-6 text-emerald-50/75">
+            <p className="mt-3 text-sm leading-6 text-slate-300">
               {treasure.summary}
             </p>
 
@@ -181,11 +181,11 @@ export function WeeklyTreasure({
                 {treasure.quickInfo.map((info) => (
                   <li
                     key={info}
-                    className="flex items-start gap-2.5 text-xs leading-5 text-white/65"
+                    className="flex items-start gap-2.5 text-xs leading-5 text-slate-400"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-400"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"
                     />
                     <span>{info}</span>
                   </li>
@@ -193,12 +193,12 @@ export function WeeklyTreasure({
               </ul>
             )}
 
-            <div className="mt-5 flex items-center gap-2 text-[11px] font-medium text-white/50">
+            <div className="mt-6 flex items-center gap-2 text-[11px] font-medium text-slate-400">
               <CalendarHeart
                 aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 text-orange-300"
+                className="h-3.5 w-3.5 shrink-0 text-blue-400"
               />
-              <span>Un nouveau trésor chaque semaine</span>
+              <span>Sélection patrimoniale renouvelée chaque semaine</span>
             </div>
           </aside>
         </div>

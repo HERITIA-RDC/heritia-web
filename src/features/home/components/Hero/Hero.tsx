@@ -90,7 +90,7 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
   }, [activeStory, paused]);
 
   return (
-    <section className="relative overflow-hidden border-b border-emerald-950/8 bg-[#fbfcf9] text-slate-950">
+    <section className="relative overflow-hidden border-b border-slate-200/80 bg-white text-slate-950">
       <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:min-h-[650px] lg:grid-cols-[0.91fr_1.09fr] lg:gap-12 lg:px-8 lg:py-14">
         <div className="relative z-20 mx-auto w-full max-w-[34rem] text-center lg:mx-0 lg:text-left">
           <AnimatePresence mode="wait">
@@ -122,12 +122,12 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <div className="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-800 lg:justify-start">
-                <span className="h-px w-8 bg-emerald-700" aria-hidden="true" />
+              <div className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-blue-900 lg:justify-start">
+                <span className="h-0.5 w-8 bg-blue-700" aria-hidden="true" />
                 {story.eyebrow}
               </div>
 
-              <h1 className="mt-5 text-[2rem] font-bold leading-[1.08] tracking-[-0.04em] text-emerald-950 sm:text-[2.55rem] xl:text-[3.15rem]">
+              <h1 className="mt-5 text-[2rem] font-bold leading-[1.08] tracking-[-0.04em] text-slate-950 sm:text-[2.55rem] xl:text-[3.15rem]">
                 {story.title}
               </h1>
 
@@ -141,7 +141,7 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
             <button
               type="button"
               onClick={onExplore}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-800 px-6 text-sm font-semibold text-white shadow-[0_12px_30px_-16px_rgba(6,95,70,0.9)] transition-all hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transform-none motion-reduce:transition-none"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#0c2a24] px-7 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#133d34] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transform-none motion-reduce:transition-none"
             >
               Explorer maintenant
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -150,7 +150,7 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
             <button
               type="button"
               onClick={onDiscover}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-emerald-900/20 bg-white px-6 text-sm font-semibold text-emerald-950 transition-all hover:-translate-y-0.5 hover:border-emerald-700 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transform-none motion-reduce:transition-none"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-7 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-reduce:transform-none motion-reduce:transition-none"
             >
               Découvrir HERITIA
             </button>
@@ -166,14 +166,14 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
                   onClick={() => setActiveStory(index)}
                   aria-label={`Afficher : ${item.eyebrow}`}
                   aria-current={active ? "true" : undefined}
-                  className={`relative h-2.5 overflow-hidden rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
-                    active ? "w-14 bg-emerald-200" : "w-2.5 bg-slate-300 hover:bg-emerald-400"
+                  className={`relative h-2.5 overflow-hidden rounded-full transition-[width,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                    active ? "w-14 bg-blue-100" : "w-2.5 bg-slate-200 hover:bg-blue-300"
                   }`}
                 >
                   {active ? (
                     <motion.span
                       key={`${story.id}-${paused}`}
-                      className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-emerald-700"
+                      className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-blue-700"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: paused || reduceMotion ? 0 : HERO_STORY_ROTATION_MS / 1000, ease: "linear" }}
@@ -185,7 +185,7 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
             <button
               type="button"
               onClick={() => setPaused((current) => !current)}
-              className="ml-2 grid size-8 place-items-center rounded-full border border-emerald-900/15 bg-white text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+              className="ml-2 grid size-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               aria-label={paused ? "Reprendre le défilement du hero" : "Mettre le hero en pause"}
             >
               {paused ? <Play className="size-3.5" fill="currentColor" aria-hidden="true" /> : <Pause className="size-3.5" fill="currentColor" aria-hidden="true" />}
@@ -194,9 +194,7 @@ export function Hero({ onExplore, onDiscover }: HeroProps) {
         </div>
 
         <div className="relative mx-auto h-[390px] w-full max-w-[42rem] sm:h-[490px] lg:h-[560px]" aria-label={`Galerie : ${story.eyebrow}`}>
-          <div className="absolute inset-[7%] rounded-[2.75rem] border border-emerald-900/8 bg-[#eef3ec]" aria-hidden="true" />
-          <div className="absolute bottom-[4%] left-[8%] size-24 rounded-full border border-amber-500/35" aria-hidden="true" />
-          <div className="absolute right-[9%] top-[3%] size-16 rounded-full bg-amber-400" aria-hidden="true" />
+          <div className="absolute inset-[7%] rounded-[2.75rem] border border-slate-200/70 bg-slate-50" aria-hidden="true" />
 
           <AnimatePresence mode="wait">
             <motion.div
