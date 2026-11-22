@@ -1,8 +1,11 @@
 import {
   ExplorationSection,
+  FeaturedExpeditions,
   HeritiaStats,
   Hero,
+  HomeGuardianTeaser,
   JoinAdventure,
+  TimelineTeaser,
   heroCriticalImages,
 } from "@/features/home";
 
@@ -150,7 +153,13 @@ export function Home() {
     <main className="min-h-screen bg-white">
       <Hero onExplore={handleExplore} onDiscover={handleDiscover} />
 
+      <HomeGuardianTeaser />
+
       <ExplorationSection />
+
+      <FeaturedExpeditions />
+
+      <TimelineTeaser />
 
       {weeklyTreasure && (
         <WeeklyTreasureFromArticle
@@ -169,10 +178,7 @@ export function Home() {
         />
       ) : null}
 
-      <JoinAdventure
-      // onCreateAccount={handleCreateAccount}
-      // onLogin={handleLogin}
-      />
+      <JoinAdventure />
     </main>
   );
 }
