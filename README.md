@@ -91,19 +91,6 @@ Cette structure pourra évoluer avec les besoins du projet tout en restant confo
 
 ---
 
-# 🤝 Contribution
-
-Les contributions sont les bienvenues.
-
-Avant de commencer :
-
-* consultez le guide de contribution ;
-* respectez les standards de développement ;
-* créez une branche dédiée ;
-* ouvrez une Pull Request lorsque votre travail est prêt.
-
----
-
 # 📚 Documentation
 
 Toute la documentation commune est centralisée dans le repository **heritia-standards**.
