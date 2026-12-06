@@ -137,3 +137,20 @@ Chaque fonctionnalité développée contribue à cette mission.
 ---
 
 > **Construire HERITIA, c'est contribuer à préserver la mémoire d'un peuple grâce au numérique.**
+
+## Licence
+
+Ce projet est protégé par la **HERITIA Proprietary Software License (HPSL 1.0)**.
+
+Le code source est publiquement accessible à des fins de consultation et de transparence. HERITIA demeure un logiciel propriétaire et ne constitue pas un projet Open Source.
+
+Toute réutilisation ou exploitation du code propriétaire, en dehors des permissions expressément accordées, nécessite une autorisation écrite du titulaire des droits.
+
+Les contributions officielles sont réservées aux collaborateurs invités ou autorisés par HERITIA.
+
+Pour plus d'informations, veuillez consulter le fichier [LICENSE.md](./LICENSE.md).
+
+Pour toute demande d'autorisation ou de partenariat : [contact@heritia.org](mailto:contact@heritia.org).
+
+**Copyright © 2026 HERITIA. Tous droits réservés.**
+
