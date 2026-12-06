@@ -1,0 +1,1 @@
+export { AccountCreatedPage } from "./AccountCreatedPage";

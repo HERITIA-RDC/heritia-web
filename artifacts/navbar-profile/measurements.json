@@ -1,0 +1,158 @@
+[
+  {
+    "width": 390,
+    "photo": false,
+    "button": {
+      "x": 263,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 269,
+      "y": 16,
+      "width": 32,
+      "height": 32,
+      "background": "oklch(0.646 0.222 41.116)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "GM",
+      "photoLoaded": false
+    },
+    "viewport": 390,
+    "documentWidth": 375
+  },
+  {
+    "width": 390,
+    "photo": true,
+    "button": {
+      "x": 263,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 263,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "",
+      "photoLoaded": true
+    },
+    "viewport": 390,
+    "documentWidth": 375
+  },
+  {
+    "width": 820,
+    "photo": false,
+    "button": {
+      "x": 685,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 691,
+      "y": 16,
+      "width": 32,
+      "height": 32,
+      "background": "oklch(0.646 0.222 41.116)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "GM",
+      "photoLoaded": false
+    },
+    "viewport": 820,
+    "documentWidth": 805
+  },
+  {
+    "width": 820,
+    "photo": true,
+    "button": {
+      "x": 685,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 685,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "",
+      "photoLoaded": true
+    },
+    "viewport": 820,
+    "documentWidth": 805
+  },
+  {
+    "width": 1920,
+    "photo": false,
+    "button": {
+      "x": 1829,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 1835,
+      "y": 16,
+      "width": 32,
+      "height": 32,
+      "background": "oklch(0.646 0.222 41.116)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "GM",
+      "photoLoaded": false
+    },
+    "viewport": 1920,
+    "documentWidth": 1905
+  },
+  {
+    "width": 1920,
+    "photo": true,
+    "button": {
+      "x": 1829,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    "avatar": {
+      "x": 1829,
+      "y": 10,
+      "width": 44,
+      "height": 44,
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "none",
+      "text": "",
+      "photoLoaded": true
+    },
+    "viewport": 1920,
+    "documentWidth": 1905
+  }
+]

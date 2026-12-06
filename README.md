@@ -1,143 +1,130 @@
-# HERITIA Web
+# HERITIA 
 
-> L'application web officielle de **HERITIA**, une plateforme numérique dédiée à la découverte, à la préservation et à la transmission du patrimoine historique et culturel de la République Démocratique du Congo.
+> Frontend officiel de la plateforme HERITIA.
 
----
+HERITIA est une plateforme numérique dédiée à la découverte, la préservation et la valorisation du patrimoine culturel de la République Démocratique du Congo.
 
-# 🌍 À propos
-
-HERITIA Web est le point d'entrée principal de l'écosystème HERITIA.
-
-L'application permet aux utilisateurs d'explorer l'histoire de la RDC à travers une expérience moderne, interactive et accessible.
-
-Notre objectif est de rendre le patrimoine historique et culturel plus vivant grâce aux technologies du web.
+Ce dépôt contient l'application web officielle de HERITIA ainsi que l'ensemble de son interface utilisateur.
 
 ---
 
-# 🎯 Notre mission
+# Objectifs
 
-Créer une plateforme qui permette à chacun de :
-
-* découvrir l'histoire de la RDC ;
-* explorer les différentes cultures du pays ;
-* apprendre de manière interactive ;
-* préserver une mémoire collective ;
-* transmettre ce patrimoine aux générations futures.
+- Offrir une expérience utilisateur moderne, fluide et accessible.
+- Permettre l'exploration du patrimoine congolais.
+- Donner accès aux différentes fonctionnalités de la plateforme.
+- Respecter les standards définis dans le dépôt **heritia-design**.
 
 ---
 
-# ✨ Fonctionnalités principales
+# Technologies
 
-Le projet est organisé autour de plusieurs grands modules.
+Le projet est développé avec les technologies suivantes :
 
-* 🏠 Accueil
-* 🗺️ Explorer
-* 📜 Chronologie
-* 🏛️ Musée numérique
-* 📚 Articles
-* 🧭 Expéditions
-* 🎖️ Passeport culturel
-* 🏅 Badges
-* 👥 Communautés
-* 🤖 Intelligence artificielle
-* 👤 Profil utilisateur
-* 🔎 Recherche
-* ⚙️ Administration
-
-Chaque module est développé de manière indépendante tout en respectant les standards communs de l'organisation.
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Framer Motion
+- Lucide Icons
+- Heroicons
+- Phosphor Icons
+- Recharts
 
 ---
 
-# 🏗️ Architecture
-
-HERITIA Web adopte une architecture modulaire afin de faciliter :
-
-* la maintenance ;
-* l'évolutivité ;
-* la collaboration entre plusieurs équipes.
-
-L'organisation détaillée est disponible dans la documentation du projet.
-
----
-
-# 🛠️ Technologies
-
-Les technologies utilisées sont définies collectivement par l'équipe et documentées dans **HERITIA Standards**.
-
-Le projet privilégie des technologies modernes, performantes et largement adoptées par la communauté.
-
----
-
-# 📂 Structure du projet
+# Structure du projet
 
 ```text
 src/
- ├── assets/
- ├── components/
- ├── contexts/
- ├── features/
- ├── hooks/
- ├── layouts/
- ├── lib/
- ├── pages/
- ├── routes/
- ├── services/
- ├── styles/
- ├── types/
- └── utils/
+
+├── core/
+├── modules/
+├── services/
+├── shared/
+└── tests/
 ```
 
-Cette structure pourra évoluer avec les besoins du projet tout en restant conforme aux standards de l'organisation.
+---
+
+# Modules
+
+Le projet est organisé autour des principaux modules fonctionnels de HERITIA.
+
+- Accueil
+- Authentification
+- Navigation
+- Exploration
+- Chronologie
+- Musée
+- Articles
+- Expéditions
+- Passeport Culturel
+- Communauté
+- Recherche
+- Gardien de la Mémoire
+- Profil
+- Administration
 
 ---
 
-# 📚 Documentation
+# Installation
 
-Toute la documentation commune est centralisée dans le repository **heritia-standards**.
+Cloner le dépôt :
 
-Vous y trouverez notamment :
+```bash
+git clone https://github.com/Heritia-RDC/heritia-web.git
+```
 
-* les standards de développement ;
-* les guides Git & GitHub ;
-* les conventions de code ;
-* les modèles de documentation ;
-* les workflows de l'organisation.
+Installer les dépendances :
 
----
+```bash
+npm install
+```
 
-# 👥 Équipe
+Lancer le serveur de développement :
 
-HERITIA Web est développé par les bâtisseurs de HERITIA.
+```bash
+npm run dev
+```
 
-Chaque membre contribue à la réalisation d'une plateforme pensée pour durer et évoluer avec le temps.
+Créer une version de production :
 
----
-
-# 🌱 Notre philosophie
-
-Nous croyons qu'un logiciel ne se limite pas à son code.
-
-Nous construisons une plateforme qui raconte une histoire, transmet un patrimoine et crée un lien entre les générations.
-
-Chaque fonctionnalité développée contribue à cette mission.
+```bash
+npm run build
+```
 
 ---
 
-> **Construire HERITIA, c'est contribuer à préserver la mémoire d'un peuple grâce au numérique.**
+# Branches
 
-## Licence
+Le développement suit la stratégie suivante :
 
-Ce projet est protégé par la **HERITIA Proprietary Software License (HPSL 1.0)**.
+- `main` → Production
+- `develop` → Développement principal
+- `feature/*` → Développement des fonctionnalités
 
-Le code source est publiquement accessible à des fins de consultation et de transparence. HERITIA demeure un logiciel propriétaire et ne constitue pas un projet Open Source.
+---
 
-Toute réutilisation ou exploitation du code propriétaire, en dehors des permissions expressément accordées, nécessite une autorisation écrite du titulaire des droits.
+# Design
 
-Les contributions officielles sont réservées aux collaborateurs invités ou autorisés par HERITIA.
+Toutes les interfaces de HERITIA sont conçues conformément aux standards définis dans le dépôt **heritia-design**.
 
-Pour plus d'informations, veuillez consulter le fichier [LICENSE.md](./LICENSE.md).
+---
 
-Pour toute demande d'autorisation ou de partenariat : [contact@heritia.org](mailto:contact@heritia.org).
+# Contribution
 
-**Copyright © 2026 HERITIA. Tous droits réservés.**
+Toute contribution doit respecter :
 
+- les standards de développement ;
+- le Design System ;
+- les conventions Git du projet.
+
+---
+
+# Licence
+
+Ce projet est la propriété de l'organisation **HERITIA**.
+
+Tous droits réservés.

@@ -1,0 +1,6 @@
+.chronology-scope {
+  --chronicle-accent: var(--heritia-memory-accent);
+  --chronicle-ink: var(--heritia-memory-ink);
+  --chronicle-line: var(--heritia-memory-line);
+  --chronicle-wash: var(--heritia-memory-wash);
+}

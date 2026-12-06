@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/articles": {
+      "targetKind": "new-ui",
+      "projectId": "1705238c-97b6-4b0a-a488-bcae82973082",
+      "activeDraftId": "4d4043f9-4d7a-4ce3-88ec-623fbb858b49",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "heritia-signature",
+        "1ddca858-6a15-4b1f-a8c5-cee8067bc3c3",
+        "b33b4d5d-6e0b-498b-9166-f50ecae6e520"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "heritia-signature",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/1705238c-97b6-4b0a-a488-bcae82973082/brand-assets/heritia-signature/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/config/articles.ts",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/features/explorer/components/ExplorerNavigation.tsx",
+        "src/features/explorer/pages/ExplorerDashboard.tsx",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx",
+        "src/shared/components/feedback/Loader/Loader.tsx",
+        "src/shared/components/ui/Button/Button.tsx",
+        "src/shared/components/media/SafeImage.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "d5c603bf068b97f283f240fd997002ef2a89a16ae758a95d7e2d42ecc5809509",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/config/articles.ts": "8365b6f02f363a33ce8c0397c97516dd2c0b050c97825c369dc01ca99c8cfa28",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
+        "src/features/explorer/components/ExplorerNavigation.tsx": "66441ae3623fc8d7872f1327471482abbbb93f5c4c58ca26fa32fa58984f4c0f",
+        "src/features/explorer/pages/ExplorerDashboard.tsx": "14a9c4ae209972ecfa60e18cf3778daa2b259db4c4b13cd503c25e5eea01ebad",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
+        "src/shared/components/feedback/Loader/Loader.tsx": "a2c1c4433a6cfa54b28ee7f08828f0cd35d1eb76d62d0c2c1ffada31e840770b",
+        "src/shared/components/ui/Button/Button.tsx": "969ff3148047bb8107edd99cca83784d8e39ee8c97212451855b47ed06065f9a",
+        "src/shared/components/media/SafeImage.tsx": "9e5eb2bfc95d745680b5ead40e7637e0e149b59e9c7cd4c7889423624eeeb550"
+      },
+      "components": [],
+      "drafts": {
+        "4d4043f9-4d7a-4ce3-88ec-623fbb858b49": {
+          "title": "Articles — Dashboard éditorial",
+          "visualDirection": "Revue culturelle HERITIA, blanc et emerald, hiérarchie éditoriale asymétrique contrôlée",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-09-26T13:17:10.9241174Z"
+    },
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "006c000e-fd7f-4405-a466-63657f37d55f",
+      "activeDraftId": "69d7caef-5a86-4061-b3bc-9a22ef232051",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png",
+        "1dd5eb33-2ccd-4953-8187-7a15cdb2dd54",
+        "c4da98a7-b780-4153-b58b-12c9c8d5e3a9",
+        "df93b458-3709-4bc1-b9f4-beaf694e4610",
+        "b01a8a16-b4cc-4f5a-babf-3859d6857705",
+        "c9af77bd-013c-4187-8be9-50832939bf1f"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/pages/Home/HomePage.tsx",
+        "src/features/home/components/Hero/Hero.tsx",
+        "src/features/home/components/Hero/hero-images.ts",
+        "src/shared/components/media/SafeImage.tsx",
+        "src/shared/components/ui/Button/Button.tsx",
+        "src/shared/components/ui/Button/buttonVariants.ts",
+        "src/features/home/components/JoinAdventure/JoinAdventure.tsx",
+        "src/features/home/index.ts",
+        "src/features/home/types/home.types.ts",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/shared/components/ui/Avatar/Avatar.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "903b1eb9d53c4f1a307cc032bcb49800ca2c443dbbdaa70987903687114c78c4",
+        "src/pages/Home/HomePage.tsx": "2cad18816e43bcf7b441d06b77e296971699420c0229ec83f67d46e7c3e37c09",
+        "src/features/home/components/Hero/Hero.tsx": "e4a844acc5dd772a0569bc6fe8766aaaaba8f7c0957ce8ab09fdfd19790a69d1",
+        "src/features/home/components/Hero/hero-images.ts": "e73bb6b250d8656759eefbbe044f93f20ce68093c96ee8976ac0596092e959bf",
+        "src/shared/components/media/SafeImage.tsx": "9e5eb2bfc95d745680b5ead40e7637e0e149b59e9c7cd4c7889423624eeeb550",
+        "src/shared/components/ui/Button/Button.tsx": "969ff3148047bb8107edd99cca83784d8e39ee8c97212451855b47ed06065f9a",
+        "src/shared/components/ui/Button/buttonVariants.ts": "52981991e852b75d313be7a650b899dfd11b30e5402e80a06dfabf5ed1ae122e",
+        "src/features/home/components/JoinAdventure/JoinAdventure.tsx": "a33f5a7372826932af59ef6e55d0018459a6a340e2548ed24a6856a5ed893970",
+        "src/features/home/index.ts": "28a414954b9ae0ec7d77473d95ef978d5d5f4b0b13b61bd5cdb37ac2d86c4f21",
+        "src/features/home/types/home.types.ts": "83279882fd45c361e4e423a604dfaabe65c44a16dc4d54498f41ed3065bcac82",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
+        "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e"
+      },
+      "components": [
+        {
+          "name": "HeritiaNavbar",
+          "id": "17bb4612-17b4-43b6-bfc6-b892fd2e78c5",
+          "sourcePath": "src/shared/components/navigation/Navbar/Navbar.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        },
+        {
+          "name": "HeritiaFooter",
+          "id": "8af963de-e62d-4504-b67b-1663ca7ac031",
+          "sourcePath": "src/shared/components/navigation/Footer/Footer.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        }
+      ],
+      "drafts": {
+        "006c000e-fd7f-4405-a466-63657f37d55f": {
+          "title": "Accueil — reproduction de référence",
+          "visualDirection": "Reproduction fidèle du Hero actuel",
+          "currentVersion": 1
+        },
+        "69d7caef-5a86-4061-b3bc-9a22ef232051": {
+          "title": "HERITIA Hero — Mise à jour des contenus officiels",
+          "visualDirection": "Texte compact et deux rubans de quatorze images avec une disparition courte dans une brume blanche légère",
+          "parentDraftId": "006c000e-fd7f-4405-a466-63657f37d55f",
+          "currentVersion": 7
+        }
+      },
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
+    },
+    "/auth/login": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "284e21be-abfa-4516-932b-abb1b4c725a8",
+      "activeDraftId": "8c8338c5-d5f5-4b60-b23e-b1239b841688",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png",
+        "82dcfc1b-a228-4ba0-8093-9c09ff26a018",
+        "2567e68e-fb1f-4224-ab7b-34a0f75cef04"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/features/authentication/components/AuthLayout/AuthLayout.tsx",
+        "src/features/authentication/data/auth-content.ts",
+        "src/features/authentication/components/AuthHeader/AuthHeader.tsx",
+        "src/features/authentication/components/AuthInput/AuthInput.tsx",
+        "src/features/authentication/components/PasswordInput/PasswordInput.tsx",
+        "src/features/authentication/components/SocialLogin/SocialLogin.tsx",
+        "src/features/authentication/pages/Login/LoginPage.tsx",
+        "src/features/authentication/pages/Register/RegisterPage.tsx",
+        "src/features/authentication/pages/Welcome/WelcomePage.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
+        "src/features/authentication/components/AuthLayout/AuthLayout.tsx": "48cfbf1d0b0e33657ddcb4c8a67daf52b807edb57bcf10ff12209ddd9ad8ebfb",
+        "src/features/authentication/data/auth-content.ts": "2e58674a8f92061a938286424b04c192bbaf1ac41051e7557a42b1c3ec7c879e",
+        "src/features/authentication/components/AuthHeader/AuthHeader.tsx": "db9f545e5eef68406c0f4cff592661968efd3cd8f582f24e7a331fab020a3a17",
+        "src/features/authentication/components/AuthInput/AuthInput.tsx": "97e18820393b064ca328d02fbce22ea3875985de53e68ee07ec8d1cf3a38c5e6",
+        "src/features/authentication/components/PasswordInput/PasswordInput.tsx": "674dc1d0506ca6900febe1b60640a8d91e0b22e41565302ee5a8d18944b470cb",
+        "src/features/authentication/components/SocialLogin/SocialLogin.tsx": "e5a98d59afa17c6273c2422a47d9e85ab287e40465a008fea3939dc9f40e77f8",
+        "src/features/authentication/pages/Login/LoginPage.tsx": "84d85f74fe8aeb12e5b9ed83ff20240032c4018e72f83d32cd6e79ce5130d8c5",
+        "src/features/authentication/pages/Register/RegisterPage.tsx": "aa9c51cad0be1590bcf8504fccebd33a3526c9b75b996cbabc75e69fe6ae3d54",
+        "src/features/authentication/pages/Welcome/WelcomePage.tsx": "82e7d25f150c7c890d8811ec485a05526fbf6031def2a962a733c4c30b56b059"
+      },
+      "components": [],
+      "drafts": {
+        "284e21be-abfa-4516-932b-abb1b4c725a8": {
+          "title": "Authentification — reproduction de référence",
+          "visualDirection": "Reproduction fidèle de la connexion actuelle",
+          "currentVersion": 1
+        },
+        "8c8338c5-d5f5-4b60-b23e-b1239b841688": {
+          "title": "Authentification compacte",
+          "visualDirection": "Image et formulaire dans la hauteur visible, sans scroll interne",
+          "parentDraftId": "284e21be-abfa-4516-932b-abb1b4c725a8",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-11-12T19:11:06.9601879Z"
+    },
+    "profile:documents": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "a9e6ffc6-0436-4805-b29a-67904ad194bf",
+      "activeDraftId": "e67306e1-8a43-45ef-8983-41ce66d93cae",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/profile/ProfileDetailsModal.tsx",
+        "src/shared/profile/profile.config.ts",
+        "src/shared/profile/profile.types.ts",
+        "src/shared/components/ui/Input/Input.tsx",
+        "src/shared/components/ui/Button/Button.tsx",
+        "src/shared/components/ui/Button/buttonVariants.ts"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
+        "src/shared/profile/ProfileDetailsModal.tsx": "508d278425bc2d0dfc53eab24ea13b526207ded4e6bf5ae66a6507da407cc6a8",
+        "src/shared/profile/profile.config.ts": "60a861b35f6981175ef131c25c9d2766bf6321267eb26a1e559f5e22e27570b7",
+        "src/shared/profile/profile.types.ts": "45fea82bce8272b9bb9c2654e468216542915aef494819ed3c2203788444278c",
+        "src/shared/components/ui/Input/Input.tsx": "06de10bca9950c5ea94dd559705291df70b2af67499de2d8ef0749431fe484cb",
+        "src/shared/components/ui/Button/Button.tsx": "969ff3148047bb8107edd99cca83784d8e39ee8c97212451855b47ed06065f9a",
+        "src/shared/components/ui/Button/buttonVariants.ts": "52981991e852b75d313be7a650b899dfd11b30e5402e80a06dfabf5ed1ae122e"
+      },
+      "components": [],
+      "drafts": {
+        "a9e6ffc6-0436-4805-b29a-67904ad194bf": {
+          "title": "Documents — reproduction de référence",
+          "visualDirection": "Reproduction fidèle du modal documentaire",
+          "currentVersion": 1
+        },
+        "e67306e1-8a43-45ef-8983-41ce66d93cae": {
+          "title": "Documents — modal institutionnel modernisé",
+          "visualDirection": "Composition large, un seul scroll et état vide réel",
+          "parentDraftId": "a9e6ffc6-0436-4805-b29a-67904ad194bf",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-11-12T19:12:57.9475831Z"
+    },
+    "/profile": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "6bd8e5fc-2793-4968-928e-8b483de2d3db",
+      "activeDraftId": "e3062b0b-be68-46c4-ae79-06673624ca5f",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png",
+        "c9e498c7-e089-4eee-98fd-0b59fdf5aad4"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/features/user/components/UserLayout.tsx",
+        "src/features/user/components/UserParts.tsx",
+        "src/features/user/pages/ProfilePage.tsx",
+        "src/features/user/services/journey.service.ts",
+        "src/features/user/contexts/JourneyContext.tsx",
+        "src/features/communities/context/CommunitiesContext.tsx",
+        "src/features/communities/types/communities.types.ts",
+        "src/shared/profile/profile.types.ts",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx",
+        "src/shared/components/ui/Avatar/Avatar.tsx",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
+        "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
+        "src/features/user/components/UserParts.tsx": "34166eecf915f11dc999f4847ef8e4743e6ee5846bead88ffc8f20036576f0c7",
+        "src/features/user/pages/ProfilePage.tsx": "ecf4c17819ad74c27dc8bc84c5d2e89bfc52ea5ecc7d11a2b182c255f66eb40e",
+        "src/features/user/services/journey.service.ts": "8893aa21d187871de2d7c1d9fb9db617658900eabaaaae69f1e9fc768f33becd",
+        "src/features/user/contexts/JourneyContext.tsx": "76e20fbf730c4fb068409c945a1777d96a673c0e18dec639f7fa9f4d98053ec2",
+        "src/features/communities/context/CommunitiesContext.tsx": "454d4190181c9d16db1c3b360b5d122de1390b6652d980dbbd8a1d54742e68b5",
+        "src/features/communities/types/communities.types.ts": "cac47b63b012eb35abd356860dc3a5eebde4b956500a8d5deb7cd2ea608dc680",
+        "src/shared/profile/profile.types.ts": "45fea82bce8272b9bb9c2654e468216542915aef494819ed3c2203788444278c",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
+        "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx": "fb78b0d26fa421fc767fec00b7fbbb892566f6de156bc178a4144cb49805ea58",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f"
+      },
+      "components": [
+        {
+          "name": "HeritiaNavbar",
+          "id": "17bb4612-17b4-43b6-bfc6-b892fd2e78c5",
+          "sourcePath": "src/shared/components/navigation/Navbar/Navbar.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        },
+        {
+          "name": "HeritiaFooter",
+          "id": "8af963de-e62d-4504-b67b-1663ca7ac031",
+          "sourcePath": "src/shared/components/navigation/Footer/Footer.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        }
+      ],
+      "drafts": {
+        "6bd8e5fc-2793-4968-928e-8b483de2d3db": {
+          "title": "Profil joueur — reproduction de référence",
+          "visualDirection": "Reproduction fidèle du profil actuel",
+          "currentVersion": 1
+        },
+        "e3062b0b-be68-46c4-ae79-06673624ca5f": {
+          "title": "Dashboard joueur",
+          "visualDirection": "Statistiques réelles, progression, activité et contributions",
+          "parentDraftId": "6bd8e5fc-2793-4968-928e-8b483de2d3db",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
+    },
+    "profile:institution": {
+      "targetKind": "new-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "activeDraftId": "aa91c16b-e327-4000-a493-e33b41499a79",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png",
+        "c9e498c7-e089-4eee-98fd-0b59fdf5aad4"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/features/user/components/UserLayout.tsx",
+        "src/features/user/components/UserParts.tsx",
+        "src/features/user/pages/ProfilePage.tsx",
+        "src/features/communities/context/CommunitiesContext.tsx",
+        "src/features/communities/types/communities.types.ts",
+        "src/shared/profile/profile.types.ts",
+        "src/shared/profile/profile.config.ts",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx",
+        "src/features/user/components/dashboard/InstitutionDashboard.tsx",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx",
+        "src/shared/components/ui/Avatar/Avatar.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "509307cb450d7c63ac032b393a7559be36bb5774947ad6d07fa7e5d34049a44f",
+        "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
+        "src/features/user/components/UserParts.tsx": "34166eecf915f11dc999f4847ef8e4743e6ee5846bead88ffc8f20036576f0c7",
+        "src/features/user/pages/ProfilePage.tsx": "ecf4c17819ad74c27dc8bc84c5d2e89bfc52ea5ecc7d11a2b182c255f66eb40e",
+        "src/features/communities/context/CommunitiesContext.tsx": "454d4190181c9d16db1c3b360b5d122de1390b6652d980dbbd8a1d54742e68b5",
+        "src/features/communities/types/communities.types.ts": "cac47b63b012eb35abd356860dc3a5eebde4b956500a8d5deb7cd2ea608dc680",
+        "src/shared/profile/profile.types.ts": "45fea82bce8272b9bb9c2654e468216542915aef494819ed3c2203788444278c",
+        "src/shared/profile/profile.config.ts": "60a861b35f6981175ef131c25c9d2766bf6321267eb26a1e559f5e22e27570b7",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
+        "src/features/user/components/dashboard/InstitutionDashboard.tsx": "aaadc42ec8adb3bdebfea5f64711f7b0e0e874f360f732af7bd0882c2386319f",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "d3e5c464f711ca838b20f9a0648a7edafa2fc846f9864b22c005942bb519f6b0",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/UserMenu/UserMenu.tsx": "71e8586e9d2e1ea8aa172b9e44e363a05bb0e220f59f5ddc877173bf62cace5f",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f",
+        "src/shared/components/ui/Avatar/Avatar.tsx": "65cf2ff7ae2fcfce4e5020c2ebf047c94f782e2818748c48cf3023720174569e"
+      },
+      "components": [
+        {
+          "name": "HeritiaNavbar",
+          "id": "17bb4612-17b4-43b6-bfc6-b892fd2e78c5",
+          "sourcePath": "src/shared/components/navigation/Navbar/Navbar.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        },
+        {
+          "name": "HeritiaFooter",
+          "id": "8af963de-e62d-4504-b67b-1663ca7ac031",
+          "sourcePath": "src/shared/components/navigation/Footer/Footer.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        }
+      ],
+      "drafts": {
+        "aa91c16b-e327-4000-a493-e33b41499a79": {
+          "title": "Dashboard institutionnel",
+          "visualDirection": "Identité, contributions et documents avec états réels",
+          "currentVersion": 2
+        }
+      },
+      "updatedAt": "2026-11-18T17:33:57.7009172Z"
+    },
+    "feedback-system": {
+      "targetKind": "new-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "activeDraftId": "9cc91d74-7d60-41eb-a341-e1fdd78ac81a",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-images-logo-Herita2.png"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-images-logo-Herita2.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/47d27f65-30a2-40db-979f-8ca18e7b7904/brand-assets/src-assets-images-logo-Herita2.png/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/components/feedback/Toast/Toast.tsx",
+        "src/shared/components/feedback/Toast/ToastProvider.tsx",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx",
+        "src/shared/components/navigation/Navbar/Notifications/Notifications.tsx",
+        "src/shared/components/navigation/Navbar/Notifications/NotificationPanel.tsx",
+        "src/shared/components/navigation/Navbar/navbar.context.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "81ca6370a8a9a6554e6ab4f66d5481d9567c14c28a954afc7113ac3ba1d14709",
+        "src/shared/components/feedback/Toast/Toast.tsx": "1bf0321077eb437b04101dd95e8577cc5ffa7f612c8d43f18732f87dde52aa8f",
+        "src/shared/components/feedback/Toast/ToastProvider.tsx": "9e3f429b0a6de37dae2d0668e2e59f0b8c14f427afed53a84f68d1b99a951968",
+        "src/shared/components/feedback/EmptyState/EmptyState.tsx": "ee17b48267a0eb359ffb4118ecc5e02d5aaa901a74fd324c7b00348058dc7460",
+        "src/shared/components/navigation/Navbar/NavbarRight.tsx": "597fcc6e48e32ff9573efa1d7ff63d0e18c3bad6ffead85643d6cbcb4aa257f8",
+        "src/shared/components/navigation/Navbar/Notifications/Notifications.tsx": "74eca75ac3520ce517e34494566cd30015474442c1d75bc88cbe79a43e58cc02",
+        "src/shared/components/navigation/Navbar/Notifications/NotificationPanel.tsx": "5eede1b40efb49911806961f1a514bf96b9b017c55d0852a631274163aa0046b",
+        "src/shared/components/navigation/Navbar/navbar.context.tsx": "3f62f6bb6d87e03c438a673884bc1a18e5b4991bfb1c1cede112e1b88a16911c"
+      },
+      "components": [
+        {
+          "name": "HeritiaNavbar",
+          "id": "17bb4612-17b4-43b6-bfc6-b892fd2e78c5",
+          "sourcePath": "src/shared/components/navigation/Navbar/Navbar.tsx",
+          "logoAssetKey": "src-assets-images-logo-Herita2.png"
+        }
+      ],
+      "drafts": {
+        "9cc91d74-7d60-41eb-a341-e1fdd78ac81a": {
+          "title": "Système de Feedback HERITIA 2026 - Toasts Compacts",
+          "visualDirection": "Toasts compacts en cascade verticale progressive et panneau persistant séparé",
+          "currentVersion": 5
+        }
+      },
+      "updatedAt": "2026-11-18T17:29:03.3641698Z"
+    },
+    "home:weekly-treasure": {
+      "targetKind": "existing-ui",
+      "projectId": "47d27f65-30a2-40db-979f-8ca18e7b7904",
+      "baselineDraftId": "abf8e947-907d-465f-889f-5bbc8298b6ea",
+      "activeDraftId": "abf8e947-907d-465f-889f-5bbc8298b6ea",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [],
+      "brandAssets": {},
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        ".superdesign/init/theme.md",
+        "src/index.css",
+        "src/shared/components/WeeklyTreasure/WeeklyTreasure.tsx",
+        "src/features/home/components/Exploration/ExplorationSection.tsx",
+        "src/pages/Home/HomePage.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "a5f66d20f0d54753fb8a77cda47ea714f034f7f6f346ceb617de25563161ea37",
+        ".superdesign/init/theme.md": "e37ef6d24c563d78da1cb442dfa78aa7624336c4e25a9ba04d5d51afd6304f40",
+        "src/index.css": "caa8c3793ed5427b372b6f62006577993ea65acb3f766a07f0b1e356d9e7da8a",
+        "src/shared/components/WeeklyTreasure/WeeklyTreasure.tsx": "c212dda0d0bb21b59d6f4934d47c30b3f4ef2de1becead9ec2b7b914b4004db2",
+        "src/features/home/components/Exploration/ExplorationSection.tsx": "d56308d4bf4eef641591980f26591d4b87490c42c2de2c6604c370120ac4b7c0",
+        "src/pages/Home/HomePage.tsx": "7c015ee80d209f477b49dfa80ac2f60285294f5f784aa9dc24a6b8819e7d0fed"
+      },
+      "components": [],
+      "drafts": {
+        "abf8e947-907d-465f-889f-5bbc8298b6ea": {
+          "title": "Trésor de la semaine — affiche éditoriale",
+          "visualDirection": "Bandeau éditorial compact sans arrondi ni marge propre, image à 30 %, contenu à 70 %, avec une respiration de 6rem portée par le bloc d’exploration",
+          "currentVersion": 5
+        }
+      },
+      "updatedAt": "2026-11-18T12:49:03.8906802Z"
+    },
+    "personal-space": {
+      "targetKind": "existing-ui",
+      "projectId": "cc9cc66a-90a2-459f-827f-8a973e0fd2c5",
+      "baselineDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3",
+      "activeDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "167478f7-8d8c-48e6-b19b-7c28cd4d8cc5",
+        "b6d8d5ab-293e-4d6d-b4e4-8960769308d2",
+        "64e86db9-8a65-40ce-a3ee-60a825c8a52a",
+        "be947f25-bf10-4264-a799-5e5390a42a90",
+        "73662bb9-c999-4cb0-a526-e5f8ff657ea6",
+        "heritia-web-personal-logo"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "heritia-web-personal-logo",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/cc9cc66a-90a2-459f-827f-8a973e0fd2c5/brand-assets/heritia-web-personal-logo/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/index.css",
+        "src/features/user/components/UserLayout.tsx",
+        "src/features/user/components/UserParts.tsx",
+        "src/features/user/pages/ProfilePage.tsx",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx",
+        "src/features/user/data/user-content.ts",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "26a58ad04092cbf0de760f38dd56a14c93aaabf25aec94f8871b323a909267ff",
+        "src/index.css": "caa8c3793ed5427b372b6f62006577993ea65acb3f766a07f0b1e356d9e7da8a",
+        "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
+        "src/features/user/components/UserParts.tsx": "34166eecf915f11dc999f4847ef8e4743e6ee5846bead88ffc8f20036576f0c7",
+        "src/features/user/pages/ProfilePage.tsx": "ecf4c17819ad74c27dc8bc84c5d2e89bfc52ea5ecc7d11a2b182c255f66eb40e",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx": "4fb6c30626f0f5168870b0140bec33bc8bd32163bf0681dcf19c25b06b31ca59",
+        "src/features/user/data/user-content.ts": "5f0277880f723f30e2fa73a9d8b5e112d214c7bcf212b1bae751d8d544f92419",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "63a58286fbc9699dad8fa72be3d9549bbf8ce98419fd9dc8a52cf9d51d352e55",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f"
+      },
+      "components": [],
+      "drafts": {
+        "dd344305-2087-402e-8e2e-d3da9eacf5e3": {
+          "title": "Tableau de bord personnel HERITIA",
+          "visualDirection": "Sidebar bleu nuit et header interne suivant les captures Figma",
+          "currentVersion": 2
+        },
+        "302c5731-8b3a-41bf-8587-96c2ecf08f56": {
+          "title": "Profile",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "b3e1afcd-4b59-4775-8c6a-2873a9865fbf": {
+          "title": "Progress",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "17c4ea62-c8e2-41a9-883b-5fba6cec84a6": {
+          "title": "Expeditions",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "4daba5d6-9485-47ff-a096-6df4cba0e3fa": {
+          "title": "Quiz",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "1d38c991-aeed-4060-91c2-7b6f632cfb52": {
+          "title": "Badges",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "3309b6e1-f573-4968-aa26-85948f81619f": {
+          "title": "Passport",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "8eca561a-1be8-47fd-bb89-9c788057b3f4": {
+          "title": "Activities",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "2aadc0fc-e82b-40f9-a97d-bc717b7f543c": {
+          "title": "Institution",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "c7eb0fc8-990d-4443-b396-bc75c36ca875": {
+          "title": "Messages",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "dd45d5ba-73e8-4cf6-b488-edc731490607": {
+          "title": "Notifications",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "4a6f1351-52ab-4681-b22c-9c8e7c7cb2bb": {
+          "title": "Favorites",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "d11b2899-065a-4363-9a17-7610945eaaa7": {
+          "title": "Help",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "58594b97-9804-4906-8749-e3b85eb8218f": {
+          "title": "Guardian",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "1fdaf3d9-bbc4-4bab-be25-9f9792b27687": {
+          "title": "Settings",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "ac513237-86e1-4664-a64e-30451d39333a": {
+          "title": "Security",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        }
+      },
+      "updatedAt": "2026-12-03T16:07:38.662021+00:00",
+      "flowDrafts": {
+        "profile": "302c5731-8b3a-41bf-8587-96c2ecf08f56",
+        "progress": "b3e1afcd-4b59-4775-8c6a-2873a9865fbf",
+        "expeditions": "17c4ea62-c8e2-41a9-883b-5fba6cec84a6",
+        "quiz": "4daba5d6-9485-47ff-a096-6df4cba0e3fa",
+        "badges": "1d38c991-aeed-4060-91c2-7b6f632cfb52",
+        "passport": "3309b6e1-f573-4968-aa26-85948f81619f",
+        "activities": "8eca561a-1be8-47fd-bb89-9c788057b3f4",
+        "institution": "2aadc0fc-e82b-40f9-a97d-bc717b7f543c",
+        "messages": "c7eb0fc8-990d-4443-b396-bc75c36ca875",
+        "notifications": "dd45d5ba-73e8-4cf6-b488-edc731490607",
+        "favorites": "4a6f1351-52ab-4681-b22c-9c8e7c7cb2bb",
+        "help": "d11b2899-065a-4363-9a17-7610945eaaa7",
+        "guardian": "58594b97-9804-4906-8749-e3b85eb8218f",
+        "settings": "1fdaf3d9-bbc4-4bab-be25-9f9792b27687",
+        "security": "ac513237-86e1-4664-a64e-30451d39333a"
+      }
+    }
+  }
+}
