@@ -37,6 +37,7 @@ import { GuardianProvider } from "@/features/guardian/context/GuardianContext";
 import { ArticlesProvider } from "@/features/articles";
 import { CommunitiesProvider } from "@/features/communities/context/CommunitiesContext";
 import { ExpeditionsProvider } from "@/features/expeditions/context/ExpeditionsContext";
+import { PlayerCommunicationsProvider } from "@/features/user/communications/PlayerCommunicationsContext";
 
 import "./index.css";
 
@@ -44,19 +45,21 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ToastProvider>
       <AuthProvider>
-        <ExpeditionsProvider>
-          <JourneyProvider>
-            <CommunitiesProvider>
-              <ArticlesProvider>
-                <GuardianProvider>
-                  <NavbarProvider>
-                    <RouterProvider router={router} />
-                  </NavbarProvider>
-                </GuardianProvider>
-              </ArticlesProvider>
-            </CommunitiesProvider>
-          </JourneyProvider>
-        </ExpeditionsProvider>
+        <PlayerCommunicationsProvider>
+          <ExpeditionsProvider>
+            <JourneyProvider>
+              <CommunitiesProvider>
+                <ArticlesProvider>
+                  <GuardianProvider>
+                    <NavbarProvider>
+                      <RouterProvider router={router} />
+                    </NavbarProvider>
+                  </GuardianProvider>
+                </ArticlesProvider>
+              </CommunitiesProvider>
+            </JourneyProvider>
+          </ExpeditionsProvider>
+        </PlayerCommunicationsProvider>
       </AuthProvider>
     </ToastProvider>
   </React.StrictMode>,

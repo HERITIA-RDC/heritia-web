@@ -107,7 +107,7 @@ export function ArticlesDashboard() {
                 </p>
                 <h2
                   id="featured-article-title"
-                  className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+                  className="mt-3 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
                 >
                   À la une
                 </h2>
@@ -132,7 +132,7 @@ export function ArticlesDashboard() {
               </p>
               <h2
                 id="editorial-perspectives-title"
-                className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+                className="mt-3 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
               >
                 Perspectives éditoriales
               </h2>
@@ -183,7 +183,7 @@ export function ArticlesDashboard() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">
               La lecture continue
             </p>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
               Un récit est une porte vers toute la mémoire HERITIA.
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -220,7 +220,7 @@ function SectionIntro({
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">
           Articles HERITIA
         </p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-5xl">
           {category?.label ?? "Récits"}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600">

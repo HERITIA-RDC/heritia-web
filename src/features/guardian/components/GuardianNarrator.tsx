@@ -20,7 +20,7 @@ export function GuardianNarrator({ reading }: { reading: GuardianReading }) {
       <div className="flex items-center gap-3">
         <GuardianAvatar className="h-12 w-12" />
         <div>
-          <h3 className="font-semibold text-emerald-950">Lire ensemble</h3>
+          <h3 className="font-semibold text-[var(--heritia-blue)]">Lire ensemble</h3>
           <p className="text-xs text-slate-600">
             {reading.kind === "orientation"
               ? "Présentation du thème"

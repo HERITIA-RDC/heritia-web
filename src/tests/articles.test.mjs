@@ -162,10 +162,15 @@ test("un trésor publié devient lisible dans Articles et sélectionné pour la 
     description: "Une capsule explicitement marquée comme donnée de test.",
     story: "Cette notice de démonstration sert uniquement à valider le chemin de publication.",
     imageUrl: "https://cdn.example.org/treasure.jpg",
-    sourceDate: "vers 1900",
+    sourceDate: "1900-01-15",
     sourcePlace: "Kinshasa",
     sourceReference: "Catalogue de démonstration HERITIA",
     linkedArticleSlug: contribution.slug,
+    linkedResources: [
+      { id: "linked-article", kind: "ARTICLE", title: contribution.title, url: `/articles/lire/${contribution.slug}` },
+      { id: "linked-site", kind: "LINK", title: "Archives en ligne", url: "https://example.org/archives" },
+      { id: "linked-document", kind: "DOCUMENT", title: "Notice documentaire", url: "https://example.org/notice.pdf" },
+    ],
     authorId: "author-2",
     authorName: "Auteur de test",
     workspaceName: "HERITIA",
@@ -179,8 +184,10 @@ test("un trésor publié devient lisible dans Articles et sélectionné pour la 
     assert.equal(snapshot.featuredPlacement?.articleId, treasure.id);
     assert.equal(treasure.slug, "tresor-treasure-test-1");
     assert.equal(treasure.coverImage.src, treasures[0].imageUrl);
-    assert.equal(treasure.sources[0].reference, "vers 1900 · Kinshasa");
+    assert.match(treasure.sources[0].reference, /1900 · Kinshasa$/);
     assert.equal(treasure.relations[0].href, `/articles/lire/${contribution.slug}`);
+    assert.equal(treasure.resources.length, 3);
+    assert.equal(treasure.resources.find((item) => item.kind === "DOCUMENT").url, "https://example.org/notice.pdf");
   } finally {
     treasures = [];
   }

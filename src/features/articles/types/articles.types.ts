@@ -38,6 +38,13 @@ export interface ArticleSource {
   url?: string;
 }
 
+export interface ArticleResource {
+  id: string;
+  kind: "ARTICLE" | "LINK" | "DOCUMENT";
+  title: string;
+  url: string;
+}
+
 export type ArticleRelationType =
   | "explorer"
   | "chronology"
@@ -82,6 +89,7 @@ export interface Article extends ArticleSummary {
   contributors: ArticleAuthor[];
   gallery: ArticleImage[];
   sources: ArticleSource[];
+  resources?: ArticleResource[];
   relations: ArticleRelation[];
 }
 

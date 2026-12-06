@@ -127,7 +127,7 @@ export function AccountCreatedPage({
                 text-3xl
                 font-bold
                 tracking-tight
-                text-slate-950
+                text-[var(--heritia-blue)]
 
                 sm:text-4xl
               "

@@ -40,7 +40,7 @@ export function KingdomsSection({
       description="Un royaume se comprend dans ses liens avec les territoires, les peuples et les langues. Ces pistes ouvrent un chemin d’enquête sans attribuer de faits non documentés."
     >
       <div className="grid gap-10 border-y border-slate-200 py-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:py-14">
-        <div className="relative flex min-h-72 flex-col justify-between overflow-hidden rounded-3xl border border-emerald-900/10 bg-[#f5f8f5] p-7 sm:p-10">
+        <div className="relative flex min-h-72 flex-col justify-between overflow-hidden rounded-3xl border border-emerald-900/10 bg-[var(--heritia-surface)] p-7 sm:p-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-emerald-900/10"
@@ -53,7 +53,7 @@ export function KingdomsSection({
             Dossier à construire
           </span>
           <div className="relative">
-            <h3 className="max-w-md text-2xl font-bold leading-tight tracking-tight text-emerald-950 sm:text-3xl">
+            <h3 className="max-w-md text-2xl font-bold leading-tight tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
               Une histoire, plusieurs chemins
             </h3>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-600">

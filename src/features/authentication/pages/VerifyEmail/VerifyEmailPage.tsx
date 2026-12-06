@@ -1,654 +1,293 @@
 import {
   ArrowLeft,
   ArrowRight,
+  Clock3,
   MailCheck,
+  RotateCw,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
-import { Button } from "@/shared/components/ui/Button/Button";
+import { useAuth } from "@/shared/auth";
 
-import { AuthLayout } from "../../components/AuthLayout";
 import { AuthHeader } from "../../components/AuthHeader";
+import { AuthLayout } from "../../components/AuthLayout";
 
-interface VerifyEmailPageProps {
-  email?: string;
-  code?: string;
+const otpLength = 6;
+const otpPattern = /^\d{6}$/;
 
-  onCodeChange?: (value: string) => void;
-
-  onVerify?: () => void;
-  onResend?: () => void;
-  onBack?: () => void;
-
-  codeError?: string;
-
-  isLoading?: boolean;
-  isResending?: boolean;
-}
-
-export function VerifyEmailPage({
-  email = "",
-  code = "",
-
-  onCodeChange,
-
-  onVerify,
-  onResend,
-  onBack,
-
-  codeError,
-
-  isLoading = false,
-  isResending = false,
-}: VerifyEmailPageProps) {
-  /* =========================================================
-     OTP CONFIGURATION
-  ========================================================= */
-
-  const OTP_LENGTH = 6;
-
-  const inputRefs = useRef<
-    Array<HTMLInputElement | null>
-  >([]);
-
-  /*
-   * Keep exactly six positions.
-   * This makes the visual state predictable even when
-   * the parent provides an incomplete code.
-   */
-  const digits = Array.from(
-    { length: OTP_LENGTH },
-    (_, index) => code[index] ?? "",
-  );
-
-  /* =========================================================
-     AUTO FOCUS
-  ========================================================= */
+export function VerifyEmailPage() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+  const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [isResending, setIsResending] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
+  const challenge = auth.registrationChallenge;
+  const expiresIn = secondsUntil(challenge?.expiresAt, now);
+  const resendIn = secondsUntil(challenge?.resendAvailableAt, now);
 
   useEffect(() => {
     inputRefs.current[0]?.focus();
+    const interval = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
+    return () => window.clearInterval(interval);
   }, []);
 
-  /* =========================================================
-     CODE HELPERS
-  ========================================================= */
+  if (!challenge) {
+    return <Navigate to="/auth/register" replace />;
+  }
 
-  function updateCode(
-    index: number,
-    value: string,
-  ) {
-    /*
-     * Only numbers are accepted.
-     */
-    const numericValue = value.replace(/\D/g, "");
+  const positions = Array.from(
+    { length: otpLength },
+    (_, index) => code[index] ?? "",
+  );
+  const complete = otpPattern.test(code);
 
-    if (!numericValue) {
+  function replaceCode(nextCode: string) {
+    setCode(
+      nextCode
+        .toUpperCase()
+        .replace(/\D/g, "")
+        .slice(0, otpLength),
+    );
+    setError("");
+  }
+
+  function updatePosition(index: number, value: string) {
+    const normalized = value.replace(/\D/g, "");
+
+    if (!normalized) {
       return;
     }
 
-    /*
-     * When a user pastes or enters multiple digits,
-     * distribute them across the remaining fields.
-     */
-    const nextDigits = [...digits];
-
-    numericValue
-      .slice(0, OTP_LENGTH - index)
+    const next = [...positions];
+    normalized
+      .slice(0, otpLength - index)
       .split("")
-      .forEach((digit, offset) => {
-        nextDigits[index + offset] = digit;
+      .forEach((character, offset) => {
+        next[index + offset] = character;
       });
-
-    const nextCode = nextDigits.join("");
-
-    onCodeChange?.(nextCode);
-
-    /*
-     * Move focus to the next available field.
-     */
-    const nextIndex = Math.min(
-      index + numericValue.length,
-      OTP_LENGTH - 1,
-    );
-
-    inputRefs.current[nextIndex]?.focus();
+    replaceCode(next.join(""));
+    inputRefs.current[
+      Math.min(index + normalized.length, otpLength - 1)
+    ]?.focus();
   }
 
   function handleKeyDown(
     index: number,
     event: React.KeyboardEvent<HTMLInputElement>,
   ) {
-    /*
-     * Backspace:
-     * - clear current digit if it exists
-     * - otherwise go to previous field
-     */
     if (event.key === "Backspace") {
-      if (digits[index]) {
-        const nextDigits = [...digits];
-
-        nextDigits[index] = "";
-
-        onCodeChange?.(nextDigits.join(""));
-
-        return;
-      }
-
-      if (index > 0) {
-        inputRefs.current[index - 1]?.focus();
-
-        const nextDigits = [...digits];
-
-        nextDigits[index - 1] = "";
-
-        onCodeChange?.(nextDigits.join(""));
-      }
-
+      event.preventDefault();
+      const next = [...positions];
+      const target = next[index] ? index : Math.max(0, index - 1);
+      next[target] = "";
+      replaceCode(next.join(""));
+      inputRefs.current[target]?.focus();
       return;
     }
 
-    /*
-     * Allow navigation with arrow keys.
-     */
-    if (
-      event.key === "ArrowLeft" &&
-      index > 0
-    ) {
+    if (event.key === "ArrowLeft" && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
 
-    if (
-      event.key === "ArrowRight" &&
-      index < OTP_LENGTH - 1
-    ) {
+    if (event.key === "ArrowRight" && index < otpLength - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   }
 
-  function handlePaste(
-    event: React.ClipboardEvent<HTMLInputElement>,
-  ) {
+  function handlePaste(event: React.ClipboardEvent<HTMLInputElement>) {
     event.preventDefault();
-
-    const pastedCode = event.clipboardData
+    const pasted = event.clipboardData
       .getData("text")
+      .toUpperCase()
       .replace(/\D/g, "")
-      .slice(0, OTP_LENGTH);
-
-    if (!pastedCode) {
-      return;
-    }
-
-    onCodeChange?.(pastedCode);
-
-    const focusIndex = Math.min(
-      pastedCode.length,
-      OTP_LENGTH - 1,
-    );
-
-    inputRefs.current[focusIndex]?.focus();
+      .slice(0, otpLength);
+    replaceCode(pasted);
+    inputRefs.current[Math.min(pasted.length, otpLength - 1)]?.focus();
   }
 
-  /* =========================================================
-     VISUAL STATE
-  ========================================================= */
-
-  /*
-   * A valid complete code is displayed in success state.
-   *
-   * If codeError exists, the six fields switch to the
-   * failed state.
-   */
-  const isComplete =
-    code.length === OTP_LENGTH;
-
-  const otpState = codeError
-    ? "failed"
-    : isComplete
-      ? "success"
-      : "default";
-
-  /* =========================================================
-     SUBMIT
-  ========================================================= */
-
-  function handleSubmit(
-    event: React.FormEvent<HTMLFormElement>,
-  ) {
+  async function verify(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!isComplete) {
+    if (!complete || expiresIn === 0) {
+      setError(
+        expiresIn === 0
+          ? "Ce code a expiré. Demandez un nouveau code."
+          : "Le code doit contenir 6 chiffres.",
+      );
       return;
     }
 
-    onVerify?.();
+    try {
+      await auth.verifyEmail(code);
+      navigate("/profile", { replace: true });
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : "Vérification impossible.",
+      );
+    }
+  }
+
+  async function resend() {
+    if (resendIn > 0 || isResending) {
+      return;
+    }
+
+    setIsResending(true);
+    setError("");
+
+    try {
+      await auth.resendEmailVerification();
+      setCode("");
+      setNow(Date.now());
+      inputRefs.current[0]?.focus();
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : "Renvoi du code impossible.",
+      );
+    } finally {
+      setIsResending(false);
+    }
   }
 
   return (
     <AuthLayout>
       <div className="flex min-h-full flex-col">
-
-        {/* =====================================================
-            HEADER
-        ====================================================== */}
-
-        <AuthHeader step={2} totalSteps={3} />
-
-        {/* =====================================================
-            MAIN
-        ====================================================== */}
-
-        <main
-          className="
-            flex
-            flex-1
-            items-center
-            justify-center
-            px-4
-            py-10
-
-            sm:px-6
-            sm:py-14
-          "
-        >
-          {/* ===================================================
-              RESPONSIVE CARD
-
-              Mobile:
-              no visible card so the page stays clean.
-
-              Tablet / Laptop:
-              bordered card creates a contained
-              authentication experience.
-          ==================================================== */}
-
-          <div
-            className="
-              w-full
-              max-w-md
-
-              sm:rounded-3xl
-              sm:border
-              sm:border-slate-200
-              sm:bg-white
-              sm:p-8
-              sm:shadow-sm
-
-              lg:p-10
-            "
-          >
-
-            {/* =================================================
-                INTRO
-            ================================================= */}
-
-            <div className="text-center">
-
-              {/* =================================================
-                  ICON
-              ================================================= */}
-
-              <div
-                className="
-                  mx-auto
-                  flex
-                  h-14
-                  w-14
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-emerald-50
-                  p-3
-                  text-emerald-700
-                "
-              >
-                <MailCheck className="h-6 w-6" />
-              </div>
-
-              {/* =================================================
-                  TITLE
-              ================================================= */}
-
-              <h1
-                className="
-                  mt-5
-                  text-2xl
-                  font-bold
-                  tracking-tight
-                  text-slate-950
-
-                  sm:text-3xl
-                "
-              >
-                Vérifiez votre adresse e-mail
-              </h1>
-
-              {/* =================================================
-                  DESCRIPTION
-              ================================================= */}
-
-              <p
-                className="
-                  mx-auto
-                  mt-3
-                  max-w-sm
-                  text-sm
-                  leading-6
-                  text-slate-500
-                "
-              >
-                En mode démonstration, saisissez un code de
-                vérification à
-              </p>
-
-              {/* =================================================
-                  EMAIL
-              ================================================= */}
-
-              <p
-                className="
-                  mt-1
-                  break-all
-                  text-sm
-                  font-semibold
-                  text-slate-900
-                "
-              >
-                {email || "votre adresse e-mail"}
-              </p>
+        <AuthHeader step={2} totalSteps={2} />
+        <main className="flex flex-1 items-center justify-center px-5 pb-10 pt-2 sm:px-8 lg:px-10">
+          <div className="w-full max-w-md text-center">
+            <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 text-emerald-700">
+              <MailCheck aria-hidden="true" className="h-6 w-6" />
             </div>
+            <h1 className="mt-5 text-2xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
+              Vérifiez votre adresse e-mail
+            </h1>
+            <p className="mt-3 text-sm leading-6 text-slate-500">
+              Nous avons envoyé un code de vérification à votre adresse e-mail.
+            </p>
+            <p className="mt-1 text-sm font-semibold text-slate-900">
+              {challenge.maskedEmail}
+            </p>
 
-            {/* =================================================
-                VERIFICATION FORM
-            ================================================= */}
-
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8"
-            >
-
-              {/* =================================================
-                  OTP LABEL
-              ================================================= */}
-
-              <div className="text-center">
-                <p
-                  className="
-                    text-sm
-                    font-medium
-                    text-slate-900
-                  "
-                >
-                  Code de vérification
-                </p>
-
-                <p
-                  className="
-                    mt-1
-                    text-xs
-                    text-slate-400
-                  "
-                >
-                  Entrez six chiffres
-                </p>
+            <form onSubmit={verify} className="mt-8">
+              <div className="flex justify-center gap-1.5 sm:gap-3">
+                {positions.map((character, index) => (
+                  <input
+                    key={index}
+                    ref={(element) => {
+                      inputRefs.current[index] = element;
+                    }}
+                    type="text"
+                    inputMode="numeric"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    autoComplete={index === 0 ? "one-time-code" : "off"}
+                    maxLength={1}
+                    value={character}
+                    placeholder="·"
+                    aria-label={`Caractère ${index + 1}`}
+                    aria-invalid={Boolean(error)}
+                    onChange={(event) =>
+                      updatePosition(index, event.target.value)
+                    }
+                    onKeyDown={(event) => handleKeyDown(index, event)}
+                    onPaste={handlePaste}
+                    className={`h-12 min-w-0 flex-1 rounded-xl border text-center text-lg font-bold uppercase outline-none transition focus:ring-4 sm:h-13 sm:w-12 sm:flex-none ${
+                      error
+                        ? "border-red-300 bg-red-50 text-red-700 focus:border-red-500 focus:ring-red-100"
+                        : complete
+                          ? "border-emerald-400 bg-emerald-50 text-emerald-800 focus:border-emerald-500 focus:ring-emerald-100"
+                          : "border-slate-200 bg-white text-[var(--heritia-blue)] focus:border-emerald-500 focus:ring-emerald-100"
+                    }`}
+                  />
+                ))}
               </div>
 
-              {/* =================================================
-                  OTP INPUTS
-              ================================================= */}
-
-              <div
-                className="
-                  mt-5
-                  flex
-                  items-center
-                  justify-center
-                  gap-1
-
-                  sm:gap-3
-                "
-              >
-                {digits.map((digit, index) => {
-
-                  const stateClasses =
-                    otpState === "success"
-                      ? `
-                        border-emerald-400
-                        bg-emerald-50
-                        text-emerald-800
-                        focus:border-emerald-500
-                        focus:ring-emerald-500/20
-                      `
-                      : otpState === "failed"
-                        ? `
-                          border-red-300
-                          bg-red-50
-                          text-red-700
-                          focus:border-red-500
-                          focus:ring-red-500/20
-                        `
-                        : `
-                          border-slate-200
-                          bg-white
-                          text-slate-950
-                          focus:border-emerald-500
-                          focus:ring-emerald-500/20
-                        `;
-
-                  return (
-                    <input
-                      key={index}
-                      ref={(element) => {
-                        inputRefs.current[index] =
-                          element;
-                      }}
-                      type="text"
-                      inputMode="numeric"
-                      pattern="[0-9]*"
-                      maxLength={1}
-                      value={digit}
-                      autoComplete={
-                        index === 0
-                          ? "one-time-code"
-                          : "off"
-                      }
-                      aria-label={`Chiffre ${index + 1}`}
-                      onChange={(event) =>
-                        updateCode(
-                          index,
-                          event.target.value,
-                        )
-                      }
-                      onKeyDown={(event) =>
-                        handleKeyDown(
-                          index,
-                          event,
-                        )
-                      }
-                      onPaste={handlePaste}
-                      className={`
-                        h-12
-                        w-12
-                        rounded-xl
-                        border
-                        text-center
-                        text-lg
-                        font-semibold
-                        outline-none
-                        transition-all
-                        duration-200
-
-                        focus:ring-4
-
-                        sm:h-12
-                        sm:w-12
-                        sm:rounded-xl
-
-                        ${stateClasses}
-                      `}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* =================================================
-                  CODE STATUS
-              ================================================= */}
-
-              {otpState === "success" && (
-                <p
-                  className="
-                    mt-3
-                    text-center
-                    text-xs
-                    font-medium
-                    text-emerald-600
-                  "
-                >
-                  Code saisi correctement.
-                </p>
-              )}
-
-              {otpState === "failed" && (
-                <p
-                  className="
-                    mt-3
-                    text-center
-                    text-xs
-                    font-medium
-                    text-red-600
-                  "
-                >
-                  {codeError ||
-                    "Le code de vérification est incorrect."}
-                </p>
-              )}
-
-              {/* =================================================
-                  VERIFY
-              ================================================= */}
-
-              <Button
-                type="submit"
-                disabled={
-                  isLoading ||
-                  !isComplete
-                }
-                className="mt-6 w-full"
-              >
-                {isLoading
-                  ? "Vérification..."
-                  : "Vérifier mon adresse"}
-
-                {!isLoading && (
-                  <ArrowRight className="h-4 w-4" />
-                )}
-              </Button>
-            </form>
-
-            {/* =================================================
-                RESEND
-            ================================================= */}
-
-            <div
-              className="
-                mt-6
-                text-center
-              "
-            >
-              <p
-                className="
-                  text-sm
-                  text-slate-500
-                "
-              >
-                Vous n'avez pas reçu le code ?
+              <p className="mt-4 text-xs text-slate-500">
+                6 chiffres.
               </p>
+
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-slate-600">
+                  <Clock3 aria-hidden="true" className="h-3.5 w-3.5" />
+                  Validité : {formatDuration(expiresIn)}
+                </span>
+                <span className="text-slate-500">
+                  5 tentatives maximum par code
+                </span>
+              </div>
+
+              {error && (
+                <p
+                  role="alert"
+                  className="mt-4 text-sm font-medium text-red-600"
+                >
+                  {error}
+                </p>
+              )}
 
               <button
-                type="button"
-                onClick={onResend}
-                disabled={isResending}
-                className="
-                  mt-1
-                  text-sm
-                  font-semibold
-                  text-emerald-700
-                  transition-colors
-
-                  hover:text-emerald-900
-                  hover:underline
-                  hover:underline-offset-4
-
-                  disabled:cursor-not-allowed
-                  disabled:opacity-50
-
-                  focus-visible:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-emerald-600
-                  focus-visible:ring-offset-2
-                "
+                type="submit"
+                disabled={!complete || auth.isLoading || expiresIn === 0}
+                className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
               >
+                {auth.isLoading
+                  ? "Vérification..."
+                  : "Vérifier et créer mon compte"}
+                {!auth.isLoading && (
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                )}
+              </button>
+            </form>
+
+            <div className="mt-6 border-t border-slate-100 pt-6">
+              <p className="text-sm text-slate-500">
+                Vous n'avez pas reçu le code ?
+              </p>
+              <button
+                type="button"
+                onClick={resend}
+                disabled={resendIn > 0 || isResending}
+                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
+              >
+                <RotateCw
+                  aria-hidden="true"
+                  className={`h-4 w-4 ${isResending ? "animate-spin" : ""}`}
+                />
                 {isResending
-                  ? "Envoi du code..."
-                  : "Renvoyer le code"}
+                  ? "Envoi en cours..."
+                  : resendIn > 0
+                    ? `Renvoyer dans ${formatDuration(resendIn)}`
+                    : "Renvoyer le code"}
               </button>
             </div>
 
-            {/* =================================================
-                BACK
-            ================================================= */}
-
-            <button
-              type="button"
-              onClick={onBack}
-              className="
-                mx-auto
-                mt-7
-                flex
-                items-center
-                gap-2
-                text-sm
-                font-medium
-                text-slate-500
-                transition-colors
-
-                hover:text-slate-900
-
-                focus-visible:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-emerald-600
-                focus-visible:ring-offset-2
-              "
+            <Link
+              to="/auth/register"
+              className="mx-auto mt-7 inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-900"
             >
-              <ArrowLeft className="h-4 w-4" />
-
-              Modifier mon adresse e-mail
-            </button>
-
-            {/* =================================================
-                SECURITY MESSAGE
-            ================================================= */}
-
-            <p
-              className="
-                mx-auto
-                mt-7
-                max-w-sm
-                text-center
-                text-[11px]
-                leading-5
-                text-slate-400
-              "
-            >
-              Si vous ne trouvez pas notre e-mail,
-              pensez à vérifier votre dossier
-              spam ou courrier indésirable.
-            </p>
-
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              Corriger mon adresse e-mail
+            </Link>
           </div>
         </main>
       </div>
     </AuthLayout>
   );
+}
+
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  return `${minutes}:${remainder.toString().padStart(2, "0")}`;
+}
+
+function secondsUntil(isoDate: string | undefined, now: number): number {
+  if (!isoDate) return 0;
+  return Math.max(0, Math.ceil((new Date(isoDate).getTime() - now) / 1000));
 }

@@ -3,11 +3,12 @@ import {
   ArrowRight,
   Award,
   BookOpenCheck,
+  Building2,
   CheckCircle2,
   CircleDashed,
-  Compass,
   FileText,
-  Pencil,
+  Gamepad2,
+  RefreshCw,
   Route,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -16,13 +17,10 @@ import { Link } from "react-router-dom";
 import { useCommunities } from "@/features/communities/context/CommunitiesContext";
 import { AUTH_INTERESTS } from "@/features/authentication/data/interests";
 import { RDC_PROVINCES } from "@/features/authentication/data/provinces";
-import { Avatar } from "@/shared/components/ui/Avatar";
+import { ConfirmDialog } from "@/shared/components/feedback/ConfirmDialog";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
 import { useAuth } from "@/shared/auth";
-import {
-  ProfileDetailsModal,
-  getProfileSummary,
-} from "@/shared/profile";
+import { getProfileSummary } from "@/shared/profile";
 import { useJourney } from "../../contexts/JourneyContext";
 
 const contributionLabels = {
@@ -43,18 +41,12 @@ function Metric({
   value: ReactNode;
 }) {
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-5">
+    <article data-scroll-reveal="fade-up" className="rounded-[24px] border border-[var(--heritia-blue-line)] bg-white p-5">
       <div className="flex items-start justify-between gap-4">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
-          {icon}
-        </span>
-        <strong className="text-2xl font-bold tracking-tight text-emerald-950">
-          {value}
-        </strong>
+        <p className="max-w-32 text-sm leading-tight text-[var(--heritia-blue-soft)]">{label}</p>
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--heritia-green-wash)] text-[var(--heritia-green)]">{icon}</span>
       </div>
-      <p className="mt-5 text-xs font-semibold uppercase tracking-[.12em] text-slate-500">
-        {label}
-      </p>
+      <strong className="mt-4 block text-2xl font-semibold text-[var(--heritia-blue)]">{value}</strong>
     </article>
   );
 }
@@ -67,7 +59,7 @@ function Panel({
   className?: string;
 }) {
   return (
-    <section className={`rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 ${className}`}>
+      <section data-scroll-reveal="fade-up" className={`rounded-[24px] border border-[var(--heritia-blue-line)] bg-white p-5 sm:p-6 ${className}`}>
       {children}
     </section>
   );
@@ -79,21 +71,21 @@ export function PlayerDashboard() {
     interests,
     province,
     profileLabel,
-    profileType,
     profileDetails,
-    updateProfileDetails,
+    playerOverview,
+    playerOverviewStatus,
+    playerOverviewError,
+    refreshPlayerOverview,
+    activatePlayerMode,
   } = useAuth();
   const journey = useJourney();
   const journeyBadges = journey.badges;
   const journeyExpeditions = journey.expeditions;
   const communities = useCommunities();
   const toast = useToast();
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [activationOpen, setActivationOpen] = useState(false);
+  const [activating, setActivating] = useState(false);
 
-  const startedCount = journey.state.startedIds.length;
-  const completedExpeditions = journeyExpeditions.filter(
-    (expedition) => journey.expeditionStatus(expedition) === "completed",
-  ).length;
   const activeExpedition = journeyExpeditions.find(
     (expedition) => journey.expeditionStatus(expedition) === "active",
   );
@@ -108,62 +100,145 @@ export function PlayerDashboard() {
   );
   const provinceName = RDC_PROVINCES.find((item) => item.id === province)?.name;
   const profileSummary = getProfileSummary(profileDetails);
+  const statistics = playerOverview?.statistics;
+  const independentExplorer =
+    playerOverview?.profileType === "independent"
+    && playerOverview.playerMode === "EXPLORER";
+
+  async function activateIndependentPlayer() {
+    setActivating(true);
+
+    try {
+      await activatePlayerMode();
+      toast.success(
+        "Mode joueur activé",
+        "Votre progression est maintenant reliée à ce compte, sans institution imposée.",
+      );
+    } catch (error) {
+      toast.error(
+        "Activation impossible",
+        error instanceof Error ? error.message : "Réessayez plus tard.",
+      );
+    } finally {
+      setActivating(false);
+    }
+  }
 
   return (
     <div className="space-y-6">
-      <header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 items-center gap-4">
-            <Avatar
-              src={user?.avatar}
-              name={user?.name}
-              size="xl"
-              shape="circle"
-              className="h-16 w-16 shrink-0 border-2 border-white ring-1 ring-slate-200 sm:h-20 sm:w-20"
+      {playerOverviewStatus === "loading" && !playerOverview && (
+        <Panel>
+          <div className="flex items-center gap-3 text-sm text-slate-600">
+            <RefreshCw
+              className="h-4 w-4 animate-spin text-emerald-800"
+              aria-hidden="true"
             />
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[.16em] text-emerald-800">
-                Tableau de bord
-              </p>
-              <h1 className="mt-1 truncate text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl">
-                {user?.name ?? "Votre espace"}
-              </h1>
-              <p className="mt-1 text-sm text-slate-500">
-                {profileLabel || user?.role} · Niveau {user?.level ?? 1}
+            Synchronisation de votre compte joueur.
+          </div>
+        </Panel>
+      )}
+
+      {playerOverviewStatus === "error" && (
+        <Panel>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="font-semibold text-red-900">
+                Données du joueur indisponibles
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-red-700">
+                {playerOverviewError}
               </p>
             </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              to="/profile/passport"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-50 px-4 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100"
+            <button
+              type="button"
+              onClick={() => void refreshPlayerOverview()}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-200 px-4 text-sm font-semibold text-red-800 transition hover:bg-red-50"
             >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              Mon Passeport
-            </Link>
-            <Link
-              to="/profile/settings"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-            >
-              <Pencil className="h-4 w-4" aria-hidden="true" />
-              Paramètres
-            </Link>
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              Réessayer
+            </button>
           </div>
+        </Panel>
+      )}
+
+      {independentExplorer && (
+        <Panel className="border-emerald-200 bg-emerald-50/55">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-900 text-white">
+                <Gamepad2 className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="font-semibold text-[var(--heritia-blue)]">
+                  Devenez un Gardien de la Mémoire
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-emerald-900/75">
+                  Activez les quiz, expéditions, badges et votre progression
+                  persistante. Votre compte reste indépendant et aucune
+                  institution ne vous sera attribuée automatiquement.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActivationOpen(true)}
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-emerald-900 px-5 text-sm font-bold text-white transition hover:bg-emerald-800"
+            >
+              Passer en mode joueur
+            </button>
+          </div>
+        </Panel>
+      )}
+
+      {playerOverview && playerOverview.affiliation.status !== "NONE" && (
+        <Panel>
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-800">
+              <Building2 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-semibold text-[var(--heritia-blue)]">
+                {playerOverview.affiliation.institution?.name
+                  ?? playerOverview.affiliation.declaredInstitutionName
+                  ?? "Établissement déclaré"}
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                {affiliationMessage(playerOverview.affiliation.status)}
+              </p>
+              {playerOverview.documentVerificationStatus !== "NOT_REQUIRED" && (
+                <p className="mt-2 text-xs font-semibold text-slate-500">
+                  Justificatifs : {documentStatusLabel(
+                    playerOverview.documentVerificationStatus,
+                  )}
+                </p>
+              )}
+            </div>
+          </div>
+        </Panel>
+      )}
+
+      <header className="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--heritia-green-line)] bg-[var(--heritia-green-soft)] px-3 py-1 text-xs text-[var(--heritia-green-ink)]"><span className="size-1.5 rounded-full bg-[var(--heritia-green)]" />Espace personnel</span>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--heritia-blue)] sm:text-3xl">Bienvenue, {user?.name?.trim().split(/\s+/)[0] ?? "Explorateur"}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--heritia-blue-soft)]">La progression des expéditions est actuellement conservée sur cet appareil. La synchronisation avec votre compte est en cours de développement.</p>
+          {profileLabel && <p className="mt-1 text-xs text-[var(--heritia-blue-soft)]">{profileLabel}</p>}
         </div>
+        <Link to="/explorer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[var(--heritia-green)] px-5 text-sm font-semibold text-white hover:bg-[var(--heritia-green-hover)]">Voir les contenus <ArrowRight className="size-4" /></Link>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Metric icon={<Route className="h-5 w-5" />} label="Expéditions commencées" value={startedCount} />
-        <Metric icon={<CheckCircle2 className="h-5 w-5" />} label="Expéditions terminées" value={completedExpeditions} />
-        <Metric icon={<BookOpenCheck className="h-5 w-5" />} label="Étapes découvertes" value={journey.completedCount} />
-        <Metric icon={<Award className="h-5 w-5" />} label="Badges obtenus" value={journey.badgeCount} />
+        <Metric icon={<Route className="h-5 w-5" />} label="Expéditions commencées" value={statistics?.expeditionsStarted ?? "—"} />
+        <Metric icon={<CheckCircle2 className="h-5 w-5" />} label="Expéditions terminées" value={statistics?.expeditionsCompleted ?? "—"} />
+        <Metric icon={<BookOpenCheck className="h-5 w-5" />} label="Activités terminées" value={statistics?.activitiesCompleted ?? "—"} />
+        <Metric icon={<Award className="h-5 w-5" />} label="Badges obtenus" value={statistics?.badgesEarned ?? "—"} />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,.65fr)]">
         <div className="space-y-5">
           <Panel>
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-emerald-950">
+              <h2 className="text-base font-semibold text-[var(--heritia-blue)]">
                 Parcours en cours
               </h2>
               <Link to="/profile/expeditions" className="text-xs font-bold text-emerald-800 hover:underline">
@@ -175,7 +250,7 @@ export function PlayerDashboard() {
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-emerald-700">À poursuivre</p>
-                    <h3 className="mt-1 text-xl font-semibold text-slate-950">{activeExpedition.title}</h3>
+                    <h3 className="mt-1 text-xl font-semibold text-[var(--heritia-blue)]">{activeExpedition.title}</h3>
                   </div>
                   <strong className="text-sm text-emerald-900">
                     {journey.expeditionProgress(activeExpedition)} %
@@ -208,7 +283,7 @@ export function PlayerDashboard() {
           </Panel>
 
           <Panel>
-            <h2 className="text-sm font-bold uppercase tracking-[.12em] text-emerald-950">
+            <h2 className="text-base font-semibold text-[var(--heritia-blue)]">
               Activité récente
             </h2>
             {journey.state.events.length ? (
@@ -241,10 +316,10 @@ export function PlayerDashboard() {
         <div className="space-y-5">
           <Panel>
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-emerald-950">
+              <h2 className="text-base font-semibold text-[var(--heritia-blue)]">
                 Contributions
               </h2>
-              <strong className="text-xl text-emerald-950">
+              <strong className="text-xl text-[var(--heritia-blue)]">
                 {communities.status === "loading" ? "—" : myContributions.length}
               </strong>
             </div>
@@ -272,21 +347,18 @@ export function PlayerDashboard() {
           <Panel>
             <div className="flex items-center gap-3">
               <CircleDashed className="h-5 w-5 text-slate-400" aria-hidden="true" />
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-emerald-950">Quiz et évaluations</h2>
+              <h2 className="text-base font-semibold text-[var(--heritia-blue)]">Quiz et évaluations</h2>
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-600">
               Aucun résultat validé n’est encore relié à votre profil.
             </p>
+            <Link to="/profile/quiz" className="mt-4 inline-flex text-sm font-semibold text-[var(--heritia-green)] hover:underline">Voir mes résultats</Link>
           </Panel>
 
           <Panel>
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-sm font-bold uppercase tracking-[.12em] text-emerald-950">Mon profil</h2>
-              {profileType && (
-                <button type="button" onClick={() => setProfileModalOpen(true)} className="text-xs font-bold text-emerald-800 hover:underline">
-                  Modifier
-                </button>
-              )}
+              <h2 className="text-base font-semibold text-[var(--heritia-blue)]">Mon profil</h2>
+              <Link to="/profile/account" className="text-xs font-bold text-[var(--heritia-green)] hover:underline">Voir le profil</Link>
             </div>
             {profileSummary.length ? (
               <dl className="mt-4 space-y-3">
@@ -321,7 +393,7 @@ export function PlayerDashboard() {
           <div className="flex items-start gap-3">
             <FileText className="mt-0.5 h-5 w-5 text-emerald-800" aria-hidden="true" />
             <div>
-              <h2 className="font-semibold text-slate-950">Passeport culturel</h2>
+              <h2 className="font-semibold text-[var(--heritia-blue)]">Passeport culturel</h2>
               <p className="mt-1 text-sm text-slate-600">
                 {journey.badgeCount} badge{journey.badgeCount === 1 ? "" : "s"} obtenu{journey.badgeCount === 1 ? "" : "s"} sur {journeyBadges.length} disponibles.
               </p>
@@ -333,18 +405,44 @@ export function PlayerDashboard() {
         </div>
       </Panel>
 
-      {profileType && (
-        <ProfileDetailsModal
-          open={profileModalOpen}
-          profileType={profileType}
-          initialValue={profileDetails}
-          onOpenChange={setProfileModalOpen}
-          onConfirm={(draft) => {
-            updateProfileDetails(draft.details);
-            toast.success("Informations du profil enregistrées");
-          }}
-        />
-      )}
+      <ConfirmDialog
+        open={activationOpen}
+        title="Activer le mode joueur ?"
+        description="Cette activation conserve votre compte, votre historique et vos préférences. Elle initialise une progression indépendante sans rattachement institutionnel."
+        confirmLabel={activating ? "Activation en cours" : "Activer le mode joueur"}
+        cancelLabel="Annuler"
+        onOpenChange={setActivationOpen}
+        onConfirm={activateIndependentPlayer}
+      />
     </div>
   );
+}
+
+function affiliationMessage(status: "DECLARED" | "VERIFIED" | "REVOKED") {
+  if (status === "VERIFIED") {
+    return "Votre rattachement a été vérifié par votre établissement.";
+  }
+
+  if (status === "REVOKED") {
+    return "Ce rattachement n'est plus actif. Contactez l'établissement si cette situation est incorrecte.";
+  }
+
+  return "Votre rattachement est enregistré. L'établissement doit encore vérifier vos informations scolaires.";
+}
+
+function documentStatusLabel(
+  status:
+    | "PENDING_REVIEW"
+    | "VERIFIED"
+    | "REVISION_REQUIRED"
+    | "REJECTED",
+) {
+  const labels = {
+    PENDING_REVIEW: "en cours d'examen par l'établissement",
+    VERIFIED: "vérifiés",
+    REVISION_REQUIRED: "document à remplacer",
+    REJECTED: "non validés",
+  } as const;
+
+  return labels[status];
 }

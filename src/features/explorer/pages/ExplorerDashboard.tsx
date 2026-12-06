@@ -51,7 +51,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
             <h1
               ref={titleRef}
               tabIndex={-1}
-              className="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1.06] tracking-tight text-emerald-950 focus:outline-none"
+              className="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[1.06] tracking-tight text-[var(--heritia-blue)] focus:outline-none"
             >
               {topic.title}
             </h1>
@@ -95,7 +95,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
             <GuardianAvatar className="h-6 w-6" /> HERITIA RDC · Explorer
           </p>
-          <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[1.04] tracking-tight text-emerald-950">
+          <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,6vw,5.5rem)] font-bold leading-[1.04] tracking-tight text-[var(--heritia-blue)]">
             Chaque chemin ouvre une mémoire.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
@@ -119,7 +119,7 @@ function ExplorerHeader({ topic }: { topic?: ExplorerTopic }) {
             </button>
           </div>
         </div>
-        <div className="relative min-h-72 overflow-hidden rounded-3xl bg-emerald-950 sm:min-h-96 lg:min-h-120">
+        <div className="relative min-h-72 overflow-hidden rounded-3xl bg-[var(--heritia-blue)] sm:min-h-96 lg:min-h-120">
           <SafeImage
             src={peopleImage}
             alt="Silhouettes réunies au coucher du soleil"
@@ -237,7 +237,7 @@ export function ExplorerDashboard() {
                     <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
                       Continuer le voyage
                     </p>
-                    <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl">
+                    <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl">
                       De la découverte à l’expérience
                     </h2>
                     <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">

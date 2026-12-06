@@ -10,7 +10,7 @@ export function ChronologyReferenceVisual({
   const media = referenceMedia[reference.id] ?? chronologyFallbackMedia;
   const territories = reference.id === "territories-through-time";
   return (
-    <figure className="relative grid min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[#f6f1ed] sm:min-h-96 lg:min-h-112 lg:grid-cols-[1.1fr_0.9fr]">
+    <figure className="relative grid min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[var(--heritia-memory-wash)] sm:min-h-96 lg:min-h-112 lg:grid-cols-[1.1fr_0.9fr]">
       <div
         className={`relative min-h-52 overflow-hidden ${territories ? "lg:order-2" : ""}`}
       >
@@ -31,7 +31,7 @@ export function ChronologyReferenceVisual({
             <span className="h-px flex-1 bg-[var(--chronicle-line)]" />
             <span className="h-2 w-2 rounded-full border border-[var(--chronicle-accent)]" />
           </div>
-          <p className="text-2xl font-bold leading-tight tracking-tight text-emerald-950 sm:text-3xl">
+          <p className="text-2xl font-bold leading-tight tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
             {reference.title}
           </p>
           <figcaption className="mt-4 text-xs leading-5 text-slate-600">

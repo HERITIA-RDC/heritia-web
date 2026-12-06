@@ -43,7 +43,7 @@ export function HistorySection({
       eyebrow="01 — Mémoire & temps"
       title="Remonter le fil de l’histoire"
       description="Une chronologie à construire à partir des récits et de leurs sources. Entrez par une période, puis suivez les liens vers les lieux et les voix."
-      className="bg-[#f8faf8]"
+      className="bg-[var(--heritia-surface)]"
     >
       {activeId === "colonial-era-independence" && (
         <div className="relative mb-10 min-h-72 overflow-hidden rounded-3xl bg-slate-900 sm:min-h-96">
@@ -71,7 +71,7 @@ export function HistorySection({
           >
             <span
               aria-hidden="true"
-              className="absolute -left-[calc(1.75rem+7px)] top-11 h-3 w-3 rounded-full border-2 border-emerald-800 bg-[#f8faf8] transition group-hover:bg-emerald-800 sm:-left-[calc(2.5rem+7px)]"
+              className="absolute -left-[calc(1.75rem+7px)] top-11 h-3 w-3 rounded-full border-2 border-emerald-800 bg-[var(--heritia-surface)] transition group-hover:bg-emerald-800 sm:-left-[calc(2.5rem+7px)]"
             />
             <span className="grid gap-2 sm:grid-cols-[5rem_1fr_auto] sm:items-baseline sm:gap-6">
               <span className="text-sm font-bold tracking-widest text-emerald-700">

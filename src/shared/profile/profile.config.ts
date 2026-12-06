@@ -192,6 +192,10 @@ export const PROFILE_OPTIONS = PROFILE_TYPES.map((type) => ({
   label: PROFILE_REQUIREMENTS[type].label,
 }));
 
+export const PLAYER_PROFILE_OPTIONS = PROFILE_OPTIONS.filter((option) =>
+  option.value === "pupil" || option.value === "student",
+);
+
 export const PROFILE_DESCRIPTION_MAX_LENGTH = 1000;
 
 export function isUserProfileType(value: string): value is UserProfileType {

@@ -3,6 +3,7 @@ export interface JourneyEvent {
   type: "start" | "step";
   expeditionId: string;
   stepId?: string;
+  answer?: string;
   at: string;
 }
 export interface JourneyState {

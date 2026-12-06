@@ -133,7 +133,7 @@ export function ChronologyDashboard() {
             <h1
               ref={headingRef}
               tabIndex={activePeriod || activeReference ? -1 : undefined}
-              className="mt-6 max-w-3xl text-[clamp(2.55rem,6vw,5.25rem)] font-bold leading-[1.05] tracking-tight text-emerald-950 focus:outline-none"
+              className="mt-6 max-w-3xl text-[clamp(2.55rem,6vw,5.25rem)] font-bold leading-[1.05] tracking-tight text-[var(--heritia-blue)] focus:outline-none"
             >
               {activePeriod?.title ??
                 activeReference?.title ??
@@ -184,7 +184,7 @@ export function ChronologyDashboard() {
           ) : activeReference ? (
             <ChronologyReferenceVisual reference={activeReference} />
           ) : (
-            <figure className="relative min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[#f5ebe7] sm:min-h-96 lg:min-h-120">
+            <figure className="relative min-h-72 overflow-hidden rounded-3xl border border-slate-200 bg-[var(--heritia-memory-wash)] sm:min-h-96 lg:min-h-120">
               <SafeImage
                 src={chronologyIllustration}
                 alt="Illustration symbolique d’une transmission entre générations"
@@ -192,13 +192,13 @@ export function ChronologyDashboard() {
                 height="1276"
                 className="absolute inset-y-0 right-0 h-full w-3/5 object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f5ebe7] via-[#f5ebe7]/90 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[var(--heritia-memory-wash)] via-[var(--heritia-memory-wash)]/90 to-transparent" />
               <div className="relative flex min-h-72 flex-col justify-between p-6 sm:min-h-96 sm:p-9 lg:min-h-120">
                 <p className="max-w-44 text-xs font-bold uppercase tracking-[0.18em] text-[var(--chronicle-ink)]">
                   Parcours chronologique
                 </p>
                 <div>
-                  <p className="text-5xl font-bold tracking-tight text-emerald-950 sm:text-6xl">
+                  <p className="text-5xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-6xl">
                     {String(historicalPeriods.length).padStart(2, "0")} repère
                     {historicalPeriods.length > 1 ? "s" : ""}
                   </p>
@@ -254,7 +254,7 @@ export function ChronologyDashboard() {
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {dataset.events.map((event) => (
                   <article key={event.id} className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <h2 className="text-lg font-bold text-emerald-950">{event.title}</h2>
+                    <h2 className="text-lg font-bold text-[var(--heritia-blue)]">{event.title}</h2>
                     {event.dates.start && (
                       <time className="mt-2 block text-xs font-semibold text-emerald-700">
                         {event.dates.start}
@@ -273,7 +273,7 @@ export function ChronologyDashboard() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
               Commencer le parcours
             </p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl">
+            <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl">
               Une période conduit à la suivante. Les histoires, elles, se
               croisent.
             </h2>

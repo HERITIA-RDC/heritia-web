@@ -1,4 +1,4 @@
-import heritiaSignature from "@/assets/images/logo-Herita2.png";
+import { LogoMark } from "@/shared/components/brand/LogoMark";
 import { Compass, LockKeyhole, SearchX, type LucideIcon } from "lucide-react";
 
 import { Button } from "@/shared/components/ui/Button";
@@ -336,13 +336,7 @@ export function EmptyState({
                 shadow-sm
               "
             >
-              <img
-                src={heritiaSignature}
-                alt=""
-                width={1024}
-                height={1024}
-                className="h-4 w-4 object-contain"
-              />
+              <LogoMark className="h-4 w-4" />
             </span>
           </div>
         </div>

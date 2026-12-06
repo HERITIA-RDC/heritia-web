@@ -58,7 +58,7 @@ export function CultureSection({
             </div>
           </div>
         ) : activeId === "traditions" ? (
-          <div className="relative min-h-80 overflow-hidden rounded-3xl bg-emerald-950">
+          <div className="relative min-h-80 overflow-hidden rounded-3xl bg-[var(--heritia-blue)]">
             <img
               src={hairImage}
               alt="Portrait artistique montrant une coiffure ornée de peignes"
@@ -79,12 +79,12 @@ export function CultureSection({
             </div>
           </div>
         ) : activePath ? (
-          <div className="flex min-h-80 flex-col justify-between rounded-3xl border border-emerald-900/10 bg-[#f4f8f5] p-8 sm:p-10">
+          <div className="flex min-h-80 flex-col justify-between rounded-3xl border border-emerald-900/10 bg-[var(--heritia-surface)] p-8 sm:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
               Sujet en cours
             </p>
             <div>
-              <h3 className="text-3xl font-bold tracking-tight text-emerald-950">
+              <h3 className="text-3xl font-bold tracking-tight text-[var(--heritia-blue)]">
                 {activePath.label}
               </h3>
               <p className="mt-4 max-w-md text-sm leading-7 text-slate-600">

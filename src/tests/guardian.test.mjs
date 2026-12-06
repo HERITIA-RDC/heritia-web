@@ -136,7 +136,7 @@ test("Preferences persist per account and reject corrupt values", () => {
   };
   preferences.save("a", chosen);
   assert.deepEqual(preferences.load("a"), chosen);
-  assert.equal(preferences.load("b").profileId, "compass");
+  assert.equal(preferences.load("b").profileId, "avatar-02");
   memory.set(
     "heritia.guardian.preferences.v1.corrupt",
     '{"narration":"yes","suggestions":false}',
@@ -144,7 +144,7 @@ test("Preferences persist per account and reject corrupt values", () => {
   assert.equal(preferences.load("corrupt").narration, true);
   assert.equal(preferences.load("corrupt").suggestions, false);
   memory.set("heritia.guardian.preferences.v1.corrupt", "invalid json");
-  assert.equal(preferences.load("corrupt").profileId, "compass");
+  assert.equal(preferences.load("corrupt").profileId, "avatar-02");
   assert.ok(
     [...memory.values()].every((value) => !value.includes("currentEntity")),
   );

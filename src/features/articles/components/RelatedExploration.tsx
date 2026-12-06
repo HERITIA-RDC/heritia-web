@@ -41,7 +41,7 @@ export function RelatedExploration({
       </p>
       <h2
         id="related-exploration-title"
-        className="mt-3 text-3xl font-bold tracking-tight text-slate-950"
+        className="mt-3 text-3xl font-bold tracking-tight text-[var(--heritia-blue)]"
       >
         Poursuivre l’exploration
       </h2>
@@ -58,7 +58,7 @@ export function RelatedExploration({
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 transition-colors group-hover:bg-emerald-100">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="mt-5 block text-sm font-bold text-slate-950">
+              <span className="mt-5 block text-sm font-bold text-[var(--heritia-blue)]">
                 {relation.title}
               </span>
               <span className="mt-2 block text-xs leading-5 text-slate-500">

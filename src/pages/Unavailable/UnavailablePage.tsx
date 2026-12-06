@@ -65,7 +65,7 @@ export function UnavailablePage({
               HERITIA / {context}
             </p>
           )}
-          <h1 className="mt-5 max-w-2xl text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-emerald-950">
+          <h1 className="mt-5 max-w-2xl text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--heritia-blue)]">
             {title ?? content.title}
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
@@ -94,7 +94,7 @@ export function UnavailablePage({
 
         <div
           aria-hidden="true"
-          className="relative order-1 min-h-64 overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-[#f5f8f5] sm:min-h-88 lg:order-2 lg:min-h-112"
+          className="relative order-1 min-h-64 overflow-hidden rounded-[2rem] border border-emerald-900/10 bg-[var(--heritia-surface)] sm:min-h-88 lg:order-2 lg:min-h-112"
         >
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(6,78,59,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(6,78,59,0.045)_1px,transparent_1px)] bg-size-[52px_52px]" />
           <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border border-emerald-800/10" />
@@ -137,7 +137,7 @@ export function UnavailablePage({
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-700" />
                 <span className="h-px flex-1 bg-emerald-900/20" />
               </div>
-              <p className="mt-4 text-sm font-bold leading-6 tracking-tight text-emerald-950">
+              <p className="mt-4 text-sm font-bold leading-6 tracking-tight text-[var(--heritia-blue)]">
                 {content.visualLabel}
               </p>
               <p className="mt-1 text-xs text-slate-500">HERITIA RDC</p>

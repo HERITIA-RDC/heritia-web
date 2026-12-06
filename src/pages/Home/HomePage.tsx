@@ -1,8 +1,11 @@
 import {
   ExplorationSection,
+  FeaturedExpeditions,
   HeritiaStats,
   Hero,
+  HomeGuardianTeaser,
   JoinAdventure,
+  TimelineTeaser,
   heroCriticalImages,
 } from "@/features/home";
 
@@ -18,9 +21,10 @@ import {
   type ArticleSummary,
 } from "@/features/articles";
 import { getPublicHeritiaStats, getPublishedWeeklyTreasures, usesCentralContentApi, type PublicHeritiaStats, type PublicWeeklyTreasure } from "@/services/public-content.api";
-import { WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
+import { formatTreasureDate, WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
 import { useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 
 function toWeeklyTreasure(
   article: ArticleSummary | undefined,
@@ -45,6 +49,7 @@ function toWeeklyTreasure(
 }
 
 function toPublishedWeeklyTreasure(treasure: PublicWeeklyTreasure): WeeklyTreasureData {
+  const sourceDate = formatTreasureDate(treasure.sourceDate);
   return {
     id: treasure.id,
     title: treasure.title,
@@ -52,9 +57,9 @@ function toPublishedWeeklyTreasure(treasure: PublicWeeklyTreasure): WeeklyTreasu
     image: treasure.imageUrl,
     category: { label: "Mémoire" },
     readingTime: `${Math.max(1, Math.ceil(treasure.story.split(/\s+/).length / 220))} min de lecture`,
-    period: treasure.sourceDate,
+    period: sourceDate,
     summary: treasure.description,
-    quickInfo: [treasure.sourcePlace, treasure.sourceDate],
+    quickInfo: [treasure.sourcePlace, sourceDate],
     href: `/articles/lire/${treasure.slug}`,
     featuredLabel: "Trésor de la semaine",
   };
@@ -73,6 +78,7 @@ export function Home() {
   const weeklyTreasure = central
     ? publishedTreasures.length ? toPublishedWeeklyTreasure(publishedTreasures[slot % publishedTreasures.length]!) : undefined
     : toWeeklyTreasure(featuredArticle);
+  const reducedMotion = useReducedMotion();
   const criticalImages = useCriticalImages(heroCriticalImages);
 
   useEffect(() => {
@@ -104,6 +110,14 @@ export function Home() {
       window.clearTimeout(rotationTimer);
     };
   }, [central]);
+
+  useEffect(() => {
+    if (!central || publishedTreasures.length < 2) return;
+    const next = publishedTreasures[(slot + 1) % publishedTreasures.length];
+    if (!next?.imageUrl) return;
+    const preload = new Image();
+    preload.src = next.imageUrl;
+  }, [central, publishedTreasures, slot]);
 
   const loadStats = useCallback(async () => {
     if (!central) return;
@@ -149,15 +163,26 @@ export function Home() {
     <main className="min-h-screen bg-white">
       <Hero onExplore={handleExplore} onDiscover={handleDiscover} />
 
+      <HomeGuardianTeaser />
+
       <ExplorationSection />
 
-      {weeklyTreasure && (
-        <WeeklyTreasureFromArticle
-          key={weeklyTreasure.id}
-          treasure={weeklyTreasure}
-          onNavigate={(href) => navigate(href)}
-        />
-      )}
+      <FeaturedExpeditions />
+
+      <TimelineTeaser />
+
+      <div className="grid min-w-0 overflow-hidden" aria-live="polite">
+        <AnimatePresence initial={false} mode="sync">
+          {weeklyTreasure && (
+            <TreasureSlide
+              key={weeklyTreasure.id}
+              treasure={weeklyTreasure}
+              reducedMotion={Boolean(reducedMotion)}
+              onNavigate={(href) => navigate(href)}
+            />
+          )}
+        </AnimatePresence>
+      </div>
 
       {central ? (
         <HeritiaStats
@@ -168,11 +193,34 @@ export function Home() {
         />
       ) : null}
 
-      <JoinAdventure
-      // onCreateAccount={handleCreateAccount}
-      // onLogin={handleLogin}
-      />
+      <JoinAdventure />
     </main>
+  );
+}
+
+function TreasureSlide({
+  treasure,
+  reducedMotion,
+  onNavigate,
+}: {
+  treasure: WeeklyTreasureData;
+  reducedMotion: boolean;
+  onNavigate: (href: string) => void;
+}) {
+  const isPresent = useIsPresent();
+  return (
+    <motion.div
+      className="min-w-0 [grid-area:1/1]"
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.8, ease: "easeInOut" }}
+      style={{ pointerEvents: isPresent ? "auto" : "none" }}
+      aria-hidden={!isPresent}
+      inert={!isPresent}
+    >
+      <WeeklyTreasureFromArticle treasure={treasure} onNavigate={onNavigate} />
+    </motion.div>
   );
 }
 

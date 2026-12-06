@@ -1,0 +1,102 @@
+{
+  "title": "Frequently asked questions",
+  "introduction": "Find answers to the most frequently asked questions about HERITIA, your account, cultural activities and the platform's features.",
+  "categories": [
+    {
+      "id": "general",
+      "title": "General",
+      "questions": [
+        { "id": "general-01", "question": "What is HERITIA?", "answer": "HERITIA is a digital platform dedicated to discovering, preserving and passing on Congolese historical and cultural heritage." },
+        { "id": "general-02", "question": "Who is HERITIA for?", "answer": "HERITIA is for anyone interested in Congolese heritage, particularly pupils, students, teachers, researchers, cultural institutions and members of the diaspora." },
+        { "id": "general-03", "question": "Do I need to create an account to use HERITIA?", "answer": "Public resources can be viewed without an account. Some personalised features, however, require registration." },
+        { "id": "general-04", "question": "Is HERITIA free?", "answer": "Access conditions for the different features are indicated on the platform. Any paid feature that may be offered must be clearly presented before it is used." },
+        { "id": "general-05", "question": "Can I use HERITIA from another country?", "answer": "Yes. HERITIA is intended to be accessible to Congolese communities and people interested in their heritage wherever they are, subject to technical access conditions." }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Account and authentication",
+      "questions": [
+        { "id": "account-01", "question": "How do I create an account?", "answer": "Go to the registration page, choose your profile type, complete the requested information and follow the verification steps." },
+        { "id": "account-02", "question": "Can I sign in with Google or Apple?", "answer": "When these options are available, you can use your Google or Apple account to authenticate on HERITIA." },
+        { "id": "account-03", "question": "Why do I need to verify my email address?", "answer": "This verification confirms that you have access to the address provided and helps keep your account secure." },
+        { "id": "account-04", "question": "I have not received my verification code. What should I do?", "answer": "Check your email address, look in your spam folder and use the option to resend the code when it becomes available." },
+        { "id": "account-05", "question": "I have forgotten my password. How can I recover it?", "answer": "Use the “Forgot password” option on the sign-in page and follow the recovery instructions." },
+        { "id": "account-06", "question": "Can I change my personal information?", "answer": "Yes. Information that can be changed is available in the settings of your personal space. Some changes may require additional verification." }
+      ]
+    },
+    {
+      "id": "profiles",
+      "title": "Profiles and players",
+      "questions": [
+        { "id": "profiles-01", "question": "What is a HERITIA player?", "answer": "A player is a user who takes part in HERITIA's educational and interactive experiences, with a system of progress, rewards and cultural discoveries." },
+        { "id": "profiles-02", "question": "What is the difference between an independent user and an affiliated player?", "answer": "An independent user uses HERITIA without being attached to an institution. An affiliated player is associated with an establishment or institution and can access activities authorised by it." },
+        { "id": "profiles-03", "question": "Can I become a player without belonging to an institution?", "answer": "Yes. An independent user can activate player mode from their personal space when this option is available for their account." },
+        { "id": "profiles-04", "question": "Do I need to create a new account to become a player?", "answer": "No. Switching to player mode is done from your existing account." }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "The Guardian of Memory",
+      "questions": [
+        { "id": "guardian-01", "question": "What is the Guardian of Memory?", "answer": "The Guardian of Memory is a digital companion designed to support users as they discover cultural heritage." },
+        { "id": "guardian-02", "question": "Can I choose my Guardian?", "answer": "Yes. You can select your Guardian from the avatars offered in your personal space." },
+        { "id": "guardian-03", "question": "Can I change my Guardian?", "answer": "Yes. You can change your selection in the corresponding settings." },
+        { "id": "guardian-04", "question": "Can the Guardian be wrong?", "answer": "Yes. A digital assistant's answers may contain inaccuracies. You are advised to consult the historical and documentary sources associated with important information." },
+        { "id": "guardian-05", "question": "Are my profile avatar and my Guardian the same?", "answer": "Not necessarily. Your avatar represents your profile, while your Guardian accompanies you in your cultural experiences." }
+      ]
+    },
+    {
+      "id": "exploration",
+      "title": "Exploration and activities",
+      "questions": [
+        { "id": "exploration-01", "question": "What can I discover in Explore?", "answer": "The Explore section lets you discover, among other things, the stories, kingdoms, languages and peoples of the Congo." },
+        { "id": "exploration-02", "question": "What is an expedition?", "answer": "An expedition is a cultural or educational discovery experience organised around a subject, place or theme." },
+        { "id": "exploration-03", "question": "How do I earn badges?", "answer": "Badges reward certain achievements, activities or stages of progress, according to the conditions defined for each badge." },
+        { "id": "exploration-04", "question": "What is the Treasure of the Week?", "answer": "The Treasure of the Week is a featured cultural selection intended to encourage the discovery of an element of heritage." },
+        { "id": "exploration-05", "question": "How can I track my progress?", "answer": "Your personal space lets you view the progress information and achievements available for your profile." }
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Cultural Passport",
+      "questions": [
+        { "id": "passport-01", "question": "What is the Cultural Passport?", "answer": "The Cultural Passport is a personal digital document representing a player's cultural journey within HERITIA.\n\nIt lets them find their discoveries, achievements and stages of progress." },
+        { "id": "passport-02", "question": "Does each Cultural Passport have a unique identifier?", "answer": "Yes. Each passport has an individual identifier that distinguishes it from other passports." },
+        { "id": "passport-03", "question": "Is the Cultural Passport an official travel document?", "answer": "No. It is exclusively a cultural and educational digital document specific to HERITIA. It does not replace any administrative or travel document." },
+        { "id": "passport-04", "question": "Can I transfer my Cultural Passport to someone else?", "answer": "No. The Cultural Passport is personal and associated with its holder." }
+      ]
+    },
+    {
+      "id": "institutions",
+      "title": "Institutions and establishments",
+      "questions": [
+        { "id": "institutions-01", "question": "Can my school or university join HERITIA?", "answer": "Interested establishments can follow the institutional registration procedure and provide the requested information and documents." },
+        { "id": "institutions-02", "question": "What if my establishment is not on the list?", "answer": "You can enter its name when this option is offered. Its identification and association with your account may require verification." },
+        { "id": "institutions-03", "question": "Who verifies my affiliation?", "answer": "Verification is carried out by people authorised to manage your institution or by the relevant HERITIA managers, depending on your situation." },
+        { "id": "institutions-04", "question": "Why is my affiliation pending?", "answer": "Some information or supporting documents may need to be checked before you can access resources reserved for your institution." },
+        { "id": "institutions-05", "question": "Can I communicate with my institution?", "answer": "The available communication features depend on your profile, affiliation and applicable permissions." }
+      ]
+    },
+    {
+      "id": "contributions",
+      "title": "Content and contributions",
+      "questions": [
+        { "id": "contributions-01", "question": "Where does the published information come from?", "answer": "HERITIA draws on documentary resources and cultural, historical and educational contributions. Available references must accompany the relevant content." },
+        { "id": "contributions-02", "question": "Can I suggest a correction?", "answer": "Yes. You can report an error or submit a proposed correction through the contact methods provided." },
+        { "id": "contributions-03", "question": "Can I contribute to HERITIA?", "answer": "People and institutions wishing to contribute can contact the HERITIA team or use the contribution spaces corresponding to their profile." },
+        { "id": "contributions-04", "question": "Can I reuse HERITIA content?", "answer": "Reuse depends on the rights and licences associated with each item of content. Consult the terms of use and the notices specific to the resource concerned." }
+      ]
+    },
+    {
+      "id": "privacy-help",
+      "title": "Privacy and support",
+      "questions": [
+        { "id": "privacy-help-01", "question": "Is my personal information public?", "answer": "Personal information is not intended to be made public by default. Its visibility depends on the features used, your settings and the applicable rules." },
+        { "id": "privacy-help-02", "question": "How do I request the deletion of my account?", "answer": "Use the options available in your personal space or contact HERITIA through its official support channel." },
+        { "id": "privacy-help-03", "question": "How do I report a technical problem?", "answer": "Contact HERITIA support, describing the problem, the page concerned and, if necessary, attaching a screenshot that contains no sensitive information." },
+        { "id": "privacy-help-04", "question": "My question is not on this list. What should I do?", "answer": "Consult the user documentation or contact the HERITIA team." }
+      ]
+    }
+  ]
+}

@@ -28,53 +28,13 @@ export function MegaMenuCard({
 
         rounded-2xl
 
-        bg-linear-to-br
-        from-emerald-700
-        via-emerald-600
-        to-green-500
+        bg-[var(--heritia-blue)]
 
         p-8
 
         text-white
       "
     >
-      {/* Glow */}
-      <div
-        className="
-          absolute
-
-          -right-20
-          -top-20
-
-          h-56
-          w-56
-
-          rounded-full
-
-          bg-white/10
-
-          blur-3xl
-        "
-      />
-
-      <div
-        className="
-          absolute
-
-          -bottom-16
-          -left-16
-
-          h-48
-          w-48
-
-          rounded-full
-
-          bg-white/10
-
-          blur-3xl
-        "
-      />
-
       {/* Content */}
       <div className="relative z-10">
         {card.eyebrow && (

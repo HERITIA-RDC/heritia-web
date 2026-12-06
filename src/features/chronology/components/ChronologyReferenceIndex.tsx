@@ -19,7 +19,7 @@ export function ChronologyReferenceIndex({
         </p>
         <h2
           id="chronology-reference-index-title"
-          className="mt-3 text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl"
+          className="mt-3 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
         >
           Des repères pour relier les époques.
         </h2>
@@ -58,7 +58,7 @@ export function ChronologyReferenceIndex({
                   <span className="h-2 w-2 rounded-full bg-[var(--chronicle-accent)]" />
                   <span className="h-px flex-1 bg-[var(--chronicle-line)]" />
                 </div>
-                <h3 className="flex items-start justify-between gap-2 text-xl font-bold tracking-tight text-emerald-950">
+                <h3 className="flex items-start justify-between gap-2 text-xl font-bold tracking-tight text-[var(--heritia-blue)]">
                   {reference.title}
                   <ArrowUpRight
                     aria-hidden="true"

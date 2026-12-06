@@ -41,7 +41,7 @@ export function ChronologyPeriod({
           </p>
           <h2
             id="period-context-title"
-            className="mt-4 text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl"
+            className="mt-4 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
           >
             {period.title}
           </h2>
@@ -66,7 +66,7 @@ export function ChronologyPeriod({
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-800">
             Suivre les liens
           </p>
-          <h3 className="mt-3 text-xl font-bold text-emerald-950">
+          <h3 className="mt-3 text-xl font-bold text-[var(--heritia-blue)]">
             D’autres portes sur cette époque
           </h3>
           <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -107,7 +107,7 @@ export function ChronologyPeriod({
           </p>
           <h3
             id="chronology-reading-title"
-            className="mt-4 text-2xl font-bold tracking-tight text-emerald-950 sm:text-3xl"
+            className="mt-4 text-2xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-3xl"
           >
             Lire les premiers repères
           </h3>

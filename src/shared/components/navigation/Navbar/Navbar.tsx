@@ -4,7 +4,7 @@ import { cn } from "@/shared/utils/cn";
 import { NavbarCenter } from "./NavbarCenter";
 import { NavbarLeft } from "./NavbarLeft";
 import { NavbarRight } from "./NavbarRight";
-import { SearchOverlay } from "./Search";
+import { Search, SearchOverlay } from "./Search";
 import { LogoutConfirmationProvider } from "@/shared/auth";
 
 interface NavbarProps {
@@ -34,18 +34,23 @@ export function Navbar({ className }: NavbarProps) {
       <header
         ref={navbarRef}
         className={cn(
-          "sticky top-0 z-50 w-full border-b border-slate-200 bg-white/90 backdrop-blur-xl",
+          "sticky top-0 z-50 w-full border-b border-[var(--heritia-blue-line)] bg-white/95 backdrop-blur-xl",
           className,
         )}
       >
         <div
-          className="mx-auto flex h-20 w-full max-w-7xl min-w-0 items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8"
+          className="flex h-16 w-full min-w-0 items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:px-8"
         >
           <NavbarLeft />
 
           <NavbarCenter />
 
+          <Search className="hidden w-64 2xl:block" />
+
           <NavbarRight />
+        </div>
+        <div className="border-t border-[var(--heritia-blue-line)] px-4 py-2.5 sm:px-6 lg:px-8 2xl:hidden">
+          <Search />
         </div>
       </header>
 

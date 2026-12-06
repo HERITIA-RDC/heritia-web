@@ -155,7 +155,7 @@ export function GuardianPanel({
       ? "var(--heritia-museum-accent)"
       : context.currentModule === "Chronologie"
         ? "var(--heritia-memory-accent)"
-        : "#065f46";
+        : "var(--heritia-green-hover)";
 
   return (
     <Dialog.Root
@@ -174,7 +174,7 @@ export function GuardianPanel({
         >
           <header className="shrink-0 border-b border-slate-200 bg-gradient-to-br from-emerald-50/80 via-white to-white p-4 sm:p-6">
             <div className="flex items-start gap-3">
-              <GuardianAvatar className="h-14 w-14 shadow-[0_8px_24px_#04785715] sm:h-16 sm:w-16" />
+              <GuardianAvatar className="h-14 w-14 sm:h-16 sm:w-16" />
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-800">
                   Une présence à vos côtés
@@ -264,7 +264,7 @@ export function GuardianPanel({
                   <p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-800">
                     Votre fil d’exploration
                   </p>
-                  <h3 className="mt-3 text-2xl font-semibold leading-tight text-emerald-950">
+                  <h3 className="mt-3 text-2xl font-semibold leading-tight text-[var(--heritia-blue)]">
                     {context.currentEntity?.title ??
                       "Chaque découverte ouvre un chemin."}
                   </h3>
@@ -336,7 +336,7 @@ export function GuardianPanel({
             {view === "conversation" && (
               <section aria-label="Conversation" className="space-y-6">
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-emerald-950">
+                  <h3 className="text-lg font-semibold text-[var(--heritia-blue)]">
                     Le fil de vos questions
                   </h3>
                   {conversation.messages.length > 0 && (

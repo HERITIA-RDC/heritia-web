@@ -14,7 +14,7 @@ export function NatureSection({
       eyebrow="Nature & biodiversité"
       title="Observer le vivant"
       description="Une porte vers les milieux naturels, les espèces et les savoirs associés. Les fiches localisées attendent leurs données et références."
-      className="bg-[#f7f9f7]"
+      className="bg-[var(--heritia-surface)]"
     >
       <div className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white md:grid-cols-[1fr_0.9fr]">
         <div className="relative min-h-80 bg-slate-100">

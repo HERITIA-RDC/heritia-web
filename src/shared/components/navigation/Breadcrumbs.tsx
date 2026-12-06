@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { explorerTopics } from "@/features/explorer/data/explorer-catalog";
 import { chronologyMenu } from "./Navbar/config/chronology";
 import { userDestinations } from "@/features/user/data/user-content";
+import { useDocumentLanguage } from "@/features/institutional/language";
 
 type Crumb = { label: string; to?: string };
 
@@ -48,10 +49,21 @@ function readableSegment(segment: string): string {
   return normalized.charAt(0).toLocaleUpperCase("fr") + normalized.slice(1);
 }
 
-function trail(pathname: string): Crumb[] {
+function trail(pathname: string, language: "fr" | "en"): Crumb[] {
   const parts = pathname.split("/").filter(Boolean);
   if (!parts.length) return [];
   const home: Crumb = { label: "Accueil", to: "/" };
+  const englishDocumentTitles: Record<string, string> = {
+    "a-propos": "About HERITIA",
+    mission: "Our mission",
+    faq: "FAQ",
+    documentation: "Documentation",
+    conditions: "Terms of use",
+    confidentialite: "Privacy policy",
+  };
+  if (language === "en" && englishDocumentTitles[parts[0]]) {
+    return [{ label: "Home", to: "/" }, { label: englishDocumentTitles[parts[0]] }];
+  }
 
   if (parts[0] === "explorer") {
     const topic = explorerTopics.find((item) => item.slug === parts[1]);
@@ -121,7 +133,8 @@ function trail(pathname: string): Crumb[] {
 
 export function Breadcrumbs() {
   const { pathname } = useLocation();
-  const crumbs = trail(pathname);
+  const { language } = useDocumentLanguage();
+  const crumbs = trail(pathname, language);
   if (!crumbs.length) return null;
   const parent = crumbs[crumbs.length - 2];
 

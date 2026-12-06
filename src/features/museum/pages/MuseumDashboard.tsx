@@ -68,7 +68,7 @@ function MuseumHero() {
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--heritia-museum-accent)]">
             <Landmark className="h-4 w-4" /> HERITIA RDC · Musée
           </p>
-          <h1 className="mt-6 max-w-xl text-[clamp(2.7rem,6vw,5.4rem)] font-bold leading-[1.02] tracking-tight text-slate-950">
+          <h1 className="mt-6 max-w-xl text-[clamp(2.7rem,6vw,5.4rem)] font-bold leading-[1.02] tracking-tight text-[var(--heritia-blue)]">
             Entrez dans les collections.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
@@ -118,7 +118,7 @@ function MuseumOverview() {
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--heritia-museum-accent)]">
             Trois portes d’entrée
           </p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl">
             Observer, relier, transmettre.
           </h2>
           <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-[var(--heritia-museum-line)] bg-[var(--heritia-museum-line)] md:grid-cols-3">
@@ -138,7 +138,7 @@ function MuseumOverview() {
                     className="mt-10 h-6 w-6 text-[var(--heritia-museum-accent)]"
                     aria-hidden="true"
                   />
-                  <h3 className="mt-5 text-xl font-semibold text-slate-950">
+                  <h3 className="mt-5 text-xl font-semibold text-[var(--heritia-blue)]">
                     {section.label}
                   </h3>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -160,7 +160,7 @@ function MuseumOverview() {
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--heritia-museum-accent)]">
               Provenance avant présentation
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--heritia-blue)]">
               Deux origines de données clairement séparées.
             </h2>
             <p className="mt-5 text-sm leading-7 text-slate-600">
@@ -222,7 +222,7 @@ function MuseumSectionView({
           </span>
           <h1
             tabIndex={-1}
-            className="mt-6 text-4xl font-bold tracking-tight text-slate-950 outline-none sm:text-5xl"
+            className="mt-6 text-4xl font-bold tracking-tight text-[var(--heritia-blue)] outline-none sm:text-5xl"
           >
             {section.label}
           </h1>

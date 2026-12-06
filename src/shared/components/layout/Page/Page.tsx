@@ -282,7 +282,7 @@ export function Page({
                       font-bold
                       tracking-tight
 
-                      text-slate-950
+                      text-[var(--heritia-blue)]
 
                       sm:text-4xl
 
