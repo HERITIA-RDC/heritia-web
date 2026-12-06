@@ -17,16 +17,14 @@ const explorationSectionSource = await readFile(
 
 test("les chiffres HERITIA viennent de l’API centrale et suivent le trésor", () => {
   assert.match(homeSource, /getPublicHeritiaStats/);
-  assert.ok(homeSource.indexOf("<HeritiaStats") > homeSource.indexOf("<WeeklyTreasureFromArticle"));
+  assert.ok(homeSource.indexOf("<HeritiaStats") > homeSource.indexOf("<TreasureSlide"));
   assert.doesNotMatch(statsSource, /\+12K|10 000|10000 membres/);
 });
 
-test("la section garde les mêmes largeurs et marges que le trésor", () => {
-  assert.match(statsSource, /w-\[90%\]/);
-  assert.match(statsSource, /lg:w-\[82%\]/);
-  assert.match(statsSource, /xl:w-\[80%\]/);
-  assert.match(statsSource, /mt-10/);
-  assert.match(statsSource, /mb-12/);
+test("la section des chiffres suit les gouttières de l’accueil", () => {
+  assert.match(statsSource, /max-w-7xl px-4 sm:px-6/);
+  assert.match(statsSource, /lg:px-8/);
+  assert.doesNotMatch(statsSource, /w-\[90%\]|lg:w-\[82%\]|xl:w-\[80%\]/);
 });
 
 test("aucune estimation n’est affichée lorsque les données sont indisponibles", () => {
@@ -47,15 +45,15 @@ test("la section des chiffres reste plate et sans ancien libellé de vérificati
   assert.doesNotMatch(statsSource, /Indicateurs vérifiés/i);
   assert.doesNotMatch(statsSource, /shadow-/);
   assert.match(statsSource, /gap-px/);
-  assert.match(statsSource, /from-\[#14483f\] to-\[#28566b\]/);
+  assert.match(statsSource, /bg-\[var\(--heritia-blue\)\]/);
   assert.doesNotMatch(statsSource, /via-\[/);
-  assert.match(statsSource, /border-amber-200 bg-amber-50 text-amber-700/);
-  assert.match(statsSource, /border-blue-200 bg-blue-50 text-blue-700/);
-  assert.match(statsSource, /border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700/);
+  assert.match(statsSource, /border-slate-200 bg-slate-50 text-slate-500/);
+  assert.doesNotMatch(statsSource, /border-fuchsia-200|border-blue-200/);
   assert.doesNotMatch(statsSource, /hover:-translate-y-1/);
 });
 
-test("les dix portes utilisent une grille mobile de deux colonnes sans surtitre", () => {
-  assert.match(explorationSectionSource, /grid-cols-2/);
+test("les dix portes restent lisibles sur mobile et s'organisent en deux colonnes ensuite", () => {
+  assert.match(explorationSectionSource, /grid-cols-1/);
+  assert.match(explorationSectionSource, /sm:grid-cols-2/);
   assert.doesNotMatch(explorationSectionSource, /Dix portes vers notre mémoire/);
 });

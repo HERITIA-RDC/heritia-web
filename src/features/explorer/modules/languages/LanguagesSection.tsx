@@ -34,11 +34,11 @@ export function LanguagesSection({
       eyebrow="04 — Langues & oralité"
       title="Écouter ce qui se transmet"
       description="La future collection linguistique réunira des fiches et, lorsque disponibles, des enregistrements dont l’origine sera indiquée."
-      className="bg-[#f8faf8]"
+      className="bg-[var(--heritia-surface)]"
     >
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <div className="pb-2">
-          <p className="max-w-sm text-2xl font-bold leading-snug tracking-tight text-emerald-950 sm:text-3xl">
+          <p className="max-w-sm text-2xl font-bold leading-snug tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
             Une langue ouvre sur des personnes, des lieux et des mémoires.
           </p>
           {!active && (

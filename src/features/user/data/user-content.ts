@@ -1,14 +1,41 @@
 import type { LucideIcon } from "lucide-react";
-import { Award, BookOpen, Compass, HelpCircle, Settings, UserRound } from "lucide-react";
+import {
+  Award,
+  Bell,
+  BookOpen,
+  Building2,
+  Compass,
+  ChartNoAxesCombined,
+  Heart,
+  History,
+  HelpCircle,
+  LayoutDashboard,
+  MessageSquare,
+  ShieldCheck,
+  Settings,
+  Star,
+  Route,
+  UserRound,
+} from "lucide-react";
 
 export interface UserDestination { label: string; href: string; icon: LucideIcon }
 
 export const userDestinations: UserDestination[] = [
-  { label: "Mon profil", href: "/profile", icon: UserRound },
+  { label: "Vue générale", href: "/profile", icon: LayoutDashboard },
+  { label: "Profil", href: "/profile/account", icon: UserRound },
+  { label: "Mon Gardien", href: "/profile/guardian", icon: Star },
+  { label: "Carte de vie", href: "/profile/life-map", icon: Route },
   { label: "Passeport culturel", href: "/profile/passport", icon: BookOpen },
   { label: "Mes badges", href: "/profile/badges", icon: Award },
+  { label: "Statistiques", href: "/profile/progress", icon: ChartNoAxesCombined },
+  { label: "Activités", href: "/profile/activities", icon: History },
+  { label: "Favoris", href: "/profile/favorites", icon: Heart },
   { label: "Mes expéditions", href: "/profile/expeditions", icon: Compass },
+  { label: "Mon établissement", href: "/profile/institution", icon: Building2 },
+  { label: "Messages", href: "/profile/messages", icon: MessageSquare },
+  { label: "Notifications", href: "/profile/notifications", icon: Bell },
   { label: "Paramètres", href: "/profile/settings", icon: Settings },
+  { label: "Sécurité", href: "/profile/settings/security", icon: ShieldCheck },
   { label: "Centre d'aide", href: "/help", icon: HelpCircle },
 ];
 

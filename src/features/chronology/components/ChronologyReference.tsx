@@ -20,7 +20,7 @@ export function ChronologyReference({
           </p>
           <h2
             id="reference-context-title"
-            className="mt-4 text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl"
+            className="mt-4 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
           >
             {reference.title}
           </h2>

@@ -12,7 +12,7 @@ export function ArticlesHero() {
             <BookOpenText className="h-4 w-4" aria-hidden="true" />
             La couche éditoriale de HERITIA
           </p>
-          <h1 className="mt-5 text-4xl font-bold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl lg:leading-[1.04]">
+          <h1 className="mt-5 text-4xl font-bold tracking-[-0.04em] text-[var(--heritia-blue)] sm:text-5xl lg:text-6xl lg:leading-[1.04]">
             Des récits pour relier la mémoire
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
@@ -22,7 +22,7 @@ export function ArticlesHero() {
           </p>
           <a
             href="#articles-content"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-8 hover:text-emerald-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-4"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-8 hover:text-[var(--heritia-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-4"
           >
             Entrer dans les récits
             <ArrowDown className="h-4 w-4" aria-hidden="true" />

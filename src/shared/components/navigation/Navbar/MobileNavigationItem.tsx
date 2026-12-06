@@ -71,18 +71,18 @@ export function MobileNavigationItem({
 
           px-4
           py-3.5
-          lg:py-1
+
 
           text-[15px]
           font-semibold
 
-          text-slate-700
+          text-[var(--heritia-blue)]
 
           transition-all
           duration-200
 
-          hover:bg-emerald-50
-          hover:text-emerald-700
+          hover:bg-[var(--heritia-blue-wash)]
+          hover:text-[var(--heritia-blue)]
 
           focus-visible:outline-none
           focus-visible:ring-2
@@ -115,11 +115,11 @@ export function MobileNavigationItem({
     >
       {/* Main item */}
       {item.href ? (
-        <div className="flex items-center rounded-xl hover:bg-emerald-50">
+        <div className="flex items-center rounded-xl hover:bg-[var(--heritia-blue-wash)]">
           <Link
             to={item.href}
             onClick={handleNavigate}
-            className="min-w-0 flex-1 rounded-xl px-4 py-3.5 text-[15px] font-semibold text-slate-700 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 lg:py-1"
+            className="min-w-0 flex-1 rounded-xl px-4 py-3.5 text-[15px] font-semibold text-[var(--heritia-blue)] hover:text-[var(--heritia-blue)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 "
           >
             {item.label}
           </Link>
@@ -129,7 +129,7 @@ export function MobileNavigationItem({
             aria-label={`Afficher les rubriques ${item.label}`}
             aria-expanded={open}
             aria-controls={`mobile-submenu-${item.id}`}
-            className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-[var(--heritia-blue-wash)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <ChevronDown
               className={cn(
@@ -158,20 +158,20 @@ export function MobileNavigationItem({
 
           px-4
           py-3.5
-          lg:py-1
+
 
           text-left
 
           text-[15px]
           font-semibold
 
-          text-slate-700
+          text-[var(--heritia-blue)]
 
           transition-all
           duration-200
 
-          hover:bg-emerald-50
-          hover:text-emerald-700
+          hover:bg-[var(--heritia-blue-wash)]
+          hover:text-[var(--heritia-blue)]
 
           focus-visible:outline-none
           focus-visible:ring-2
@@ -450,7 +450,7 @@ function MobileSubNavigationItem({
         transition-all
         duration-200
 
-        hover:bg-emerald-50
+        hover:bg-[var(--heritia-blue-wash)]
 
         focus-visible:outline-none
         focus-visible:ring-2
@@ -489,8 +489,8 @@ function MobileSubNavigationItem({
             transition-all
             duration-200
 
-            group-hover:bg-emerald-50
-            group-hover:text-emerald-700
+            group-hover:bg-[var(--heritia-blue-wash)]
+            group-hover:text-[var(--heritia-blue)]
 
             group-focus-visible:bg-emerald-50
             group-focus-visible:text-emerald-700
@@ -520,12 +520,12 @@ function MobileSubNavigationItem({
             text-sm
             font-semibold
 
-            text-slate-700
+            text-[var(--heritia-blue)]
 
             transition-colors
             duration-200
 
-            group-hover:text-emerald-700
+            group-hover:text-[var(--heritia-blue)]
             group-focus-visible:text-emerald-700
           "
         >

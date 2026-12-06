@@ -26,7 +26,7 @@ function MemoryMap() {
             <MapPinned className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-lg font-bold text-emerald-950">
+            <h2 className="text-lg font-bold text-[var(--heritia-blue)]">
               Carte culturelle
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-600">
@@ -144,7 +144,7 @@ export function PassportPage() {
               name={user?.name}
               size="xl"
               shape="circle"
-              className="h-20 w-20 shrink-0 border-[3px] border-white/75 shadow-lg sm:h-24 sm:w-24"
+              className="h-20 w-20 shrink-0 sm:h-24 sm:w-24"
             />
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-200">
@@ -163,7 +163,7 @@ export function PassportPage() {
               <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
                 Niveau du compte
               </p>
-              <p className="mt-1 text-xl font-semibold">{user?.level ?? 1}</p>
+              <p className="mt-1 text-xl font-semibold">{user?.level ?? "—"}</p>
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">

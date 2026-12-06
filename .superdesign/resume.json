@@ -512,6 +512,166 @@
         }
       },
       "updatedAt": "2026-11-18T12:49:03.8906802Z"
+    },
+    "personal-space": {
+      "targetKind": "existing-ui",
+      "projectId": "cc9cc66a-90a2-459f-827f-8a973e0fd2c5",
+      "baselineDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3",
+      "activeDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "167478f7-8d8c-48e6-b19b-7c28cd4d8cc5",
+        "b6d8d5ab-293e-4d6d-b4e4-8960769308d2",
+        "64e86db9-8a65-40ce-a3ee-60a825c8a52a",
+        "be947f25-bf10-4264-a799-5e5390a42a90",
+        "73662bb9-c999-4cb0-a526-e5f8ff657ea6",
+        "heritia-web-personal-logo"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "heritia-web-personal-logo",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/cc9cc66a-90a2-459f-827f-8a973e0fd2c5/brand-assets/heritia-web-personal-logo/logo-Herita2.png",
+          "sourcePath": "src/assets/images/logo-Herita2.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/index.css",
+        "src/features/user/components/UserLayout.tsx",
+        "src/features/user/components/UserParts.tsx",
+        "src/features/user/pages/ProfilePage.tsx",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx",
+        "src/features/user/data/user-content.ts",
+        "src/shared/components/navigation/Navbar/Navbar.tsx",
+        "src/shared/components/navigation/Footer/Footer.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "26a58ad04092cbf0de760f38dd56a14c93aaabf25aec94f8871b323a909267ff",
+        "src/index.css": "caa8c3793ed5427b372b6f62006577993ea65acb3f766a07f0b1e356d9e7da8a",
+        "src/features/user/components/UserLayout.tsx": "1776fdb7090bf54ac546101ec6979b1ddaf9fa59962aa5e1bf720a05ab76659f",
+        "src/features/user/components/UserParts.tsx": "34166eecf915f11dc999f4847ef8e4743e6ee5846bead88ffc8f20036576f0c7",
+        "src/features/user/pages/ProfilePage.tsx": "ecf4c17819ad74c27dc8bc84c5d2e89bfc52ea5ecc7d11a2b182c255f66eb40e",
+        "src/features/user/components/dashboard/PlayerDashboard.tsx": "4fb6c30626f0f5168870b0140bec33bc8bd32163bf0681dcf19c25b06b31ca59",
+        "src/features/user/data/user-content.ts": "5f0277880f723f30e2fa73a9d8b5e112d214c7bcf212b1bae751d8d544f92419",
+        "src/shared/components/navigation/Navbar/Navbar.tsx": "63a58286fbc9699dad8fa72be3d9549bbf8ce98419fd9dc8a52cf9d51d352e55",
+        "src/shared/components/navigation/Footer/Footer.tsx": "7e28a90603077e05f2a06988f70fda1c6292a135f03f3d851cf15e53f5012b3f"
+      },
+      "components": [],
+      "drafts": {
+        "dd344305-2087-402e-8e2e-d3da9eacf5e3": {
+          "title": "Tableau de bord personnel HERITIA",
+          "visualDirection": "Sidebar bleu nuit et header interne suivant les captures Figma",
+          "currentVersion": 2
+        },
+        "302c5731-8b3a-41bf-8587-96c2ecf08f56": {
+          "title": "Profile",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "b3e1afcd-4b59-4775-8c6a-2873a9865fbf": {
+          "title": "Progress",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "17c4ea62-c8e2-41a9-883b-5fba6cec84a6": {
+          "title": "Expeditions",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "4daba5d6-9485-47ff-a096-6df4cba0e3fa": {
+          "title": "Quiz",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "1d38c991-aeed-4060-91c2-7b6f632cfb52": {
+          "title": "Badges",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "3309b6e1-f573-4968-aa26-85948f81619f": {
+          "title": "Passport",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "8eca561a-1be8-47fd-bb89-9c788057b3f4": {
+          "title": "Activities",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "2aadc0fc-e82b-40f9-a97d-bc717b7f543c": {
+          "title": "Institution",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "c7eb0fc8-990d-4443-b396-bc75c36ca875": {
+          "title": "Messages",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "dd45d5ba-73e8-4cf6-b488-edc731490607": {
+          "title": "Notifications",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "4a6f1351-52ab-4681-b22c-9c8e7c7cb2bb": {
+          "title": "Favorites",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "d11b2899-065a-4363-9a17-7610945eaaa7": {
+          "title": "Help",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "58594b97-9804-4906-8749-e3b85eb8218f": {
+          "title": "Guardian",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "1fdaf3d9-bbc4-4bab-be25-9f9792b27687": {
+          "title": "Settings",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        },
+        "ac513237-86e1-4664-a64e-30451d39333a": {
+          "title": "Security",
+          "visualDirection": "Espace personnel HERITIA, coque bleu nuit et cartes blanc/vert",
+          "currentVersion": 1,
+          "parentDraftId": "dd344305-2087-402e-8e2e-d3da9eacf5e3"
+        }
+      },
+      "updatedAt": "2026-12-03T16:07:38.662021+00:00",
+      "flowDrafts": {
+        "profile": "302c5731-8b3a-41bf-8587-96c2ecf08f56",
+        "progress": "b3e1afcd-4b59-4775-8c6a-2873a9865fbf",
+        "expeditions": "17c4ea62-c8e2-41a9-883b-5fba6cec84a6",
+        "quiz": "4daba5d6-9485-47ff-a096-6df4cba0e3fa",
+        "badges": "1d38c991-aeed-4060-91c2-7b6f632cfb52",
+        "passport": "3309b6e1-f573-4968-aa26-85948f81619f",
+        "activities": "8eca561a-1be8-47fd-bb89-9c788057b3f4",
+        "institution": "2aadc0fc-e82b-40f9-a97d-bc717b7f543c",
+        "messages": "c7eb0fc8-990d-4443-b396-bc75c36ca875",
+        "notifications": "dd45d5ba-73e8-4cf6-b488-edc731490607",
+        "favorites": "4a6f1351-52ab-4681-b22c-9c8e7c7cb2bb",
+        "help": "d11b2899-065a-4363-9a17-7610945eaaa7",
+        "guardian": "58594b97-9804-4906-8749-e3b85eb8218f",
+        "settings": "1fdaf3d9-bbc4-4bab-be25-9f9792b27687",
+        "security": "ac513237-86e1-4664-a64e-30451d39333a"
+      }
     }
   }
 }

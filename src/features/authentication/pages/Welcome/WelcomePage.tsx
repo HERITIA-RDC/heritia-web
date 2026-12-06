@@ -104,7 +104,7 @@ export function WelcomePage () {
                 font-bold
                 leading-[1.08]
                 tracking-tight
-                text-slate-950
+                text-[var(--heritia-blue)]
 
                 sm:text-4xl
                 lg:text-[2.75rem]

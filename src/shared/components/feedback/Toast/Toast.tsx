@@ -20,7 +20,7 @@ export interface ToastProps {
 
 const variantConfig = {
   success: {
-    surface: "border-emerald-200 bg-emerald-50/95 text-emerald-950",
+    surface: "border-emerald-200 bg-emerald-50/95 text-[var(--heritia-blue)]",
     description: "text-emerald-800",
     role: "status" as const,
   },

@@ -8,11 +8,11 @@ export function GuardianPage() {
   const { setGuardianOpen } = useNavbar();
   return (
     <section className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-24">
-      <GuardianAvatar className="h-24 w-24 shadow-[0_12px_40px_#04785718]" />
+      <GuardianAvatar className="h-24 w-24" />
       <p className="mt-6 text-xs font-bold uppercase tracking-[.18em] text-emerald-800">
         {profile.name} · À vos côtés
       </p>
-      <h1 className="mt-4 text-4xl font-bold tracking-tight text-emerald-950 sm:text-5xl">
+      <h1 className="mt-4 text-4xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-5xl">
         {identity.name}
       </h1>
       <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-600">

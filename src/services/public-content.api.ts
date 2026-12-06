@@ -51,6 +51,7 @@ export interface PublicExpeditionStep {
   description: string;
   content: string;
   task: string;
+  quiz?: string;
   checkpoint: string;
   location?: string;
   media?: string;

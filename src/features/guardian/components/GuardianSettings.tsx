@@ -56,17 +56,17 @@ export function GuardianSettings() {
       className="space-y-7"
     >
       <fieldset>
-        <legend className="text-lg font-semibold text-emerald-950">
+        <legend className="text-lg font-semibold text-[var(--heritia-blue)]">
           Choisissez la présence qui vous accompagne
         </legend>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Une même identité, tout au long de votre parcours.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-5 rounded-3xl bg-gradient-to-b from-emerald-50 to-white p-4 sm:p-6">
+        <div className="mt-6 flex flex-wrap justify-center gap-5 rounded-3xl border border-[var(--heritia-blue-line)] bg-[var(--heritia-surface)] p-4 sm:p-6">
           {guardianProfiles.map((profile) => (
             <label
               key={profile.id}
-              className="relative flex w-32 cursor-pointer flex-col items-center text-center"
+              className="relative flex w-32 cursor-pointer flex-col items-center rounded-xl p-2 text-center has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--heritia-green)]"
             >
               <input
                 type="radio"
@@ -80,9 +80,7 @@ export function GuardianSettings() {
                 }}
                 className="peer sr-only"
               />
-              <span className="rounded-full p-2 transition duration-300 peer-checked:bg-white peer-checked:shadow-[0_8px_32px_#04785725] peer-checked:ring-2 peer-checked:ring-emerald-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-emerald-700">
-                <GuardianAvatar profile={profile} className="h-20 w-20" />
-              </span>
+              <GuardianAvatar profile={profile} className="h-20 w-20" />
               <span className="mt-3 text-sm font-semibold text-slate-900">
                 {profile.name}
               </span>

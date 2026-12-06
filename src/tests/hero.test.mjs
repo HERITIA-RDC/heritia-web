@@ -10,6 +10,10 @@ const imageSource = await readFile(
   new URL("../features/home/components/Hero/hero-images.ts", import.meta.url),
   "utf8",
 );
+const compositionSource = await readFile(
+  new URL("../features/home/components/Hero/hero-compositions.ts", import.meta.url),
+  "utf8",
+);
 const explorationSource = await readFile(
   new URL("../features/home/components/Exploration/ExplorationCard.tsx", import.meta.url),
   "utf8",
@@ -28,29 +32,42 @@ test("le Hero propose cinq récits illustrés et synchronisés toutes les quinze
   assert.match(heroSource, /story\.description/);
 });
 
-test("la galerie reprend une composition éditoriale nette sans ancien effet de nuage", () => {
-  assert.match(heroSource, /const imageSlots = \[/);
-  assert.match(heroSource, /border border-white\/40/);
-  assert.doesNotMatch(heroSource, /border-\[3px\] border-white/);
+test("les cinq récits ont chacun cinq positions et une sortie propres", () => {
+  for (const id of ["traditions-vivantes", "figures-historiques", "culture-en-mouvement", "territoires-memoire", "faune-congolaise"]) {
+    assert.match(compositionSource, new RegExp(`"${id}": \\{`));
+  }
+  assert.equal(compositionSource.match(/position: "/g)?.length, 25);
+  assert.equal(compositionSource.match(/^    exit: \{/gm)?.length, 5);
+  assert.match(heroSource, /slot\.position/);
+  assert.match(heroSource, /mode="sync"/);
+  assert.match(heroSource, /duration: reduceMotion \? 0 : 1, ease: "easeInOut"/);
+  assert.match(heroSource, /preloadStoryImages\(heroStories\[next\]\)/);
+  assert.match(heroSource, /Promise\.all\(story\.images\.map/);
+  assert.match(heroSource, /border-0 bg-transparent p-0 shadow-none ring-0/);
+  assert.doesNotMatch(heroSource, /border-white\/40|ring-slate-900|bg-slate-100/);
+  assert.doesNotMatch(heroSource, /absolute inset-\[7%\]/);
   assert.match(heroSource, /rounded-\[1\.35rem\]/);
   assert.doesNotMatch(heroSource, /heritia-hero-belt|heritia-hero-belt-window/);
   assert.doesNotMatch(globalStyles, /heritia-hero-belt-down|mask-image/);
 });
 
-test("les apparitions combinent pop-up, morphing liquide et réduction des mouvements", () => {
+test("les récits restent navigables avec un mouvement réduit", () => {
   assert.match(heroSource, /AnimatePresence/);
   assert.match(heroSource, /useReducedMotion/);
-  assert.match(heroSource, /clipPath/);
-  assert.match(heroSource, /filter: "blur\(12px\)"/);
-  assert.match(heroSource, /scale: 0\.82/);
+  assert.match(heroSource, /setPaused/);
+  assert.match(heroSource, /aria-label=\{paused \?/);
+  assert.match(heroSource, /paused \|\| reduceMotion/);
+  assert.match(heroSource, /sr-only focus:not-sr-only/);
+  assert.match(heroSource, /Afficher le récit suivant/);
+  assert.doesNotMatch(heroSource, /Choisir un récit du hero|Afficher :|<Pause|<Play/);
+  assert.doesNotMatch(heroSource, /clipPath|filter: "blur|scale: 0\.82/);
 });
 
-test("les icônes de l’exploration utilisent des fonds pleins et variés", () => {
-  assert.match(explorationSource, /bg-emerald-700 text-white/);
-  assert.match(explorationSource, /bg-orange-600 text-white/);
-  assert.match(explorationSource, /bg-violet-700 text-white/);
-  assert.match(explorationSource, /bg-blue-700 text-white/);
-  assert.match(explorationSource, /bg-fuchsia-700 text-white/);
-  assert.doesNotMatch(explorationSource, /bg-emerald-50 text-emerald-800/);
+test("les portes d’exploration gardent une lecture uniforme", () => {
+  assert.match(explorationSource, /border-\[var\(--heritia-blue-line\)\] bg-white/);
+  assert.match(explorationSource, /heritia-home-card/);
+  assert.match(globalStyles, /\.heritia-home-card:hover\s*\{\s*transform: scale\(1\.03\)/);
+  assert.match(globalStyles, /transition: transform 250ms ease-in-out/);
+  assert.doesNotMatch(explorationSource, /bg-violet-700|bg-fuchsia-700/);
   assert.doesNotMatch(explorationSource, /top-0 h-1\.5/);
 });

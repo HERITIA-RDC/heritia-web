@@ -23,7 +23,7 @@ export function ArticleResources({ resources }: { resources: ArticleResource[] }
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">
         Pour aller plus loin
       </p>
-      <h2 id="article-resources-title" className="mt-3 text-2xl font-bold tracking-tight text-slate-950">
+      <h2 id="article-resources-title" className="mt-3 text-2xl font-bold tracking-tight text-[var(--heritia-blue)]">
         Ressources liées
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">

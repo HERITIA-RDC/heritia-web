@@ -115,7 +115,9 @@ export function Avatar({
             variant,
           }),
           !showImage && backgroundColor,
-          className
+          className,
+          showImage && shape !== "square" && shape !== "rounded" &&
+            "heritia-avatar border-0 p-0 ring-0 shadow-none bg-transparent"
         )}
         {...props}
       >
@@ -123,7 +125,7 @@ export function Avatar({
           <img
             src={src}
             alt={alt ?? name ?? "Avatar"}
-            className="h-full w-full object-cover"
+            className="block h-full w-full border-0 p-0 m-0 object-cover object-center"
             onError={() => setHasError(true)}
             {...imageProps}
           />

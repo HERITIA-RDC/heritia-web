@@ -26,7 +26,7 @@ export function GuardianAvatar({
       aria-hidden="true"
       data-guardian-profile={selected.id}
       className={cn(
-        "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800",
+        "heritia-avatar relative inline-flex h-8 w-8 aspect-square shrink-0 items-center justify-center overflow-hidden rounded-full border-0 bg-transparent p-0 shadow-none ring-0 text-[var(--heritia-green)]",
         className,
       )}
     >
@@ -34,11 +34,15 @@ export function GuardianAvatar({
         <img
           src={asset}
           alt=""
-          width={1024}
-          height={1024}
+          loading={preview ? "lazy" : "eager"}
           decoding="async"
           onError={() => setFailedAsset(asset)}
-          className="h-[76%] w-[76%] object-contain"
+          className={cn(
+            "absolute block max-w-none border-0 p-0 m-0 object-cover object-center",
+            selected.id === "heritia"
+              ? "inset-0 h-full w-full"
+              : "-left-[40%] -top-[40%] h-[180%] w-[180%]",
+          )}
         />
       ) : (
         <Compass className="h-[55%] w-[55%]" strokeWidth={1.4} />

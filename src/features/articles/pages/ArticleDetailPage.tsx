@@ -115,7 +115,7 @@ export function ArticleDetailPage() {
               ? "Démonstration éditoriale"
               : article.category.label}
           </p>
-          <h1 className="mt-4 text-balance text-4xl font-bold tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+          <h1 className="mt-4 text-balance text-4xl font-bold tracking-[-0.035em] text-[var(--heritia-blue)] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
             {article.title}
           </h1>
           {article.subtitle && (
@@ -176,7 +176,7 @@ export function ArticleDetailPage() {
                 return (
                   <h2
                     key={block.id}
-                    className="pt-5 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl"
+                    className="pt-5 text-2xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-3xl"
                   >
                     {block.text}
                   </h2>
@@ -187,7 +187,7 @@ export function ArticleDetailPage() {
                 return (
                   <blockquote
                     key={block.id}
-                    className="rounded-2xl bg-emerald-50 px-6 py-7 text-lg leading-8 text-emerald-950"
+                    className="rounded-2xl bg-emerald-50 px-6 py-7 text-lg leading-8 text-[var(--heritia-blue)]"
                   >
                     <p>{block.text}</p>
                     {block.attribution && (
@@ -219,7 +219,7 @@ export function ArticleDetailPage() {
             >
               <h2
                 id="article-sources-title"
-                className="text-2xl font-bold tracking-tight text-slate-950"
+                className="text-2xl font-bold tracking-tight text-[var(--heritia-blue)]"
               >
                 Sources et références
               </h2>

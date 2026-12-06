@@ -54,7 +54,7 @@ function Metric({ label, value, icon }: { label: string; value: ReactNode; icon:
     <article className="rounded-2xl border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between gap-4">
         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">{icon}</span>
-        <strong className="text-2xl font-bold text-emerald-950">{value}</strong>
+        <strong className="text-2xl font-bold text-[var(--heritia-blue)]">{value}</strong>
       </div>
       <p className="mt-4 text-xs font-semibold text-slate-500">{label}</p>
     </article>
@@ -90,14 +90,14 @@ export function InstitutionDashboard() {
       <header className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-emerald-950 text-white sm:h-16 sm:w-16">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--heritia-blue)] text-white sm:h-16 sm:w-16">
               <Building2 className="h-7 w-7" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[.16em] text-emerald-800">
                 {details ? institutionLabels[details.type] : "Profil institutionnel"}
               </p>
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-3xl">
                 {details?.institutionName || user?.name || "Votre institution"}
               </h1>
               {details?.address && (
@@ -129,7 +129,7 @@ export function InstitutionDashboard() {
         <div className="space-y-5">
           <Panel>
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-lg font-semibold text-slate-950">Identité institutionnelle</h2>
+              <h2 className="text-lg font-semibold text-[var(--heritia-blue)]">Identité institutionnelle</h2>
               <button type="button" onClick={() => setProfileModalOpen(true)} className="text-xs font-bold text-emerald-800 hover:underline">Modifier</button>
             </div>
             {details ? (
@@ -159,7 +159,7 @@ export function InstitutionDashboard() {
 
           <Panel>
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-lg font-semibold text-slate-950">Suivi des contributions</h2>
+              <h2 className="text-lg font-semibold text-[var(--heritia-blue)]">Suivi des contributions</h2>
               <Link to="/communautes/mes-contributions" className="text-xs font-bold text-emerald-800 hover:underline">Voir tout</Link>
             </div>
             {communities.status === "loading" ? (
@@ -191,7 +191,7 @@ export function InstitutionDashboard() {
         </div>
 
         <div className="space-y-5">
-          <section className="rounded-2xl bg-emerald-950 p-5 text-white sm:p-6">
+          <section className="rounded-2xl bg-[var(--heritia-blue)] p-5 text-white sm:p-6">
             <h2 className="text-xs font-bold uppercase tracking-[.16em] text-emerald-100">Actions rapides</h2>
             <div className="mt-5 space-y-3">
               <Link to="/communautes/contribuer" className="flex min-h-12 items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-semibold hover:bg-white/10">
@@ -210,7 +210,7 @@ export function InstitutionDashboard() {
             <div className="flex items-start gap-3">
               <FileCheck2 className="mt-0.5 h-5 w-5 text-emerald-800" aria-hidden="true" />
               <div>
-                <h2 className="font-semibold text-slate-950">Documents privés</h2>
+                <h2 className="font-semibold text-[var(--heritia-blue)]">Documents privés</h2>
                 <p className="mt-1 text-xs leading-5 text-slate-500">Un document fourni n’est considéré vérifié qu’après validation.</p>
               </div>
             </div>

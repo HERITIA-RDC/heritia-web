@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FragmentFrame } from "@/shared/components/progression";
 import { useJourney, type ExpeditionStatus } from "../contexts/JourneyContext";
@@ -14,6 +15,7 @@ const statusText: Record<ExpeditionStatus, string> = {
 };
 
 export function ExpeditionsPage() {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const journey = useJourney();
   const { resource, reload } = useExpeditions();
   const journeyExpeditions = journey.expeditions;
@@ -44,7 +46,7 @@ export function ExpeditionsPage() {
           description="Les parcours validés apparaîtront ici après leur publication par HERITIA."
         />
       )}
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid min-w-0 gap-6 min-[700px]:grid-cols-2 min-[1200px]:grid-cols-3">
         {journeyExpeditions.map((expedition, index) => {
           const status = journey.expeditionStatus(expedition);
           const progress = journey.expeditionProgress(expedition);
@@ -83,7 +85,7 @@ export function ExpeditionsPage() {
                 onAnimationComplete={journey.finishExpeditionUnlock}
               >
                 <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                  <div className="relative h-48 overflow-hidden bg-emerald-950 sm:h-56">
+                  <div className="relative h-48 overflow-hidden bg-[var(--heritia-blue)] sm:h-56">
                     <img
                       loading="lazy"
                       src={expedition.image}
@@ -95,13 +97,13 @@ export function ExpeditionsPage() {
                       <p className="text-xs font-bold uppercase tracking-[.18em]">
                         {expedition.theme}
                       </p>
-                      <span className="rounded-full border border-white/30 bg-emerald-950/70 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                      <span className="rounded-full border border-white/30 bg-[var(--heritia-blue)]/70 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
                         {statusText[status]}
                       </span>
                     </div>
                   </div>
                   <div className="p-5 sm:p-6">
-                    <h2 className="text-2xl font-semibold text-slate-950">
+                    <h2 className="text-2xl font-semibold text-[var(--heritia-blue)]">
                       {expedition.title}
                     </h2>
                     <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -160,6 +162,9 @@ export function ExpeditionsPage() {
                                   <p className="mt-1 text-sm leading-6 text-slate-600">
                                     {step.description}
                                   </p>
+                                  {step.content && <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{step.content}</p>}
+                                  {step.task && <p className="mt-3 text-sm font-medium text-slate-800">Consigne : {step.task}</p>}
+                                  {step.quiz && !done && <label className="mt-3 block text-sm font-medium text-slate-800">{step.quiz}<input type="text" value={answers[step.id] ?? ""} onChange={(event) => setAnswers((current) => ({ ...current, [step.id]: event.target.value }))} maxLength={2000} className="mt-2 block w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Votre réponse" /></label>}
                                 </div>
                                 <span className="text-xs font-semibold text-emerald-800">
                                   {done ? "Découverte" : "À découvrir"}
@@ -168,8 +173,9 @@ export function ExpeditionsPage() {
                               {!done && (
                                 <button
                                   onClick={() =>
-                                    journey.completeStep(expedition.id, step.id)
+                                    journey.completeStep(expedition.id, step.id, answers[step.id])
                                   }
+                                  disabled={Boolean(step.quiz && !answers[step.id]?.trim())}
                                   className="mt-3 rounded-full border border-emerald-700 px-4 py-2 text-xs font-semibold text-emerald-900 hover:bg-emerald-50"
                                 >
                                   Valider cette étape
@@ -181,7 +187,7 @@ export function ExpeditionsPage() {
                       </div>
                     )}
                     {status === "completed" && (
-                      <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-950">
+                      <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-[var(--heritia-blue)]">
                         Parcours terminé. Distinction révélée : {badge?.name}.
                       </p>
                     )}

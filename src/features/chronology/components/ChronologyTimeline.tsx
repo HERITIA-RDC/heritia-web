@@ -15,7 +15,7 @@ export function ChronologyTimeline({
   return (
     <section
       aria-labelledby="chronology-timeline-title"
-      className="border-y border-slate-200 bg-[#fbfaf8]"
+      className="border-y border-slate-200 bg-[var(--heritia-editorial-surface)]"
     >
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.3fr_0.7fr] lg:gap-14 lg:px-12">
         <div className="lg:sticky lg:top-[calc(var(--heritia-navbar-height)+2rem)] lg:self-start">
@@ -24,7 +24,7 @@ export function ChronologyTimeline({
           </p>
           <h2
             id="chronology-timeline-title"
-            className="mt-4 text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl"
+            className="mt-4 text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
           >
             Une mémoire en mouvement.
           </h2>
@@ -56,7 +56,7 @@ export function ChronologyTimeline({
               <li key={period.id} className="relative pb-5 last:pb-0 sm:pb-7">
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[23px] top-7 h-3 w-3 rounded-full border-[3px] border-[#fbfaf8] sm:-left-[39px] ${active ? "bg-[var(--chronicle-accent)] ring-2 ring-[var(--chronicle-accent)]" : "bg-[var(--chronicle-line)]"}`}
+                  className={`absolute -left-[23px] top-7 h-3 w-3 rounded-full border-[3px] border-[var(--heritia-editorial-surface)] sm:-left-[39px] ${active ? "bg-[var(--chronicle-accent)] ring-2 ring-[var(--chronicle-accent)]" : "bg-[var(--chronicle-line)]"}`}
                 />
                 <Link
                   to={`/chronologie/${period.slug}`}
@@ -100,7 +100,7 @@ export function ChronologyTimeline({
                 {index < periods.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[21px] bottom-1 flex h-3 w-2 flex-col justify-center gap-0.5 bg-[#fbfaf8] sm:-left-[37px]"
+                    className="absolute -left-[21px] bottom-1 flex h-3 w-2 flex-col justify-center gap-0.5 bg-[var(--heritia-editorial-surface)] sm:-left-[37px]"
                   >
                     <span className="h-px w-full bg-[var(--chronicle-accent)]" />
                     <span className="h-px w-full bg-[var(--chronicle-accent)]" />

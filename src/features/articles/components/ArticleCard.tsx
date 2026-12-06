@@ -54,7 +54,7 @@ export function ArticleCard({
     >
       <div
         className={cn(
-          "relative overflow-hidden bg-emerald-950",
+          "relative overflow-hidden bg-[var(--heritia-blue)]",
           compactMedia
             ? "aspect-[16/7] sm:aspect-[16/6]"
             : imageRatios[variant],
@@ -101,7 +101,7 @@ export function ArticleCard({
 
         <h3
           className={cn(
-            "text-balance font-bold tracking-tight text-slate-950 transition-colors group-hover:text-emerald-800",
+            "text-balance font-bold tracking-tight text-[var(--heritia-blue)] transition-colors group-hover:text-emerald-800",
             variant === "featured" && "text-2xl sm:text-3xl",
             variant === "large" && "text-xl sm:text-2xl",
             variant === "standard" && "text-lg sm:text-xl",

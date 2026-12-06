@@ -24,6 +24,7 @@ import { getPublicHeritiaStats, getPublishedWeeklyTreasures, usesCentralContentA
 import { formatTreasureDate, WEEKLY_TREASURE_ROTATION_MS, weeklyTreasureSlot } from "@/services/weekly-treasure-rotation";
 import { useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 
 function toWeeklyTreasure(
   article: ArticleSummary | undefined,
@@ -77,6 +78,7 @@ export function Home() {
   const weeklyTreasure = central
     ? publishedTreasures.length ? toPublishedWeeklyTreasure(publishedTreasures[slot % publishedTreasures.length]!) : undefined
     : toWeeklyTreasure(featuredArticle);
+  const reducedMotion = useReducedMotion();
   const criticalImages = useCriticalImages(heroCriticalImages);
 
   useEffect(() => {
@@ -108,6 +110,14 @@ export function Home() {
       window.clearTimeout(rotationTimer);
     };
   }, [central]);
+
+  useEffect(() => {
+    if (!central || publishedTreasures.length < 2) return;
+    const next = publishedTreasures[(slot + 1) % publishedTreasures.length];
+    if (!next?.imageUrl) return;
+    const preload = new Image();
+    preload.src = next.imageUrl;
+  }, [central, publishedTreasures, slot]);
 
   const loadStats = useCallback(async () => {
     if (!central) return;
@@ -161,13 +171,18 @@ export function Home() {
 
       <TimelineTeaser />
 
-      {weeklyTreasure && (
-        <WeeklyTreasureFromArticle
-          key={weeklyTreasure.id}
-          treasure={weeklyTreasure}
-          onNavigate={(href) => navigate(href)}
-        />
-      )}
+      <div className="grid min-w-0 overflow-hidden" aria-live="polite">
+        <AnimatePresence initial={false} mode="sync">
+          {weeklyTreasure && (
+            <TreasureSlide
+              key={weeklyTreasure.id}
+              treasure={weeklyTreasure}
+              reducedMotion={Boolean(reducedMotion)}
+              onNavigate={(href) => navigate(href)}
+            />
+          )}
+        </AnimatePresence>
+      </div>
 
       {central ? (
         <HeritiaStats
@@ -180,6 +195,32 @@ export function Home() {
 
       <JoinAdventure />
     </main>
+  );
+}
+
+function TreasureSlide({
+  treasure,
+  reducedMotion,
+  onNavigate,
+}: {
+  treasure: WeeklyTreasureData;
+  reducedMotion: boolean;
+  onNavigate: (href: string) => void;
+}) {
+  const isPresent = useIsPresent();
+  return (
+    <motion.div
+      className="min-w-0 [grid-area:1/1]"
+      initial={reducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.8, ease: "easeInOut" }}
+      style={{ pointerEvents: isPresent ? "auto" : "none" }}
+      aria-hidden={!isPresent}
+      inert={!isPresent}
+    >
+      <WeeklyTreasureFromArticle treasure={treasure} onNavigate={onNavigate} />
+    </motion.div>
   );
 }
 

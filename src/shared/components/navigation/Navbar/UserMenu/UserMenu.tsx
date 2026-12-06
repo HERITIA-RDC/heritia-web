@@ -43,22 +43,22 @@ export function UserMenu({
             `
               shrink-0
 
-              border
-              border-slate-200
-
-              bg-white
+              border-0
+              bg-transparent
+              p-0
+              shadow-none
 
               transition-all
               duration-200
 
-              hover:border-slate-300
-              hover:bg-slate-50
+              hover:bg-transparent
+              data-[state=open]:bg-transparent
 
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-emerald-600
             `,
-            compact && avatar
+            compact
               ? `
                 h-11
                 w-11
@@ -66,21 +66,9 @@ export function UserMenu({
                 border-0
                 bg-transparent
                 p-0
-                hover:border-transparent
-                hover:bg-slate-50
+                shadow-none
+                hover:bg-transparent
               `
-              : compact
-                ? `
-                h-11
-                w-11
-                justify-center
-                border-transparent
-                bg-emerald-800
-                px-0
-                text-white
-                hover:border-transparent
-                hover:bg-emerald-900
-                `
                 : `
                 h-11
                 gap-3
@@ -99,6 +87,7 @@ export function UserMenu({
             className={cn(
               "shrink-0",
               avatar && "border-0 ring-0 shadow-none",
+            compact && avatar && "h-11 w-11 rounded-full",
             )}
           />
 

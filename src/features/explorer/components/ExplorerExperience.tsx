@@ -79,7 +79,7 @@ export function ExplorerExperience({ topic }: { topic: ExplorerTopic }) {
   return (
     <section
       aria-labelledby="explorer-reading-title"
-      className="border-y border-slate-200 bg-[#f8faf8] py-14 sm:py-20"
+      className="border-y border-slate-200 bg-[var(--heritia-surface)] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.6fr)] lg:gap-16">
@@ -92,7 +92,7 @@ export function ExplorerExperience({ topic }: { topic: ExplorerTopic }) {
             </p>
             <h2
               id="explorer-reading-title"
-              className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-emerald-950 sm:text-4xl"
+              className="mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[var(--heritia-blue)] sm:text-4xl"
             >
               {content.title}
             </h2>

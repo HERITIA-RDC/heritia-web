@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -77,7 +77,7 @@ function ExpeditionCard({ expedition }: { expedition: Expedition }) {
                   : "Disponible"}
           </span>
         </div>
-        <h2 className="mt-3 text-2xl font-bold text-slate-950">
+        <h2 className="mt-3 text-2xl font-bold text-[var(--heritia-blue)]">
           {expedition.title}
         </h2>
         <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -95,6 +95,7 @@ function ExpeditionCard({ expedition }: { expedition: Expedition }) {
 }
 
 function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const { isAuthenticated } = useAuth();
   const journey = useJourney();
   const guardian = useGuardian();
@@ -138,7 +139,7 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
         >
           ← Toutes les expéditions
         </Link>
-        <div className="mt-6 grid overflow-hidden rounded-[2rem] bg-emerald-950 text-white lg:grid-cols-[1.05fr_.95fr]">
+        <div className="mt-6 grid overflow-hidden rounded-[2rem] bg-[var(--heritia-blue)] text-white lg:grid-cols-[1.05fr_.95fr]">
           <div className="p-8 sm:p-12">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-emerald-300">
               {expedition.theme}
@@ -182,7 +183,7 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
                   Progression locale · {completedSteps} /{" "}
                   {expedition.steps.length} étapes
                 </p>
-                <h2 className="mt-2 text-3xl font-bold text-slate-950">
+                <h2 className="mt-2 text-3xl font-bold text-[var(--heritia-blue)]">
                   Étapes du parcours
                 </h2>
               </div>
@@ -203,12 +204,15 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
                         {index + 1}
                       </span>
                       <div>
-                        <h3 className="font-bold text-slate-950">
+                        <h3 className="font-bold text-[var(--heritia-blue)]">
                           {step.title}
                         </h3>
                         <p className="mt-2 text-sm leading-6 text-slate-600">
                           {step.description}
                         </p>
+                        {step.content && <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-700">{step.content}</p>}
+                        {step.task && <p className="mt-3 text-sm font-medium text-slate-800">Consigne : {step.task}</p>}
+                        {step.quiz && isAuthenticated && status === "active" && !done && <label className="mt-3 block text-sm font-medium text-slate-800">{step.quiz}<input type="text" value={answers[step.id] ?? ""} onChange={(event) => setAnswers((current) => ({ ...current, [step.id]: event.target.value }))} maxLength={2000} className="mt-2 block w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Votre réponse" /></label>}
                         {step.attachments?.length ? (
                           <div className="mt-3 flex flex-wrap gap-2">
                             {step.attachments.map((attachment) => (
@@ -223,8 +227,9 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
                             size="sm"
                             className="mt-4"
                             onClick={() =>
-                              journey.completeStep(expedition.id, step.id)
+                              journey.completeStep(expedition.id, step.id, answers[step.id])
                             }
+                            disabled={Boolean(step.quiz && !answers[step.id]?.trim())}
                           >
                             Marquer comme découverte
                           </Button>
@@ -242,7 +247,7 @@ function ExpeditionDetail({ expedition }: { expedition: Expedition }) {
             </ol>
           </section>
           <aside className="rounded-3xl border border-emerald-100 bg-emerald-50/60 p-6">
-            <h2 className="text-lg font-bold text-slate-950">
+            <h2 className="text-lg font-bold text-[var(--heritia-blue)]">
               Poursuivre dans HERITIA
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -327,7 +332,7 @@ export function ExpeditionsPublicPage() {
   return (
     <>
       <ExpeditionNavigation />
-      <header className="relative isolate overflow-hidden bg-emerald-950 text-white">
+      <header className="relative isolate overflow-hidden bg-[var(--heritia-blue)] text-white">
         <div className="absolute inset-0 opacity-25 [background:radial-gradient(circle_at_70%_20%,#34d399,transparent_35%)]" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-3xl">

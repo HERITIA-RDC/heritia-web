@@ -25,7 +25,7 @@ function SafeImageSource({ src, alt, className, onError, ...props }: Props) {
         aria-label={`${alt} — visuel indisponible`}
         className={cn(
           className,
-          "flex items-center justify-center bg-emerald-950 p-4 text-center text-xs font-semibold text-white",
+          "flex items-center justify-center bg-[var(--heritia-blue)] p-4 text-center text-xs font-semibold text-white",
         )}
       >
         Visuel indisponible

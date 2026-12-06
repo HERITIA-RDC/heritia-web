@@ -1,6 +1,5 @@
 import { Bell } from "lucide-react";
 
-import { Badge } from "@/shared/components/ui/Badge";
 import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
 
@@ -51,16 +50,15 @@ export function Notifications({
           relative
           shrink-0
 
-          border
-          border-slate-200
-
-          bg-white
+          border-0
+          bg-transparent
+          shadow-none
 
           transition-all
           duration-200
 
-          hover:border-slate-300
-          hover:bg-slate-50
+          hover:bg-transparent
+          data-[state=open]:bg-transparent
 
           focus-visible:outline-none
           focus-visible:ring-2
@@ -74,7 +72,7 @@ export function Notifications({
         className="h-5 w-5 text-slate-700 transition-colors"
       />
 
-      {hasUnread && (
+      {hasUnread && count === 0 && (
         <span
           className="
             absolute
@@ -96,21 +94,9 @@ export function Notifications({
       )}
 
       {count > 0 && (
-        <div
-          className="
-            absolute
-            -right-1
-            -top-1
-          "
-        >
-          <Badge
-            size="sm"
-            variant="danger"
-            shape="pill"
-          >
-            {count > 99 ? "99+" : count}
-          </Badge>
-        </div>
+        <span className="absolute right-0.5 top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-red-400/40 bg-red-500/15 px-1 text-[10px] font-bold leading-none text-red-700" aria-hidden="true">
+          {count > 99 ? "99+" : count}
+        </span>
       )}
     </Button>
   );

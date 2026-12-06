@@ -1,0 +1,127 @@
+[
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "viewport": 320,
+    "documentWidth": 320,
+    "boxes": [
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "heading": "Passeport culturel",
+    "viewport": 390,
+    "documentWidth": 375,
+    "boxes": [
+      {
+        "selector": "[aria-label='Passeport culturel']",
+        "x": 16,
+        "y": 260,
+        "width": 343,
+        "height": 394
+      },
+      {
+        "selector": "#passport-fragments",
+        "x": 16,
+        "y": 682,
+        "width": 343,
+        "height": 28
+      },
+      null
+    ]
+  },
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "heading": "Passeport culturel",
+    "viewport": 820,
+    "documentWidth": 805,
+    "boxes": [
+      {
+        "selector": "[aria-label='Passeport culturel']",
+        "x": 24,
+        "y": 244,
+        "width": 452,
+        "height": 392
+      },
+      {
+        "selector": "#passport-fragments",
+        "x": 24,
+        "y": 664,
+        "width": 757,
+        "height": 28
+      },
+      null
+    ]
+  },
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "heading": "Passeport culturel",
+    "viewport": 1280,
+    "documentWidth": 1265,
+    "boxes": [
+      {
+        "selector": "[aria-label='Passeport culturel']",
+        "x": 308,
+        "y": 248,
+        "width": 452,
+        "height": 392
+      },
+      {
+        "selector": "#passport-fragments",
+        "x": 308,
+        "y": 668,
+        "width": 929,
+        "height": 28
+      },
+      null
+    ]
+  },
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "heading": "Passeport culturel",
+    "viewport": 1440,
+    "documentWidth": 1425,
+    "boxes": [
+      {
+        "selector": "[aria-label='Passeport culturel']",
+        "x": 308,
+        "y": 248,
+        "width": 452,
+        "height": 392
+      },
+      {
+        "selector": "#passport-fragments",
+        "x": 308,
+        "y": 668,
+        "width": 1024,
+        "height": 28
+      },
+      null
+    ]
+  },
+  {
+    "title": "HERITIA — Le jeu de la mémoire",
+    "heading": "Passeport culturel",
+    "viewport": 1920,
+    "documentWidth": 1905,
+    "boxes": [
+      {
+        "selector": "[aria-label='Passeport culturel']",
+        "x": 371,
+        "y": 248,
+        "width": 452,
+        "height": 392
+      },
+      {
+        "selector": "#passport-fragments",
+        "x": 371,
+        "y": 668,
+        "width": 1024,
+        "height": 28
+      },
+      null
+    ]
+  }
+]

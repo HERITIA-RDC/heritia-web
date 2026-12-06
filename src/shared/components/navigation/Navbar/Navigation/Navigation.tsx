@@ -8,9 +8,7 @@ interface NavigationProps {
 export function Navigation({
   className,
 }: NavigationProps) {
-  const desktopNavigation = navbarConfig.navigation.filter(
-    (item) => item.id !== "communities",
-  );
+  const desktopNavigation = navbarConfig.navigation;
 
   return (
     <nav

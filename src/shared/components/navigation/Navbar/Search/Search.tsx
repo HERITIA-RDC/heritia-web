@@ -1,130 +1,36 @@
 import { Search as SearchIcon } from "lucide-react";
-
-import { Input } from "@/shared/components/ui/Input";
-import { Button } from "@/shared/components/ui/Button";
 import { cn } from "@/shared/utils/cn";
-
 import { useNavbar } from "../use-navbar";
 
 interface SearchProps {
   placeholder?: string;
-
-  shortcut?: string;
-
   className?: string;
-
-  onClick?: () => void;
-
-  onFocus?: () => void;
-  compact?: boolean;
 }
 
-/**
- * Barre de recherche officielle de la Navbar HERITIA.
- *
- * Desktop / Laptop / Tablet
- *
- * La barre ouvre le SearchOverlay global.
- */
+/** The existing search overlay owns suggestions and results. */
 export function Search({
-  placeholder = "Rechercher...",
-  shortcut = "⌘K",
+  placeholder = "Rechercher une histoire, un royaume...",
   className,
-  onClick,
-  onFocus,
-  compact = false,
 }: SearchProps) {
-  const { setSearchOpen } = useNavbar();
-
-  function openSearch() {
-    setSearchOpen(true);
-
-    onClick?.();
-  }
-
-  function handleFocus() {
-    setSearchOpen(true);
-
-    onFocus?.();
-  }
-
-  if (compact) {
-    return <Button type="button" variant="ghost" size="icon" rounded="pill" onClick={openSearch} aria-label="Ouvrir la recherche HERITIA" className={cn("h-11 w-11 shrink-0 border border-slate-200 bg-white p-0 text-slate-700 hover:border-slate-300 hover:bg-slate-50 focus-visible:ring-emerald-600", className)}><SearchIcon className="h-5 w-5" /></Button>;
-  }
+  const { searchQuery, setSearchQuery, setSearchOpen } = useNavbar();
 
   return (
-    <div
-      className={cn(
-        `
-        relative
-
-        w-full
-        max-w-55
-        xl:max-w-57.5
-        2xl:max-w-xs
-
-        shrink-0
-        `,
-        className,
-      )}
-    >
-      <Input
-        readOnly
-        rounded="pill"
+    <label className={cn("relative block min-w-0 w-full", className)}>
+      <span className="sr-only">Rechercher sur HERITIA</span>
+      <SearchIcon aria-hidden="true" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--heritia-green)]" />
+      <input
+        type="search"
+        value={searchQuery}
+        onFocus={() => setSearchOpen(true)}
+        onClick={() => setSearchOpen(true)}
+        onChange={(event) => {
+          setSearchQuery(event.target.value);
+          setSearchOpen(true);
+        }}
         placeholder={placeholder}
-        leftIcon={
-          <SearchIcon
-            size={17}
-          />
-        }
-        onClick={openSearch}
-        onFocus={handleFocus}
-        aria-label="Ouvrir la recherche HERITIA"
-        className="
-          cursor-pointer
-
-          pr-12
-
-          text-sm
-
-          transition-all
-          duration-200
-
-          hover:border-emerald-300
-          hover:bg-emerald-50/30
-
-          focus:border-emerald-500
-        "
+        autoComplete="off"
+        className="h-11 w-full rounded-xl border border-[var(--heritia-blue-line)] bg-[var(--heritia-surface)] pl-10 pr-4 text-sm text-[var(--heritia-blue)] outline-none transition placeholder:text-slate-500 hover:border-[var(--heritia-green)] focus:border-[var(--heritia-green)] focus:ring-2 focus:ring-emerald-100"
       />
-
-      <kbd
-        className="
-          pointer-events-none
-
-          absolute
-          right-3
-          top-1/2
-
-          -translate-y-1/2
-
-          rounded-md
-
-          border
-          border-slate-200
-
-          bg-slate-50
-
-          px-1.5
-          py-0.5
-
-          text-[10px]
-          font-medium
-
-          text-slate-500
-        "
-      >
-        {shortcut}
-      </kbd>
-    </div>
+    </label>
   );
 }

@@ -1,13 +1,8 @@
-import { useNavigate } from "react-router-dom";
+import { UserRound } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "@/shared/auth";
-
-import { lazy, Suspense } from "react";
-const GuardianPanel = lazy(() =>
-  import("@/features/guardian/components/GuardianPanel").then((module) => ({
-    default: module.GuardianPanel,
-  })),
-);
+import { GuardianPanel } from "@/features/guardian/components/GuardianPanel";
 import { MobileNavigation } from "./MobileNavigation";
 import { Guardian } from "./Guardian";
 import {
@@ -15,10 +10,10 @@ import {
   NOTIFICATION_PANEL_ID,
   Notifications,
 } from "./Notifications";
-import { Search } from "./Search";
 import { UserMenu } from "./UserMenu";
 import { GetStartedButton, LoginButton } from "./VisitorActions";
 import { useNavbar } from "./use-navbar";
+import { usePlayerCommunications } from "@/features/user/communications/PlayerCommunicationsContext";
 
 export function NavbarRight() {
   const {
@@ -28,6 +23,9 @@ export function NavbarRight() {
     setNotificationsOpen,
   } = useNavbar();
   const { isAuthenticated, user } = useAuth();
+  const {
+    unreadNotificationCount,
+  } = usePlayerCommunications();
   const navigate = useNavigate();
   const toggleNotifications = () => {
     setGuardianOpen(false);
@@ -40,36 +38,46 @@ export function NavbarRight() {
 
   return (
     <>
-      <div className="ml-auto flex shrink-0 items-center gap-2 xl:hidden">
-        <Search compact className="hidden sm:inline-flex" />
+      <div className="ml-auto flex shrink-0 items-center gap-2 2xl:hidden">
         <Guardian compact onClick={toggleGuardian} />
         {isAuthenticated && (
-          <>
-            <Notifications
-              compact
-              className="hidden sm:inline-flex"
-              onClick={toggleNotifications}
-              expanded={notificationsOpen}
-              controls={NOTIFICATION_PANEL_ID}
-            />
-            <UserMenu
-              compact
-              name={user?.name}
-              role={user?.role}
-              avatar={user?.avatar}
-            />
-          </>
+          <Notifications
+            compact
+            count={unreadNotificationCount}
+            hasUnread={unreadNotificationCount > 0}
+            onClick={toggleNotifications}
+            expanded={notificationsOpen}
+            controls={NOTIFICATION_PANEL_ID}
+          />
+        )}
+        {isAuthenticated && (
+          <UserMenu
+            compact
+            name={user?.name}
+            role={user?.role}
+            avatar={user?.avatar}
+          />
+        )}
+        {!isAuthenticated && (
+          <Link
+            to="/auth/login"
+            aria-label="Se connecter à son compte"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--heritia-blue-line)] text-[var(--heritia-blue)] transition hover:bg-[var(--heritia-blue-wash)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--heritia-green)]"
+          >
+            <UserRound aria-hidden="true" className="h-5 w-5" />
+          </Link>
         )}
         <MobileNavigation />
       </div>
 
-      <div className="ml-2 hidden shrink-0 items-center gap-2 xl:flex">
-        <Search compact />
+      <div className="ml-2 hidden shrink-0 items-center gap-2 2xl:flex">
         <Guardian compact onClick={toggleGuardian} />
         {isAuthenticated ? (
           <>
             <Notifications
               compact
+              count={unreadNotificationCount}
+              hasUnread={unreadNotificationCount > 0}
               onClick={toggleNotifications}
               expanded={notificationsOpen}
               controls={NOTIFICATION_PANEL_ID}
@@ -90,19 +98,7 @@ export function NavbarRight() {
       </div>
 
       {guardianOpen && (
-        <Suspense
-          fallback={
-            <button
-              onClick={() => setGuardianOpen(false)}
-              className="fixed right-3 top-24 z-90 rounded-full bg-white p-4 shadow-lg"
-              role="status"
-            >
-              Chargement du Gardien… · Fermer
-            </button>
-          }
-        >
-          <GuardianPanel open onClose={() => setGuardianOpen(false)} />
-        </Suspense>
+        <GuardianPanel open onClose={() => setGuardianOpen(false)} />
       )}
 
       {isAuthenticated && (

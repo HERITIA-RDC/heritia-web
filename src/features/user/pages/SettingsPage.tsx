@@ -2,7 +2,6 @@ import { GuardianSettings } from "@/features/guardian/components/GuardianSetting
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   Bell,
-  Camera,
   Cloud,
   Compass,
   KeyRound,
@@ -16,13 +15,15 @@ import { Avatar } from "@/shared/components/ui/Avatar";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
 import { ConfirmDialog } from "@/shared/components/feedback/ConfirmDialog";
 import {
-  PROFILE_OPTIONS,
+  PLAYER_PROFILE_OPTIONS,
   ProfileDetailsModal,
   isUserProfileType,
   type UserProfileType,
 } from "@/shared/profile";
 import { AUTH_INTERESTS } from "@/features/authentication/data/interests";
 import { RDC_PROVINCES } from "@/features/authentication/data/provinces";
+import { InstitutionAffiliationCard } from "../components/settings/InstitutionAffiliationCard";
+import { usePlayerCommunications } from "../communications/PlayerCommunicationsContext";
 import { PageHeading, Panel, SectionTitle } from "../components/UserParts";
 
 const fieldClassName =
@@ -41,16 +42,38 @@ export function SettingsPage() {
     saveAvatar,
     removeAvatar,
   } = useAuth();
+  const {
+    notificationSoundEnabled,
+    setNotificationSoundEnabled,
+  } = usePlayerCommunications();
   const toast = useToast();
-  const [name, setName] = useState(user?.name ?? "");
-  const [selectedProfileType, setSelectedProfileType] = useState<
-    UserProfileType | ""
-  >(profileType ?? "");
+  const baseName = user?.name ?? "";
+  const [nameEdit, setNameEdit] = useState<{ source: string; value: string } | null>(null);
+  const name = nameEdit?.source === baseName ? nameEdit.value : baseName;
+  const setName = (value: string) => setNameEdit({ source: baseName, value });
+  const baseProfileType = profileDetails?.type ?? profileType ?? "";
+  const [profileTypeEdit, setProfileTypeEdit] = useState<{
+    source: UserProfileType | "";
+    value: UserProfileType | "";
+  } | null>(null);
+  const selectedProfileType = profileTypeEdit?.source === baseProfileType
+    ? profileTypeEdit.value
+    : baseProfileType;
+  const setSelectedProfileType = (value: UserProfileType | "") =>
+    setProfileTypeEdit({ source: baseProfileType, value });
   const [profileModalOpen, setProfileModalOpen] = useState(false);
   const [profileChangeOpen, setProfileChangeOpen] = useState(false);
   const [pendingProfileType, setPendingProfileType] = useState<UserProfileType>();
-  const [chosenInterests, setChosenInterests] = useState(interests);
-  const [chosenProvince, setChosenProvince] = useState(province);
+  const [interestsEdit, setInterestsEdit] = useState<{
+    source: string[];
+    value: string[];
+  } | null>(null);
+  const chosenInterests = interestsEdit?.source === interests
+    ? interestsEdit.value
+    : interests;
+  const [provinceEdit, setProvinceEdit] = useState<{ source: string; value: string } | null>(null);
+  const chosenProvince = provinceEdit?.source === province ? provinceEdit.value : province;
+  const setChosenProvince = (value: string) => setProvinceEdit({ source: province, value });
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -111,7 +134,7 @@ export function SettingsPage() {
     try {
       if (!name.trim()) throw new Error("Saisissez votre nom.");
       if (pendingFile) await saveAvatar(pendingFile);
-      updateAccount({ name });
+      await updateAccount({ name });
       setPendingFile(null);
       setPreviewUrl(null);
       toast.success(
@@ -163,6 +186,8 @@ export function SettingsPage() {
         description="Gardez vos informations et vos centres d'intérêt à jour pour personnaliser votre espace HERITIA."
       />
 
+      <InstitutionAffiliationCard />
+
       <Panel>
         <GuardianSettings />
       </Panel>
@@ -187,19 +212,13 @@ export function SettingsPage() {
         >
           <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-5">
             <div className="flex flex-col items-center text-center">
-              <div className="relative">
-                <Avatar
-                  src={previewUrl ?? user?.avatar}
-                  name={name || user?.name}
-                  size="xl"
-                  shape="circle"
-                  className="ring-4 ring-white shadow-sm"
-                />
-                <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-emerald-800 text-white">
-                  <Camera className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-              <p className="mt-4 text-sm font-semibold text-slate-950">
+              <Avatar
+                src={previewUrl ?? user?.avatar}
+                name={name || user?.name}
+                size="xl"
+                shape="circle"
+              />
+              <p className="mt-4 text-sm font-semibold text-[var(--heritia-blue)]">
                 Photo de profil
               </p>
               <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -283,7 +302,7 @@ export function SettingsPage() {
                 className={fieldClassName}
               >
                 <option value="">Sélectionnez un profil</option>
-                {PROFILE_OPTIONS.map((option) => (
+                {PLAYER_PROFILE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
                   </option>
@@ -300,6 +319,32 @@ export function SettingsPage() {
               {profileDetails ? "Modifier les informations" : "Compléter le profil"}
             </button>
           )}
+        </div>
+      </Panel>
+
+      <Panel>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+              <Bell className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <SectionTitle title="Notifications du compte" />
+              <p className="-mt-2 text-sm leading-6 text-slate-600">
+                Recevez un signal sonore lorsqu'une nouvelle notification
+                institutionnelle arrive pendant votre session.
+              </p>
+            </div>
+          </div>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700">
+            <input
+              type="checkbox"
+              checked={notificationSoundEnabled}
+              onChange={(event) => setNotificationSoundEnabled(event.target.checked)}
+              className="h-4 w-4 accent-emerald-700"
+            />
+            Son {notificationSoundEnabled ? "activé" : "désactivé"}
+          </label>
         </div>
       </Panel>
 
@@ -337,16 +382,17 @@ export function SettingsPage() {
                       type="checkbox"
                       checked={selected}
                       onChange={() =>
-                        setChosenInterests((current) =>
-                          current.includes(item.id)
-                            ? current.filter((id) => id !== item.id)
-                            : [...current, item.id],
-                        )
+                        setInterestsEdit({
+                          source: interests,
+                          value: chosenInterests.includes(item.id)
+                            ? chosenInterests.filter((id) => id !== item.id)
+                            : [...chosenInterests, item.id],
+                        })
                       }
                       className="mt-1 accent-emerald-700"
                     />
                     <span>
-                      <strong className="block text-sm text-slate-950">
+                      <strong className="block text-sm text-[var(--heritia-blue)]">
                         {item.label}
                       </strong>
                       <span className="mt-1 block text-xs leading-5 text-slate-600">
@@ -402,11 +448,6 @@ export function SettingsPage() {
               description: "Modifier les informations de connexion du compte.",
             },
             {
-              icon: Bell,
-              title: "Notifications",
-              description: "Choisir les nouvelles de HERITIA à recevoir.",
-            },
-            {
               icon: Cloud,
               title: "Synchronisation",
               description: "Retrouver votre parcours sur plusieurs appareils.",
@@ -423,7 +464,7 @@ export function SettingsPage() {
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-950">
+                    <h3 className="text-sm font-semibold text-[var(--heritia-blue)]">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-xs leading-5 text-slate-600">
@@ -455,7 +496,7 @@ export function SettingsPage() {
             updateProfileDetails(draft.details);
             toast.success(
               "Informations du profil enregistrées",
-              "Votre profil HERITIA a été mis à jour.",
+              "Ces détails sont conservés sur cet appareil.",
             );
           }}
         />

@@ -20,7 +20,7 @@ export function ChronologyHeroVisual({
 }: ChronologyHeroVisualProps) {
   const media = periodMedia[period.id] ?? chronologyFallbackMedia;
   return (
-    <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-emerald-950 shadow-sm">
+    <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-[var(--heritia-blue)] shadow-sm">
       <div className="relative h-64 overflow-hidden bg-stone-200 sm:h-72 lg:h-80">
         <SafeImage
           src={media.src}

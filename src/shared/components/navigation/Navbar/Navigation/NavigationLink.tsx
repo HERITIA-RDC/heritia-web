@@ -43,12 +43,12 @@ export function NavigationLink({
       aria-current={isActive ? "page" : undefined}
       className={cn(
         `
-        group relative inline-flex items-center justify-center gap-1.5 rounded-full
-        px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-200
-        hover:bg-slate-50 hover:text-emerald-800 focus-visible:outline-none
-        focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2
+        group relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg
+        px-3 py-1.5 text-[13px] font-medium text-[var(--heritia-blue)] transition-colors duration-150
+        hover:bg-[var(--heritia-blue-wash)] focus-visible:outline-none
+        focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2
         `,
-        isActive && "bg-emerald-50 text-emerald-800",
+        isActive && "bg-[var(--heritia-blue-wash)] text-[var(--heritia-blue)] font-semibold",
         item.disabled &&
           `
           pointer-events-none

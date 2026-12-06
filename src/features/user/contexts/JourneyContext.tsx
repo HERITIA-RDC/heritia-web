@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/shared/auth";
+import { playerApi } from "@/shared/auth/player-api";
 import { useToast } from "@/shared/components/feedback/Toast/useToast";
 import { useExpeditions } from "@/features/expeditions/hooks/useExpeditions";
 import type {
@@ -12,6 +13,8 @@ import { journeyService, type JourneyState } from "../services/journey.service";
 export type ExpeditionStatus = "locked" | "available" | "active" | "completed";
 export type BadgeStatus = "locked" | "progress" | "unlocked";
 interface JourneyValue {
+  loading: boolean;
+  error: boolean;
   state: JourneyState;
   expeditions: readonly JourneyExpedition[];
   badges: readonly JourneyBadge[];
@@ -21,7 +24,7 @@ interface JourneyValue {
   badgeStatus: (badge: JourneyBadge) => BadgeStatus;
   expeditionProgress: (expedition: JourneyExpedition) => number;
   startExpedition: (id: string) => void;
-  completeStep: (expeditionId: string, stepId: string) => void;
+  completeStep: (expeditionId: string, stepId: string, answer?: string) => void;
   unlockingExpeditionId?: string;
   unlockingBadgeId?: string;
   finishExpeditionUnlock: () => void;
@@ -46,6 +49,8 @@ function JourneyStore({
   userId?: string;
 }) {
   const toast = useToast();
+  const { refreshPlayerOverview } = useAuth();
+  const pendingEvent = useRef(false);
   const { resource } = useExpeditions();
   const journeyExpeditions =
     resource.status === "ready" || resource.status === "empty"
@@ -60,8 +65,40 @@ function JourneyStore({
       ? journeyService.load(userId)
       : { startedIds: [], completedStepIds: [], events: [] },
   );
+  const [loading, setLoading] = useState(Boolean(userId));
+  const [journeyError, setJourneyError] = useState(false);
   const [unlockingExpeditionId, setUnlockingExpeditionId] = useState<string>();
   const [unlockingBadgeId, setUnlockingBadgeId] = useState<string>();
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    void (async () => {
+      try {
+        let remote = await playerApi.getJourney();
+        const local = journeyService.load(userId);
+        if (remote.events.length === 0 && local.events.length > 0) {
+          for (const event of [...local.events].reverse()) {
+            remote = await playerApi.recordJourneyEvent({
+              type: event.type,
+              expeditionId: event.expeditionId,
+              ...(event.stepId ? { stepId: event.stepId } : {}),
+            });
+          }
+          await refreshPlayerOverview();
+        }
+        if (active) { setState(remote); setJourneyError(false); }
+      } catch (error) {
+        if (active) {
+          setState({ startedIds: [], completedStepIds: [], events: [] });
+          setJourneyError(true);
+          toast.error("Parcours indisponible", error instanceof Error ? error.message : "Réessayez plus tard.");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => { active = false; };
+  }, [userId, refreshPlayerOverview, toast]);
   const completedCount = state.completedStepIds.length;
   const completed = (expedition: JourneyExpedition) =>
     expedition.steps.every((step) => state.completedStepIds.includes(step.id));
@@ -105,34 +142,28 @@ function JourneyStore({
     return hasDiscoveredStep ? "progress" : "locked";
   };
 
-  function persist(next: JourneyState) {
+  async function persist(input: { type: "start" | "step"; expeditionId: string; stepId?: string; answer?: string }) {
     if (!userId) {
       throw new Error("Connectez-vous pour suivre votre parcours.");
     }
-
+    const next = await playerApi.recordJourneyEvent(input);
     journeyService.save(userId, next);
     setState(next);
+    await refreshPlayerOverview();
+    return next;
   }
-  function startExpedition(id: string) {
+  async function startExpedition(id: string) {
     const expedition = journeyExpeditions.find((item) => item.id === id);
-    if (!expedition || expeditionStatus(expedition) !== "available") return;
-
-    persist({
-      ...state,
-      startedIds: [...state.startedIds, id],
-      events: [
-        {
-          id: crypto.randomUUID(),
-          type: "start",
-          expeditionId: id,
-          at: new Date().toISOString(),
-        },
-        ...state.events,
-      ],
-    });
-    toast.info("Expédition commencée", expedition.title);
+    if (!expedition || expeditionStatus(expedition) !== "available" || pendingEvent.current) return;
+    pendingEvent.current = true;
+    try {
+      await persist({ type: "start", expeditionId: id });
+      toast.info("Expédition commencée", expedition.title);
+    } catch (error) {
+      toast.error("Expédition indisponible", error instanceof Error ? error.message : "Réessayez.");
+    } finally { pendingEvent.current = false; }
   }
-  function completeStep(expeditionId: string, stepId: string) {
+  async function completeStep(expeditionId: string, stepId: string, answer?: string) {
     const expedition = journeyExpeditions.find(
       (item) => item.id === expeditionId,
     );
@@ -141,23 +172,17 @@ function JourneyStore({
       expeditionStatus(expedition) !== "active" ||
       !expedition.steps.some((step) => step.id === stepId) ||
       state.completedStepIds.includes(stepId);
-    if (invalidStep) return;
-
-    const next: JourneyState = {
-      ...state,
-      completedStepIds: [...state.completedStepIds, stepId],
-      events: [
-        {
-          id: crypto.randomUUID(),
-          type: "step",
-          expeditionId,
-          stepId,
-          at: new Date().toISOString(),
-        },
-        ...state.events,
-      ],
-    };
-    persist(next);
+    if (invalidStep || pendingEvent.current) return;
+    pendingEvent.current = true;
+    let next: JourneyState;
+    try {
+      next = await persist({ type: "step", expeditionId, stepId, ...(answer?.trim() ? { answer: answer.trim() } : {}) });
+    } catch (error) {
+      toast.error("Étape non enregistrée", error instanceof Error ? error.message : "Réessayez.");
+      pendingEvent.current = false;
+      return;
+    }
+    pendingEvent.current = false;
     const expeditionCompleted = expedition.steps.every((step) =>
       next.completedStepIds.includes(step.id),
     );
@@ -178,6 +203,8 @@ function JourneyStore({
   return (
     <Context.Provider
       value={{
+        loading,
+        error: journeyError,
         state,
         expeditions: journeyExpeditions,
         badges: journeyBadges,

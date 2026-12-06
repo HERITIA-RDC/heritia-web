@@ -25,6 +25,10 @@ export interface ExpeditionStep {
   id: string;
   title: string;
   description: string;
+  content?: string;
+  task?: string;
+  quiz?: string;
+  checkpoint?: string;
   kind: "orientation" | "reading" | "exploration" | "reflection";
   relation?: ExpeditionRelation;
   attachments?: Array<{

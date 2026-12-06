@@ -59,7 +59,7 @@ export function MegaMenu({ menu, open, onNavigate }: MegaMenuProps) {
             fixed
 
             left-1/2
-            top-22
+            top-[var(--heritia-navbar-height)]
 
             z-50
 
@@ -67,7 +67,7 @@ export function MegaMenu({ menu, open, onNavigate }: MegaMenuProps) {
             sm:w-[calc(100vw-48px)]
             lg:w-[calc(100vw-64px)]
 
-            max-w-375
+            max-w-7xl
 
             -translate-x-1/2
 

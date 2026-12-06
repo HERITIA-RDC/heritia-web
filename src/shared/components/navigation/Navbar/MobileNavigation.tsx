@@ -1,8 +1,8 @@
-import { Menu, X } from "lucide-react";
+import { Bell, Menu, MessageSquare, X } from "lucide-react";
 
 import { cn } from "@/shared/utils/cn";
 import { Button } from "@/shared/components/ui/Button";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth, useLogoutConfirmation } from "@/shared/auth";
 import { useEffect } from "react";
 
@@ -10,11 +10,14 @@ import { MobileNavigationItem } from "./MobileNavigationItem";
 import { navbarConfig } from "./navbar.config";
 import { useNavbar } from "./use-navbar";
 import { LoginButton, GetStartedButton } from "./VisitorActions";
+import { usePlayerCommunications } from "@/features/user/communications/PlayerCommunicationsContext";
 
 export function MobileNavigation() {
   const navigate = useNavigate();
   const { isAuthenticated, user } = useAuth();
   const { requestLogout } = useLogoutConfirmation();
+  const { unreadNotificationCount, unreadMessageCount } =
+    usePlayerCommunications();
 
   const handleGetStarted = () => {
     setMobileOpen(false);
@@ -26,7 +29,12 @@ export function MobileNavigation() {
     navigate("/auth/login");
   };
 
-  const { mobileOpen, setMobileOpen } = useNavbar();
+  const {
+    mobileOpen,
+    setMobileOpen,
+    setGuardianOpen,
+    setNotificationsOpen,
+  } = useNavbar();
 
   function handleMenu() {
     setMobileOpen(!mobileOpen);
@@ -44,7 +52,7 @@ export function MobileNavigation() {
   return (
     <>
       {/* Navigation compacte sous la largeur nécessaire au menu complet. */}
-      <div className="contents xl:hidden">
+      <div className="contents 2xl:hidden">
         <Button
           type="button"
           onClick={handleMenu}
@@ -96,7 +104,7 @@ export function MobileNavigation() {
           transition-all
           duration-300
           ease-out
-          xl:hidden
+          2xl:hidden
           `,
           mobileOpen
             ? `
@@ -114,7 +122,7 @@ export function MobileNavigation() {
       >
         <nav
           className="
-            max-h-[calc(100vh-5rem)]
+            max-h-[calc(100vh_-_var(--heritia-navbar-height))]
             overflow-y-auto
             overscroll-contain
             px-4
@@ -125,7 +133,7 @@ export function MobileNavigation() {
             md:mx-auto
             md:max-w-3xl
             lg:max-w-5xl
-            xl:hidden
+            2xl:hidden
           "
           aria-label="Navigation mobile"
         >
@@ -185,6 +193,36 @@ export function MobileNavigation() {
           ) : (
             <div className="space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700">
               <p className="font-semibold">{user?.name}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setGuardianOpen(false);
+                  setNotificationsOpen(true);
+                }}
+                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-4 text-left hover:bg-[var(--heritia-blue-wash)]"
+              >
+                <Bell aria-hidden="true" className="h-4 w-4" />
+                Notifications
+                {unreadNotificationCount > 0 && (
+                  <span className="ml-auto text-xs font-semibold text-[var(--heritia-green)]">
+                    {unreadNotificationCount} non lues
+                  </span>
+                )}
+              </button>
+              <Link
+                to="/profile/messages"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-11 items-center gap-3 rounded-xl px-4 hover:bg-[var(--heritia-blue-wash)]"
+              >
+                <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                Messages
+                {unreadMessageCount > 0 && (
+                  <span className="ml-auto text-xs font-semibold text-[var(--heritia-green)]">
+                    {unreadMessageCount} non lus
+                  </span>
+                )}
+              </Link>
               <button
                 type="button"
                 onClick={() => {

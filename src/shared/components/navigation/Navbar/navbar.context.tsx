@@ -16,6 +16,8 @@ export interface NavbarContextState {
 
   searchOpen: boolean;
 
+  searchQuery: string;
+
   notificationsOpen: boolean;
 
   passportOpen: boolean;
@@ -31,6 +33,8 @@ export interface NavbarContextState {
   setMobileOpen: (value: boolean) => void;
 
   setSearchOpen: (value: boolean) => void;
+
+  setSearchQuery: (value: string) => void;
 
   setNotificationsOpen: (value: boolean) => void;
 
@@ -68,6 +72,8 @@ export function NavbarProvider({
 
   const [searchOpen, setSearchOpen] =
     useState(false);
+
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [
     notificationsOpen,
@@ -109,6 +115,8 @@ export function NavbarProvider({
 
       searchOpen,
 
+      searchQuery,
+
       notificationsOpen,
 
       passportOpen,
@@ -125,6 +133,8 @@ export function NavbarProvider({
 
       setSearchOpen,
 
+      setSearchQuery,
+
       setNotificationsOpen,
 
       setPassportOpen,
@@ -140,6 +150,7 @@ export function NavbarProvider({
       openedMegaMenu,
       mobileOpen,
       searchOpen,
+      searchQuery,
       notificationsOpen,
       passportOpen,
       guardianOpen,

@@ -1,0 +1,270 @@
+{
+  "title": "Questions fréquemment posées",
+  "introduction": "Retrouvez les réponses aux questions les plus fréquentes concernant HERITIA, votre compte, les activités culturelles et les fonctionnalités de la plateforme.",
+  "categories": [
+    {
+      "id": "general",
+      "title": "Généralités",
+      "questions": [
+        {
+          "id": "general-01",
+          "question": "Qu'est-ce que HERITIA ?",
+          "answer": "HERITIA est une plateforme numérique consacrée à la découverte, à la préservation et à la transmission du patrimoine historique et culturel congolais."
+        },
+        {
+          "id": "general-02",
+          "question": "À qui s'adresse HERITIA ?",
+          "answer": "HERITIA s'adresse à toute personne intéressée par le patrimoine congolais, notamment aux élèves, étudiants, enseignants, chercheurs, institutions culturelles et membres de la diaspora."
+        },
+        {
+          "id": "general-03",
+          "question": "Dois-je créer un compte pour utiliser HERITIA ?",
+          "answer": "Les ressources publiques peuvent être consultées sans compte. Certaines fonctionnalités personnalisées nécessitent cependant une inscription."
+        },
+        {
+          "id": "general-04",
+          "question": "HERITIA est-il gratuit ?",
+          "answer": "Les conditions d'accès aux différentes fonctionnalités sont indiquées sur la plateforme. Toute fonctionnalité payante éventuelle devra être clairement présentée avant son utilisation."
+        },
+        {
+          "id": "general-05",
+          "question": "Puis-je utiliser HERITIA depuis un autre pays ?",
+          "answer": "Oui. HERITIA a vocation à être accessible aux communautés congolaises et aux personnes intéressées par leur patrimoine, où qu'elles se trouvent, sous réserve des conditions techniques d'accès."
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Compte et authentification",
+      "questions": [
+        {
+          "id": "account-01",
+          "question": "Comment créer un compte ?",
+          "answer": "Accédez à la page d'inscription, choisissez votre type de profil, complétez les informations demandées et suivez les étapes de vérification."
+        },
+        {
+          "id": "account-02",
+          "question": "Puis-je me connecter avec Google ou Apple ?",
+          "answer": "Lorsque ces options sont disponibles, vous pouvez utiliser votre compte Google ou Apple pour vous authentifier sur HERITIA."
+        },
+        {
+          "id": "account-03",
+          "question": "Pourquoi dois-je vérifier mon adresse électronique ?",
+          "answer": "Cette vérification permet de confirmer que vous avez accès à l'adresse renseignée et contribue à la sécurité de votre compte."
+        },
+        {
+          "id": "account-04",
+          "question": "Je n'ai pas reçu mon code de vérification. Que faire ?",
+          "answer": "Vérifiez votre adresse électronique, consultez vos courriers indésirables et utilisez l'option de renvoi du code lorsqu'elle devient disponible."
+        },
+        {
+          "id": "account-05",
+          "question": "J'ai oublié mon mot de passe. Comment le récupérer ?",
+          "answer": "Utilisez l'option « Mot de passe oublié » sur la page de connexion et suivez les instructions de récupération."
+        },
+        {
+          "id": "account-06",
+          "question": "Puis-je modifier mes informations personnelles ?",
+          "answer": "Oui. Les informations modifiables sont accessibles depuis les paramètres de votre espace personnel. Certaines modifications peuvent nécessiter une vérification supplémentaire."
+        }
+      ]
+    },
+    {
+      "id": "profiles",
+      "title": "Profils et joueurs",
+      "questions": [
+        {
+          "id": "profiles-01",
+          "question": "Qu'est-ce qu'un joueur HERITIA ?",
+          "answer": "Un joueur est un utilisateur participant aux expériences éducatives et interactives de HERITIA, avec un système de progression, de récompenses et de découvertes culturelles."
+        },
+        {
+          "id": "profiles-02",
+          "question": "Quelle est la différence entre un utilisateur indépendant et un joueur affilié ?",
+          "answer": "Un utilisateur indépendant utilise HERITIA sans être rattaché à une institution. Un joueur affilié est associé à un établissement ou à une institution et peut accéder aux activités autorisées par celle-ci."
+        },
+        {
+          "id": "profiles-03",
+          "question": "Puis-je devenir joueur sans appartenir à une institution ?",
+          "answer": "Oui. Un utilisateur indépendant peut activer le mode joueur depuis son espace personnel, lorsque cette option est disponible pour son compte."
+        },
+        {
+          "id": "profiles-04",
+          "question": "Dois-je créer un nouveau compte pour devenir joueur ?",
+          "answer": "Non. Le passage au mode joueur s'effectue depuis votre compte existant."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "Le Gardien de la Mémoire",
+      "questions": [
+        {
+          "id": "guardian-01",
+          "question": "Qu'est-ce que le Gardien de la Mémoire ?",
+          "answer": "Le Gardien de la Mémoire est un compagnon numérique conçu pour accompagner les utilisateurs dans leur découverte du patrimoine culturel."
+        },
+        {
+          "id": "guardian-02",
+          "question": "Puis-je choisir mon Gardien ?",
+          "answer": "Oui. Vous pouvez sélectionner votre Gardien parmi les avatars proposés dans votre espace personnel."
+        },
+        {
+          "id": "guardian-03",
+          "question": "Puis-je changer de Gardien ?",
+          "answer": "Oui. Vous pouvez modifier votre sélection depuis les paramètres correspondants."
+        },
+        {
+          "id": "guardian-04",
+          "question": "Le Gardien peut-il se tromper ?",
+          "answer": "Oui. Les réponses d'un assistant numérique peuvent contenir des imprécisions. Il est recommandé de consulter les sources historiques et documentaires associées aux informations importantes."
+        },
+        {
+          "id": "guardian-05",
+          "question": "Mon avatar de profil et mon Gardien sont-ils identiques ?",
+          "answer": "Pas nécessairement. Votre avatar représente votre profil, tandis que votre Gardien vous accompagne dans vos expériences culturelles."
+        }
+      ]
+    },
+    {
+      "id": "exploration",
+      "title": "Exploration et activités",
+      "questions": [
+        {
+          "id": "exploration-01",
+          "question": "Que puis-je découvrir dans Explorer ?",
+          "answer": "La section Explorer permet notamment de découvrir les histoires, les royaumes, les langues et les peuples du Congo."
+        },
+        {
+          "id": "exploration-02",
+          "question": "Qu'est-ce qu'une expédition ?",
+          "answer": "Une expédition est une expérience de découverte culturelle ou éducative organisée autour d'un sujet, d'un lieu ou d'une thématique."
+        },
+        {
+          "id": "exploration-03",
+          "question": "Comment obtenir des badges ?",
+          "answer": "Les badges récompensent certaines réalisations, activités ou étapes de progression, selon les conditions définies pour chaque badge."
+        },
+        {
+          "id": "exploration-04",
+          "question": "Qu'est-ce que le Trésor de la semaine ?",
+          "answer": "Le Trésor de la semaine est une sélection culturelle mise en avant afin d'encourager la découverte d'un élément du patrimoine."
+        },
+        {
+          "id": "exploration-05",
+          "question": "Comment suivre ma progression ?",
+          "answer": "Votre espace personnel vous permet de consulter les informations de progression et les réalisations disponibles pour votre profil."
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Passeport culturel",
+      "questions": [
+        {
+          "id": "passport-01",
+          "question": "Qu'est-ce que le Passeport culturel ?",
+          "answer": "Le Passeport culturel est un document numérique personnel qui représente le parcours culturel d'un joueur au sein de HERITIA.\n\nIl permet de retrouver ses découvertes, ses réalisations et les étapes de sa progression."
+        },
+        {
+          "id": "passport-02",
+          "question": "Chaque Passeport culturel possède-t-il un identifiant unique ?",
+          "answer": "Oui. Chaque passeport possède un identifiant individuel permettant de le distinguer des autres passeports."
+        },
+        {
+          "id": "passport-03",
+          "question": "Le Passeport culturel est-il un document officiel de voyage ?",
+          "answer": "Non. Il s'agit exclusivement d'un document numérique culturel et éducatif propre à HERITIA. Il ne remplace aucun document administratif ou document de voyage."
+        },
+        {
+          "id": "passport-04",
+          "question": "Puis-je transférer mon Passeport culturel à une autre personne ?",
+          "answer": "Non. Le Passeport culturel est personnel et associé à son titulaire."
+        }
+      ]
+    },
+    {
+      "id": "institutions",
+      "title": "Institutions et établissements",
+      "questions": [
+        {
+          "id": "institutions-01",
+          "question": "Mon école ou mon université peut-elle rejoindre HERITIA ?",
+          "answer": "Les établissements intéressés peuvent suivre la procédure d'inscription institutionnelle et fournir les informations et documents demandés."
+        },
+        {
+          "id": "institutions-02",
+          "question": "Que faire si mon établissement ne figure pas dans la liste ?",
+          "answer": "Vous pouvez renseigner son nom lorsque cette option est proposée. Son identification et son rattachement pourront nécessiter une vérification."
+        },
+        {
+          "id": "institutions-03",
+          "question": "Qui vérifie mon affiliation ?",
+          "answer": "La vérification est effectuée par les personnes habilitées à gérer votre institution ou par les responsables HERITIA compétents, selon votre situation."
+        },
+        {
+          "id": "institutions-04",
+          "question": "Pourquoi mon affiliation est-elle en attente ?",
+          "answer": "Certaines informations ou pièces justificatives peuvent nécessiter une vérification avant l'accès aux ressources réservées à votre institution."
+        },
+        {
+          "id": "institutions-05",
+          "question": "Puis-je communiquer avec mon institution ?",
+          "answer": "Les fonctionnalités de communication disponibles dépendent de votre profil, de votre affiliation et des autorisations applicables."
+        }
+      ]
+    },
+    {
+      "id": "contributions",
+      "title": "Contenus et contributions",
+      "questions": [
+        {
+          "id": "contributions-01",
+          "question": "D'où proviennent les informations publiées ?",
+          "answer": "HERITIA s'appuie sur des ressources documentaires et des contributions culturelles, historiques et éducatives. Les références disponibles doivent accompagner les contenus concernés."
+        },
+        {
+          "id": "contributions-02",
+          "question": "Puis-je proposer une correction ?",
+          "answer": "Oui. Vous pouvez signaler une erreur ou transmettre une proposition de correction par les moyens de contact mis à disposition."
+        },
+        {
+          "id": "contributions-03",
+          "question": "Puis-je contribuer à HERITIA ?",
+          "answer": "Les personnes et institutions souhaitant contribuer peuvent prendre contact avec l'équipe HERITIA ou utiliser les espaces de contribution correspondant à leur profil."
+        },
+        {
+          "id": "contributions-04",
+          "question": "Puis-je réutiliser les contenus de HERITIA ?",
+          "answer": "La réutilisation dépend des droits et licences associés à chaque contenu. Consultez les conditions d'utilisation et les mentions propres à la ressource concernée."
+        }
+      ]
+    },
+    {
+      "id": "privacy-help",
+      "title": "Confidentialité et assistance",
+      "questions": [
+        {
+          "id": "privacy-help-01",
+          "question": "Mes informations personnelles sont-elles publiques ?",
+          "answer": "Les informations personnelles ne sont pas destinées à être rendues publiques par défaut. Leur visibilité dépend des fonctionnalités utilisées, de vos paramètres et des règles applicables."
+        },
+        {
+          "id": "privacy-help-02",
+          "question": "Comment demander la suppression de mon compte ?",
+          "answer": "Utilisez les options disponibles dans votre espace personnel ou contactez HERITIA par son canal officiel d'assistance."
+        },
+        {
+          "id": "privacy-help-03",
+          "question": "Comment signaler un problème technique ?",
+          "answer": "Contactez l'assistance HERITIA en décrivant le problème rencontré, la page concernée et, si nécessaire, en joignant une capture d'écran ne contenant pas d'informations sensibles."
+        },
+        {
+          "id": "privacy-help-04",
+          "question": "Ma question ne figure pas dans cette liste. Que faire ?",
+          "answer": "Consultez la documentation utilisateur ou contactez l'équipe HERITIA."
+        }
+      ]
+    }
+  ]
+}

@@ -40,7 +40,7 @@ export function ConfirmDialog({
                 ? <AlertTriangle className="h-5 w-5" aria-hidden="true" />
                 : <CircleHelp className="h-5 w-5" aria-hidden="true" />}
             </span>
-            <AlertDialog.Title className="mt-5 text-xl font-bold tracking-tight text-slate-950">
+            <AlertDialog.Title className="mt-5 text-xl font-bold tracking-tight text-[var(--heritia-blue)]">
               {title}
             </AlertDialog.Title>
             <AlertDialog.Description className="mt-2 text-sm leading-7 text-slate-600">

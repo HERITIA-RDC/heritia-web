@@ -1,19 +1,17 @@
 import { Link } from "react-router-dom";
-import jeu from "@/assets/images/logo-Herita2.png";
+import { LogoMark, type LogoVariant } from "@/shared/components/brand/LogoMark";
 import { cn } from "@/shared/utils/cn";
 
 interface LogoProps {
   href?: string;
-
-  logo?: string;
-
-  icon?: React.ReactNode;
 
   title?: string;
 
   subtitle?: string;
 
   compact?: boolean;
+
+  variant?: LogoVariant;
 
   className?: string;
 }
@@ -26,25 +24,22 @@ export function Logo({
   title = "HERITIA",
   subtitle = "Le Jeu de la Mémoire",
   compact = false,
+  variant = "default",
   className,
 }: LogoProps) {
   const content = (
-    <div className={cn("flex items-center gap-3", className)}>
-      <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl">
-        <img
-          src={jeu}
-          alt={title}
-          className="h-full w-full rounded-xl object-contain"
-        />
+    <div className={cn("flex items-center gap-2.5", className)}>
+      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg">
+        <LogoMark variant={variant} className="h-full w-full" />
       </div>
 
       {!compact && (
         <div className="hidden flex-col leading-none sm:flex">
-          <span className="text-lg font-bold leading-none tracking-wide text-emerald-700">
+          <span className={cn("text-base font-extrabold leading-none tracking-tight", variant === "white" ? "text-white" : "text-slate-900")}>
             {title}
           </span>
 
-          <span className="mt-1 text-xs text-slate-500">
+          <span className={cn("mt-1 text-[10px] font-semibold uppercase tracking-wider", variant === "white" ? "text-white/70" : "text-slate-500")}>
             {subtitle}
           </span>
         </div>

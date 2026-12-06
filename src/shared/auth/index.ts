@@ -7,4 +7,27 @@ export {
   useLogoutConfirmation,
 } from "./LogoutConfirmationProvider";
 
-export type { AuthContextState, AuthStatus, AuthUser } from "./auth.types";
+export type {
+  AccountStatus,
+  AuthContextState,
+  AuthStatus,
+  AuthUser,
+  DocumentVerificationStatus,
+  EmailVerificationStatus,
+  InstitutionSummary,
+  InstitutionType,
+  InstitutionRegistrationMode,
+  OAuthCompletionResult,
+  PasswordResetChallenge,
+  PlayerAffiliation,
+  PlayerAffiliationRequest,
+  AffiliationStatus,
+  PlayerMode,
+  PlayerOverview,
+  PlayerProfileType,
+  PlayerRegistrationDetails,
+  PlayerStatistics,
+  PlayerSex,
+  RegistrationChallenge,
+  RegistrationOutcome,
+} from "./auth.types";

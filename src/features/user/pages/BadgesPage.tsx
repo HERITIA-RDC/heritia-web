@@ -49,7 +49,7 @@ export function BadgesPage() {
       value: journey.badgeCount,
       label: "Révélées",
       shortLabel: "Révélées",
-      accent: "text-emerald-950",
+      accent: "text-[var(--heritia-blue)]",
     },
     {
       value: badgesInProgress,
@@ -61,7 +61,7 @@ export function BadgesPage() {
       value: completedExpeditions,
       label: "Expéditions",
       shortLabel: "Expéditions",
-      accent: "text-emerald-950",
+      accent: "text-[var(--heritia-blue)]",
     },
   ];
 
@@ -81,7 +81,7 @@ export function BadgesPage() {
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--heritia-memory-ink)]">
             Collection personnelle
           </p>
-          <h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight text-emerald-950 sm:text-4xl">
+          <h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight text-[var(--heritia-blue)] sm:text-4xl">
             Une mémoire qui grandit à chaque parcours
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-slate-700">
@@ -162,7 +162,7 @@ export function BadgesPage() {
             })}
           </motion.div>
           <div className="absolute inset-[34%] flex items-center justify-center rounded-full border border-emerald-300/70 bg-white/65 text-center shadow-[0_14px_35px_-22px_rgba(6,78,59,.7)] backdrop-blur-[4px]">
-            <span className="text-[10px] font-bold uppercase leading-4 tracking-[.16em] text-emerald-950">
+            <span className="text-[10px] font-bold uppercase leading-4 tracking-[.16em] text-[var(--heritia-blue)]">
               Mémoire
               <br />
               HERITIA
@@ -229,7 +229,7 @@ export function BadgesPage() {
                         {statusLabel[status]}
                       </span>
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold text-slate-950">
+                    <h3 className="mt-6 text-lg font-semibold text-[var(--heritia-blue)]">
                       {badge.name}
                     </h3>
                     <p className="mt-2 min-h-14 text-sm leading-6 text-slate-600">

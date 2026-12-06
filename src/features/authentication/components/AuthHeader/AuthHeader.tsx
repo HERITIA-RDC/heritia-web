@@ -2,7 +2,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-import heritiaLogo from "@/assets/images/logo-Herita2.png";
+import { LogoMark } from "@/shared/components/brand/LogoMark";
 import { cn } from "@/shared/utils/cn";
 
 interface AuthHeaderProps {
@@ -47,13 +47,7 @@ export function AuthHeader({
 
         {showLogo ? (
           <div className="inline-flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-700 p-1">
-              <img
-                src={heritiaLogo}
-                alt=""
-                className="h-full w-full object-contain brightness-0 invert"
-              />
-            </span>
+            <LogoMark className="h-8 w-8" />
             <span className="text-sm font-bold uppercase tracking-tight text-slate-900">
               HERITIA
             </span>
@@ -122,7 +116,7 @@ export function AuthHeader({
                 text-2xl
                 font-bold
                 tracking-tight
-                text-slate-950
+                text-[var(--heritia-blue)]
 
                 sm:text-3xl
               "

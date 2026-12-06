@@ -102,7 +102,7 @@ function DiscussionList({ discussions }: { discussions: Discussion[] }) {
               Discussion communautaire · non documentaire
             </span>
           </div>
-          <h2 className="mt-4 text-2xl font-bold text-slate-950">
+          <h2 className="mt-4 text-2xl font-bold text-[var(--heritia-blue)]">
             {item.title}
           </h2>
           <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
@@ -168,7 +168,7 @@ function PublishForm({ contribution = false }: { contribution?: boolean }) {
           ? "Contribution à la mémoire collective"
           : "Discussion communautaire"}
       </p>
-      <h1 className="mt-3 text-3xl font-black text-slate-950">
+      <h1 className="mt-3 text-3xl font-black text-[var(--heritia-blue)]">
         {contribution ? "Proposer une contribution" : "Lancer une discussion"}
       </h1>
       <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -255,7 +255,7 @@ function MyContributions() {
   return (
     <>
       <section>
-        <h1 className="text-4xl font-black text-slate-950">
+        <h1 className="text-4xl font-black text-[var(--heritia-blue)]">
           Mes contributions
         </h1>
         <p className="mt-3 text-slate-600">
@@ -372,7 +372,7 @@ function DiscussionDetail({ discussion }: { discussion: Discussion }) {
               Parole communautaire · non documentaire
             </span>
           </div>
-          <h1 className="mt-5 text-4xl font-black text-slate-950">
+          <h1 className="mt-5 text-4xl font-black text-[var(--heritia-blue)]">
             {discussion.title}
           </h1>
           <p className="mt-3 text-sm text-slate-500">
@@ -550,7 +550,7 @@ export function CommunitiesPublicPage() {
   else
     content = (
       <>
-        <header className="grid overflow-hidden rounded-[2rem] bg-emerald-950 text-white lg:grid-cols-2">
+        <header className="grid overflow-hidden rounded-[2rem] bg-[var(--heritia-blue)] text-white lg:grid-cols-2">
           <div className="p-8 sm:p-12">
             <p className="text-xs font-bold uppercase tracking-[.22em] text-emerald-300">
               Mémoire partagée

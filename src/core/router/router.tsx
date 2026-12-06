@@ -83,10 +83,20 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/shared/auth";
 import { RoutePending } from "./RoutePending";
 import { UserErrorPage } from "@/features/user/components/UserErrorPage";
+import { PlayerFeatureGate } from "@/features/user/components/PlayerFeatureGate";
 
 import { Footer } from "@/shared/components/navigation/Footer";
 import { Navbar } from "@/shared/components/navigation/Navbar";
 import { Breadcrumbs } from "@/shared/components/navigation/Breadcrumbs";
+import { ScrollRevealScope } from "@/shared/motion/ScrollRevealScope";
+import { DocumentLanguageProvider } from "@/features/institutional/language";
+
+const AboutPage = lazy(() => import("@/pages/AboutPage").then((module) => ({ default: module.AboutPage })));
+const MissionPage = lazy(() => import("@/pages/MissionPage").then((module) => ({ default: module.MissionPage })));
+const FAQPage = lazy(() => import("@/pages/FAQPage").then((module) => ({ default: module.FAQPage })));
+const DocumentationPage = lazy(() => import("@/pages/DocumentationPage").then((module) => ({ default: module.DocumentationPage })));
+const TermsPage = lazy(() => import("@/pages/TermsPage").then((module) => ({ default: module.TermsPage })));
+const PrivacyPage = lazy(() => import("@/pages/PrivacyPage").then((module) => ({ default: module.PrivacyPage })));
 
 const GuardianPage = lazy(() =>
   import("@/pages/Guardian/GuardianPage").then((module) => ({
@@ -122,10 +132,20 @@ const RegisterPage = lazy(() =>
     (module) => ({ default: module.RegisterPage }),
   ),
 );
-const AuthJourney = lazy(() =>
-  import("@/features/authentication/pages/AuthJourney").then((module) => ({
-    default: module.AuthJourney,
-  })),
+const VerifyEmailPage = lazy(() =>
+  import("@/features/authentication/pages/VerifyEmail/VerifyEmailPage").then(
+    (module) => ({ default: module.VerifyEmailPage }),
+  ),
+);
+const ForgotPasswordPage = lazy(() =>
+  import("@/features/authentication/pages/ForgotPassword/ForgotPasswordPage").then(
+    (module) => ({ default: module.ForgotPasswordPage }),
+  ),
+);
+const OAuthCallbackPage = lazy(() =>
+  import("@/features/authentication/pages/OAuthCallback/OAuthCallbackPage").then(
+    (module) => ({ default: module.OAuthCallbackPage }),
+  ),
 );
 
 const UserLayout = lazy(() =>
@@ -139,8 +159,8 @@ const ProfilePage = lazy(() =>
   })),
 );
 const PassportPage = lazy(() =>
-  import("@/features/user/pages/PassportPage").then((module) => ({
-    default: module.PassportPage,
+  import("@/features/user/pages/PersonalPassportPage").then((module) => ({
+    default: module.PersonalPassportPage,
   })),
 );
 const BadgesPage = lazy(() =>
@@ -154,8 +174,23 @@ const ExpeditionsPage = lazy(() =>
   })),
 );
 const SettingsPage = lazy(() =>
-  import("@/features/user/pages/SettingsPage").then((module) => ({
-    default: module.SettingsPage,
+  import("@/features/user/pages/PersonalExtraPages").then((module) => ({
+    default: module.PersonalSettingsPage,
+  })),
+);
+const NotificationsPage = lazy(() =>
+  import("@/features/user/pages/NotificationsPage").then((module) => ({
+    default: module.NotificationsPage,
+  })),
+);
+const MessagesPage = lazy(() =>
+  import("@/features/user/pages/MessagesPage").then((module) => ({
+    default: module.MessagesPage,
+  })),
+);
+const InstitutionPage = lazy(() =>
+  import("@/features/user/pages/InstitutionPage").then((module) => ({
+    default: module.InstitutionPage,
   })),
 );
 const HelpPage = lazy(() =>
@@ -163,6 +198,14 @@ const HelpPage = lazy(() =>
     default: module.HelpPage,
   })),
 );
+const AccountPage = lazy(() => import("@/features/user/pages/AccountPage").then((module) => ({ default: module.AccountPage })));
+const PersonalGuardianPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.PersonalGuardianPage })));
+const LifeMapPage = lazy(() => import("@/features/user/pages/LifeMapPage").then((module) => ({ default: module.LifeMapPage })));
+const ProgressPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.ProgressPage })));
+const QuizPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.QuizPage })));
+const ActivitiesPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.ActivitiesPage })));
+const FavoritesPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.FavoritesPage })));
+const SecurityPage = lazy(() => import("@/features/user/pages/PersonalExtraPages").then((module) => ({ default: module.SecurityPage })));
 const ExplorerPage = lazy(() =>
   import("@/pages/Explorer/ExplorerPage").then((module) => ({
     default: module.ExplorerPage,
@@ -278,19 +321,21 @@ function ScrollToTopOnSectionChange() {
 
 export const PublicLayout = () => {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <DocumentLanguageProvider><div className="flex min-h-screen flex-col bg-white">
       <Navbar />
       <Breadcrumbs />
       <ScrollToTopOnSectionChange />
 
       <main className="flex-1">
-        <PageEntrance>
-          <Outlet />
-        </PageEntrance>
+        <ScrollRevealScope autoSections>
+          <PageEntrance>
+            <Outlet />
+          </PageEntrance>
+        </ScrollRevealScope>
       </main>
 
       <Footer />
-    </div>
+    </div></DocumentLanguageProvider>
   );
 };
 
@@ -302,17 +347,6 @@ const plannedPublicSections = [
   {
     paths: ["reseaux-sociaux", "reseaux-sociaux/*"],
     context: "Réseaux sociaux",
-  },
-  {
-    paths: [
-      "a-propos",
-      "mission",
-      "faq",
-      "documentation",
-      "conditions",
-      "confidentialite",
-    ],
-    context: "Ressources",
   },
 ];
 
@@ -501,6 +535,12 @@ export const router = createBrowserRouter([
         path: "passeport",
         element: <Navigate to="/profile/passport" replace />,
       },
+      { path: "a-propos", element: <LazyPage><AboutPage /></LazyPage> },
+      { path: "mission", element: <LazyPage><MissionPage /></LazyPage> },
+      { path: "faq", element: <LazyPage><FAQPage /></LazyPage> },
+      { path: "documentation", element: <LazyPage><DocumentationPage /></LazyPage> },
+      { path: "conditions", element: <LazyPage><TermsPage /></LazyPage> },
+      { path: "confidentialite", element: <LazyPage><PrivacyPage /></LazyPage> },
       ...plannedPublicSections.flatMap((section) =>
         section.paths.map((path) => ({
           path,
@@ -586,31 +626,23 @@ export const router = createBrowserRouter([
         path: "verify-email",
         element: (
           <LazyPage>
-            <AuthJourney step="verify-email" />
+            <VerifyEmailPage />
           </LazyPage>
         ),
       },
       {
-        path: "first-login",
+        path: "forgot-password",
         element: (
           <LazyPage>
-            <AuthJourney step="first-login" />
+            <ForgotPasswordPage />
           </LazyPage>
         ),
       },
       {
-        path: "personalization",
+        path: "oauth/callback",
         element: (
           <LazyPage>
-            <AuthJourney step="personalization" />
-          </LazyPage>
-        ),
-      },
-      {
-        path: "account-created",
-        element: (
-          <LazyPage>
-            <AuthJourney step="account-created" />
+            <OAuthCallbackPage />
           </LazyPage>
         ),
       },
@@ -628,11 +660,19 @@ export const router = createBrowserRouter([
           </UserPage>
         ),
       },
+      { path: "/profile/account", element: <UserPage><AccountPage /></UserPage> },
+      { path: "/profile/guardian", element: <UserPage><PlayerFeatureGate><PersonalGuardianPage /></PlayerFeatureGate></UserPage> },
+      { path: "/profile/life-map", element: <UserPage><PlayerFeatureGate><LifeMapPage /></PlayerFeatureGate></UserPage> },
+      { path: "/profile/progress", element: <UserPage><PlayerFeatureGate><ProgressPage /></PlayerFeatureGate></UserPage> },
+      { path: "/profile/quiz", element: <UserPage><PlayerFeatureGate><QuizPage /></PlayerFeatureGate></UserPage> },
+      { path: "/profile/activities", element: <UserPage><ActivitiesPage /></UserPage> },
+      { path: "/profile/favorites", element: <UserPage><FavoritesPage /></UserPage> },
+      { path: "/profile/settings/security", element: <UserPage><SecurityPage /></UserPage> },
       {
         path: "/profile/passport",
         element: (
           <UserPage>
-            <PassportPage />
+            <PlayerFeatureGate><PassportPage /></PlayerFeatureGate>
           </UserPage>
         ),
       },
@@ -640,7 +680,7 @@ export const router = createBrowserRouter([
         path: "/profile/badges",
         element: (
           <UserPage>
-            <BadgesPage />
+            <PlayerFeatureGate><BadgesPage /></PlayerFeatureGate>
           </UserPage>
         ),
       },
@@ -648,7 +688,7 @@ export const router = createBrowserRouter([
         path: "/profile/expeditions",
         element: (
           <UserPage>
-            <ExpeditionsPage />
+            <PlayerFeatureGate><ExpeditionsPage /></PlayerFeatureGate>
           </UserPage>
         ),
       },
@@ -657,6 +697,30 @@ export const router = createBrowserRouter([
         element: (
           <UserPage>
             <SettingsPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/notifications",
+        element: (
+          <UserPage>
+            <NotificationsPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/messages",
+        element: (
+          <UserPage>
+            <MessagesPage />
+          </UserPage>
+        ),
+      },
+      {
+        path: "/profile/institution",
+        element: (
+          <UserPage>
+            <InstitutionPage />
           </UserPage>
         ),
       },

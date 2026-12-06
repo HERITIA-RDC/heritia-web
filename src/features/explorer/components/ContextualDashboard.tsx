@@ -133,7 +133,7 @@ export function ContextualDashboard({
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">
                 Publication validée
               </p>
-              <h2 className="mt-3 text-xl font-bold text-emerald-950">{topic.source.title}</h2>
+              <h2 className="mt-3 text-xl font-bold text-[var(--heritia-blue)]">{topic.source.title}</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
                 Ce contenu provient du circuit de publication central HERITIA.
               </p>

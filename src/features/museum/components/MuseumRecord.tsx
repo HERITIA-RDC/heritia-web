@@ -36,7 +36,7 @@ export function MuseumRecord({
       >
         ← {object ? "Objets" : "Collections"}
       </Link>
-      <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+      <h1 className="text-3xl font-bold tracking-tight text-[var(--heritia-blue)] sm:text-5xl">
         {record.title}
       </h1>
       {object?.imageUrl && (
@@ -74,7 +74,7 @@ export function MuseumRecord({
       </button>
       {objects.length > 0 && (
         <section>
-          <h2 className="text-xl font-semibold text-slate-950">
+          <h2 className="text-xl font-semibold text-[var(--heritia-blue)]">
             Objets de cette collection
           </h2>
           <ul className="mt-4 space-y-3">

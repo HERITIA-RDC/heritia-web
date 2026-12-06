@@ -1,7 +1,7 @@
 import type { GuardianPreferences } from "../types/guardian.types";
 
 export const defaultPreferences: GuardianPreferences = {
-  profileId: "compass",
+  profileId: "avatar-02",
   suggestions: true,
   learningPrompts: false,
   recommendations: true,

@@ -13,8 +13,7 @@ import { Link } from "react-router-dom";
 
 import { cn } from "@/shared/utils/cn";
 
-// Change uniquement le nom du fichier si ton logo porte un autre nom.
-import heritiaLogo from "@/assets/images/logo-Herita3.ico";
+import { LogoMark } from "@/shared/components/brand/LogoMark";
 
 interface FooterProps {
   className?: string;
@@ -121,61 +120,13 @@ export function Footer({ className }: FooterProps) {
         relative
         overflow-hidden
 
-        bg-emerald-950
+        bg-[var(--heritia-blue)]
 
         text-white
         `,
         className,
       )}
     >
-      {/* =====================================================
-          DECORATIVE BACKGROUND
-      ====================================================== */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          overflow-hidden
-        "
-      >
-        <div
-          className="
-            absolute
-            -right-40
-            -top-40
-
-            h-96
-            w-96
-
-            rounded-full
-
-            bg-emerald-800/20
-
-            blur-3xl
-          "
-        />
-
-        <div
-          className="
-            absolute
-            -bottom-48
-            -left-40
-
-            h-96
-            w-96
-
-            rounded-full
-
-            bg-emerald-700/10
-
-            blur-3xl
-          "
-        />
-      </div>
-
       {/* =====================================================
           MAIN FOOTER
       ====================================================== */}
@@ -231,9 +182,9 @@ export function Footer({ className }: FooterProps) {
                 outline-none
 
                 focus-visible:ring-2
-                focus-visible:ring-emerald-400
+                focus-visible:ring-white
                 focus-visible:ring-offset-2
-                focus-visible:ring-offset-emerald-950
+                focus-visible:ring-offset-[var(--heritia-blue)]
               "
             >
               <div
@@ -249,11 +200,11 @@ export function Footer({ className }: FooterProps) {
                   rounded-xl
 
                   shadow-sm
-                  shadow-emerald-950/20
+                  shadow-black/10
                 "
               >
-                <img
-                  src={heritiaLogo}
+                <LogoMark
+                  variant="white"
                   alt="HERITIA"
                   className="
                     h-11
@@ -280,7 +231,7 @@ export function Footer({ className }: FooterProps) {
                     font-medium
                     tracking-wide
 
-                    text-emerald-300
+                    text-[var(--heritia-blue-on-muted)]
                   "
                 >
                   RDC
@@ -298,7 +249,7 @@ export function Footer({ className }: FooterProps) {
                 text-sm
                 leading-relaxed
 
-                text-emerald-100/70
+                text-white/70
               "
             >
               La plateforme dédiée à la préservation, à la transmission et à la
@@ -334,22 +285,22 @@ export function Footer({ className }: FooterProps) {
                       rounded-full
 
                       border
-                      border-emerald-700/70
+                      border-white/20
 
-                      bg-emerald-900/40
+                      bg-white/5
 
-                      text-emerald-100
+                      text-white/80
 
                       transition-all
                       duration-200
 
-                      hover:border-emerald-400
-                      hover:bg-emerald-700
+                      hover:border-white/60
+                      hover:bg-white/10
                       hover:text-white
 
                       focus-visible:outline-none
                       focus-visible:ring-2
-                      focus-visible:ring-emerald-400
+                      focus-visible:ring-white
                     "
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -445,7 +396,7 @@ export function Footer({ className }: FooterProps) {
 
                   text-sm
 
-                  text-emerald-100/70
+                  text-white/70
 
                   transition-colors
 
@@ -458,7 +409,7 @@ export function Footer({ className }: FooterProps) {
                     h-4
                     w-4
                     shrink-0
-                    text-emerald-400
+                    text-[var(--heritia-blue-on-muted)]
                   "
                 />
 
@@ -473,7 +424,7 @@ export function Footer({ className }: FooterProps) {
 
                   text-sm
 
-                  text-emerald-100/70
+                  text-white/70
                 "
               >
                 <MapPin
@@ -482,7 +433,7 @@ export function Footer({ className }: FooterProps) {
                     h-4
                     w-4
                     shrink-0
-                    text-emerald-400
+                    text-[var(--heritia-blue-on-muted)]
                   "
                 />
 
@@ -503,7 +454,7 @@ export function Footer({ className }: FooterProps) {
                   text-sm
                   font-medium
 
-                  text-emerald-300
+                  text-[var(--heritia-blue-on-muted)]
 
                   transition-colors
 
@@ -539,9 +490,9 @@ export function Footer({ className }: FooterProps) {
                 rounded-2xl
 
                 border
-                border-emerald-800/70
+                border-white/15
 
-                bg-emerald-900/40
+                bg-white/5
 
                 p-4
               "
@@ -564,9 +515,9 @@ export function Footer({ className }: FooterProps) {
 
                     rounded-xl
 
-                    bg-emerald-800
+                    bg-white/10
 
-                    text-emerald-200
+                    text-white/75
                   "
                 >
                   <BookOpen className="h-5 w-5" />
@@ -591,7 +542,7 @@ export function Footer({ className }: FooterProps) {
                       text-xs
                       leading-relaxed
 
-                      text-emerald-100/65
+                      text-white/65
                     "
                   >
                     Avec le soutien de la communauté pour préserver notre
@@ -619,7 +570,7 @@ export function Footer({ className }: FooterProps) {
 
                   text-xs
 
-                  text-emerald-100/60
+                  text-white/60
                 "
               >
                 <Users className="h-3.5 w-3.5" />
@@ -635,7 +586,7 @@ export function Footer({ className }: FooterProps) {
 
                   text-xs
 
-                  text-emerald-100/60
+                  text-white/60
                 "
               >
                 <Shield className="h-3.5 w-3.5" />
@@ -656,9 +607,9 @@ export function Footer({ className }: FooterProps) {
           relative
 
           border-t
-          border-emerald-800/70
+          border-white/15
 
-          bg-emerald-950/80
+          bg-[var(--heritia-blue-deep)]
         "
       >
         <div
@@ -686,7 +637,7 @@ export function Footer({ className }: FooterProps) {
           <p
             className="
               text-center
-              text-emerald-100/50
+              text-white/50
 
               sm:text-left
             "
@@ -703,7 +654,7 @@ export function Footer({ className }: FooterProps) {
               text-center
               font-medium
 
-              text-emerald-100/70
+              text-white/70
             "
           >
             <span>Notre mémoire nous appartient, préservons-la ensemble.</span>
@@ -736,7 +687,7 @@ function FooterLink({ href, children }: FooterLinkProps) {
 
         text-sm
 
-        text-emerald-100/65
+        text-white/65
 
         transition-colors
         duration-200

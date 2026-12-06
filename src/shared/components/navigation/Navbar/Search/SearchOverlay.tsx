@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { ArrowRight, Clock3, Search as SearchIcon, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { articlesService } from "@/features/articles/services/articles.service";
 import { explorerService } from "@/features/explorer/services/explorer.service";
@@ -10,9 +10,7 @@ import { useNavbar } from "../use-navbar";
 const suggestedSearches = ["Royaumes", "Indépendance", "Peuples"];
 
 export function SearchOverlay() {
-  const { searchOpen, setSearchOpen } = useNavbar();
-
-  const [query, setQuery] = useState("");
+  const { searchOpen, setSearchOpen, searchQuery: query, setSearchQuery: setQuery } = useNavbar();
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -127,6 +125,9 @@ export function SearchOverlay() {
           SEARCH PANEL
       ======================================================== */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Rechercher sur HERITIA"
         className="
           relative
           mx-auto
@@ -182,6 +183,8 @@ export function SearchOverlay() {
 
           <input
             ref={inputRef}
+            type="search"
+            aria-label="Votre recherche"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Rechercher une histoire, un royaume..."
@@ -238,7 +241,7 @@ export function SearchOverlay() {
         ====================================================== */}
         <div
           className="
-            max-h-[calc(100vh-180px)]
+            max-h-[calc(100dvh-8rem)]
 
             overflow-y-auto
 

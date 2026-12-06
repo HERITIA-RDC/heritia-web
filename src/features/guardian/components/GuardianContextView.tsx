@@ -13,7 +13,7 @@ function safeUrl(url?: string) {
 export function GuardianSources({ sources }: { sources: GuardianSource[] }) {
   return (
     <section aria-label="Sources" className="space-y-4">
-      <h3 className="text-lg font-semibold text-emerald-950">
+      <h3 className="text-lg font-semibold text-[var(--heritia-blue)]">
         D’où vient l’information ?
       </h3>
       {!sources.length && (
@@ -92,7 +92,7 @@ export function GuardianConnections({
 }) {
   return (
     <section aria-label="Connexions" className="space-y-4">
-      <h3 className="text-lg font-semibold text-emerald-950">
+      <h3 className="text-lg font-semibold text-[var(--heritia-blue)]">
         Suivre les liens
       </h3>
       <p className="text-sm leading-6 text-slate-600">
@@ -165,7 +165,7 @@ export function GuardianContextView({ context }: { context: GuardianContext }) {
   ].filter(([, value]) => value);
   return (
     <section>
-      <h3 className="text-lg font-semibold text-emerald-950">
+      <h3 className="text-lg font-semibold text-[var(--heritia-blue)]">
         Ce que le Gardien voit
       </h3>
       <dl className="mt-5 space-y-4">

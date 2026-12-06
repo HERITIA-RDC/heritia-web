@@ -21,7 +21,7 @@ export function TerritoriesSection({
       eyebrow="05 — Lieux & paysages"
       title="Situer les récits"
       description="Parcourez les provinces. Les fiches locales et la carte documentée rejoindront cet espace au fur et à mesure de leur validation."
-      className="bg-[#eef4ef]"
+      className="bg-[var(--heritia-green-wash)]"
     >
       <div className="grid gap-8 rounded-[2rem] border border-emerald-900/10 bg-white p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div>
@@ -71,7 +71,7 @@ export function TerritoriesSection({
             className="mt-6 h-52 w-full rounded-2xl object-cover object-center sm:h-60"
           />
         </div>
-        <div className="flex min-h-64 flex-col justify-between rounded-3xl bg-[#f3f7f4] p-7 text-emerald-950 sm:p-9">
+        <div className="flex min-h-64 flex-col justify-between rounded-3xl bg-[var(--heritia-surface)] p-7 text-[var(--heritia-blue)] sm:p-9">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">
             Province sélectionnée
           </span>

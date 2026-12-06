@@ -19,7 +19,7 @@ export function LoginButton({
       loading={loading}
       onClick={onClick}
       className={cn(
-        "h-11 shrink-0 border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+        "h-11 shrink-0 border border-[var(--heritia-blue-line)] bg-white px-3.5 text-xs font-medium text-[var(--heritia-blue)] hover:bg-[var(--heritia-blue-wash)]",
         className,
       )}
     >

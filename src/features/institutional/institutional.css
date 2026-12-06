@@ -1,0 +1,469 @@
+.heritia-institutional,
+.heritia-faq,
+.heritia-document-page {
+  color: var(--heritia-blue);
+  background: white;
+}
+
+.heritia-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--heritia-green);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.heritia-language {
+  display: inline-flex;
+  gap: .15rem;
+  padding: .2rem;
+  border: 1px solid var(--heritia-blue-line);
+  border-radius: .65rem;
+  background: white;
+}
+.heritia-language button {
+  min-width: 2.65rem;
+  min-height: 2rem;
+  border-radius: .43rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--heritia-blue-soft);
+}
+.heritia-language button.is-active {
+  background: var(--heritia-blue);
+  color: white;
+}
+.heritia-language button:focus-visible,
+.heritia-institutional a:focus-visible,
+.heritia-faq button:focus-visible,
+.heritia-faq summary:focus-visible,
+.heritia-document-page a:focus-visible,
+.heritia-document-page button:focus-visible,
+.heritia-document-page summary:focus-visible {
+  outline: 3px solid var(--heritia-green);
+  outline-offset: 3px;
+}
+
+.heritia-institutional-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  min-height: 24rem;
+  background: var(--heritia-surface);
+}
+.heritia-institutional-hero__copy {
+  width: min(100%, 760px);
+  justify-self: end;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4.5rem);
+}
+.heritia-institutional-hero__copy .heritia-language { float: right; }
+.heritia-institutional-hero h1,
+.heritia-faq h1,
+.heritia-document-hero h1 {
+  margin: 1.6rem 0 .9rem;
+  font-size: clamp(2.35rem, 4.5vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 750;
+}
+.heritia-institutional-hero__lead {
+  max-width: 44rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--heritia-blue-soft);
+}
+.heritia-institutional-hero__image {
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  object-fit: cover;
+}
+.heritia-institutional-body {
+  margin: auto;
+}
+.heritia-institutional-sections .heritia-document-text {
+  max-width: 75ch;
+}
+.heritia-institutional-intro,
+.heritia-institutional-section__inner,
+.heritia-institutional-body > .heritia-related {
+  width: min(100%, 1250px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+.heritia-institutional-intro {
+  padding-block: clamp(2.5rem, 5vw, 5rem) 1rem;
+  font-size: 1.08rem;
+}
+.heritia-institutional-section {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.heritia-institutional-section.is-muted {
+  background: var(--heritia-surface);
+}
+.heritia-institutional-section h2 {
+  max-width: 25ch;
+  margin: 0 0 1.5rem;
+  color: var(--heritia-blue);
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.16;
+  letter-spacing: -.03em;
+  scroll-margin-top: 7rem;
+}
+.heritia-audience-grid,
+.heritia-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.heritia-audience-grid li,
+.heritia-values-grid li,
+.heritia-pillar {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--heritia-blue-line);
+  border-radius: .85rem;
+  background: white;
+  line-height: 1.65;
+}
+.heritia-audience-grid li::before,
+.heritia-values-grid li::before {
+  content: "";
+  display: block;
+  width: 1.65rem;
+  height: 3px;
+  margin-bottom: .8rem;
+  border-radius: 2px;
+  background: var(--heritia-green);
+}
+.heritia-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.heritia-pillar h3 {
+  margin: 0 0 .9rem;
+  color: var(--heritia-blue);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  scroll-margin-top: 7rem;
+}
+.heritia-pillar .heritia-document-text p:last-child { margin-bottom: 0; }
+.heritia-institutional-section.is-commitment {
+  background: var(--heritia-blue);
+}
+.heritia-institutional-section.is-commitment h2,
+.heritia-institutional-section.is-commitment .heritia-document-text {
+  color: white;
+}
+.heritia-institutional-body > .heritia-related {
+  margin-top: 0;
+  padding-block: 2rem 3rem;
+}
+.heritia-document-text {
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.heritia-document-text p { margin: 0 0 1.05rem; }
+.heritia-document-text h2 {
+  margin: 3.2rem 0 1.2rem;
+  color: var(--heritia-blue);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  scroll-margin-top: 7rem;
+}
+.heritia-document-text h2:first-child { margin-top: 0; }
+.heritia-document-text h3 {
+  margin: 2.25rem 0 .85rem;
+  color: var(--heritia-blue);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  scroll-margin-top: 7rem;
+}
+.heritia-mission .heritia-document-text h3 {
+  border-top: 1px solid var(--heritia-blue-line);
+  padding-top: 1.4rem;
+}
+.heritia-related {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--heritia-blue-line);
+}
+.heritia-related a {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  color: var(--heritia-green);
+  font-weight: 700;
+  text-decoration: none;
+}
+.heritia-related a:hover { text-decoration: underline; }
+
+.heritia-faq__hero,
+.heritia-document-hero {
+  background: var(--heritia-surface);
+  border-bottom: 1px solid var(--heritia-blue-line);
+  padding: clamp(2rem, 4vw, 4rem) max(1.25rem, calc((100vw - 1250px) / 2));
+}
+.heritia-faq__top,
+.heritia-document-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.heritia-faq__hero p,
+.heritia-document-hero > p:not(.heritia-legal-status) {
+  max-width: 68ch;
+  color: var(--heritia-blue-soft);
+  font-size: 1.07rem;
+}
+.heritia-search,
+.heritia-doc-search {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  background: white;
+  border: 1px solid var(--heritia-blue-line);
+  color: var(--heritia-blue-soft);
+}
+.heritia-search {
+  max-width: 750px;
+  margin-top: 2rem;
+  padding: .3rem 1rem;
+  min-height: 3.5rem;
+  border-radius: .9rem;
+}
+.heritia-search:focus-within,
+.heritia-doc-search:focus-within {
+  border-color: var(--heritia-green);
+  box-shadow: 0 0 0 3px var(--heritia-green-soft);
+}
+.heritia-search input,
+.heritia-doc-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+  color: var(--heritia-blue);
+}
+.heritia-search button { padding: .5rem; }
+.heritia-faq__layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 1250px;
+  margin: auto;
+  padding: 3rem 1.25rem 5rem;
+}
+.heritia-faq__categories {
+  position: sticky;
+  top: 6.5rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.heritia-faq__categories button {
+  padding: .7rem .85rem;
+  border-radius: .6rem;
+  text-align: left;
+  color: var(--heritia-blue-soft);
+  font-size: .88rem;
+  font-weight: 600;
+}
+.heritia-faq__categories button:hover,
+.heritia-faq__categories button.is-active {
+  background: var(--heritia-blue-wash);
+  color: var(--heritia-blue);
+}
+.heritia-faq__answers { max-width: 800px; min-width: 0; }
+.heritia-faq__answers section { margin-bottom: 2.7rem; scroll-margin-top: 7rem; }
+.heritia-faq__answers h2 {
+  margin: 0 0 1rem;
+  font-size: 1.6rem;
+  letter-spacing: -.02em;
+}
+.heritia-faq__item { border-bottom: 1px solid var(--heritia-blue-line); }
+.heritia-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem .25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+.heritia-faq__item summary::-webkit-details-marker { display: none; }
+.heritia-faq__item summary svg { flex: none; transition: transform .2s ease; }
+.heritia-faq__item[open] summary svg { transform: rotate(180deg); }
+.heritia-faq__answer { padding: 0 2.2rem 1.15rem .25rem; line-height: 1.7; color: var(--text); }
+.heritia-faq__answer p + p { margin-top: .75rem; }
+.heritia-faq__empty { padding: 2rem; background: var(--heritia-surface); border-radius: 1rem; }
+.heritia-faq__empty button { color: var(--heritia-green); font-weight: 700; }
+
+.heritia-document-hero { padding-bottom: 2.7rem; }
+.heritia-document-hero h1 { max-width: 850px; }
+.heritia-legal-metadata {
+  margin: 1rem 0;
+  color: var(--heritia-blue-soft);
+  font-size: .93rem;
+}
+.heritia-legal-metadata .heritia-document-text { font-size: inherit; line-height: 1.55; }
+.heritia-legal-metadata .heritia-document-text p { margin-bottom: .4rem; }
+.heritia-legal-status {
+  display: inline-block;
+  margin: .6rem 0;
+  padding: .5rem .75rem;
+  border: 1px solid var(--heritia-blue-line);
+  border-radius: .45rem;
+  background: white;
+  color: var(--heritia-blue-soft);
+  font-size: .82rem;
+}
+.heritia-print {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.15rem;
+  color: var(--heritia-green);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.heritia-document-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 250px) minmax(0, 750px) minmax(140px, 205px);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  max-width: 1450px;
+  margin: auto;
+  padding: 3rem 1.5rem 6rem;
+}
+.heritia-document-sidebar,
+.heritia-document-toc {
+  position: sticky;
+  top: 6.5rem;
+  align-self: start;
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.heritia-document-sidebar h2,
+.heritia-document-toc h2 {
+  margin: 0 0 1.1rem;
+  font-size: .8rem;
+  font-weight: 750;
+  color: var(--heritia-blue);
+}
+.heritia-doc-search { padding: .55rem .65rem; border-radius: .55rem; font-size: .84rem; }
+.heritia-doc-count { margin: .7rem 0; color: var(--heritia-blue-soft); font-size: .78rem; }
+.heritia-doc-reset {
+  margin-top: .75rem;
+  color: var(--heritia-green);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.heritia-doc-results small {
+  display: block;
+  margin-top: .25rem;
+  color: var(--text);
+  font-size: .75rem;
+  font-weight: 400;
+}
+.heritia-doc-nav-list,
+.heritia-document-toc ol { padding: 0; list-style: none; }
+.heritia-doc-nav-list { margin-top: 1rem; }
+.heritia-doc-nav-list ol { padding-left: .8rem; list-style: none; }
+.heritia-doc-nav-list a,
+.heritia-document-toc a {
+  display: block;
+  padding: .35rem .55rem;
+  border-left: 2px solid transparent;
+  border-radius: .2rem;
+  color: var(--heritia-blue-soft);
+  font-size: .79rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.heritia-doc-nav-list a:hover,
+.heritia-document-toc a:hover,
+.heritia-doc-nav-list a.is-active,
+.heritia-document-toc a.is-active {
+  border-left-color: var(--heritia-green);
+  background: var(--heritia-green-wash);
+  color: var(--heritia-blue);
+}
+.heritia-document-main { min-width: 0; }
+.heritia-document-main .heritia-document-text h2:first-child { margin-top: 0; }
+.heritia-document-main .heritia-document-text p { max-width: 75ch; }
+.heritia-document-mobile-nav { display: none; }
+
+@media (max-width: 1100px) {
+  .heritia-document-layout { grid-template-columns: 220px minmax(0, 1fr); }
+  .heritia-document-toc { display: none; }
+}
+@media (max-width: 750px) {
+  .heritia-institutional-hero { grid-template-columns: 1fr; }
+  .heritia-institutional-hero__copy { justify-self: stretch; }
+  .heritia-institutional-hero__image { height: 14rem; min-height: 0; }
+  .heritia-audience-grid,
+  .heritia-values-grid,
+  .heritia-pillar-grid { grid-template-columns: 1fr; }
+  .heritia-faq__layout { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 2rem; }
+  .heritia-faq__categories {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: .5rem;
+  }
+  .heritia-faq__categories button { flex: none; max-width: 190px; }
+  .heritia-document-layout { display: block; padding: 1.5rem 1.25rem 4rem; }
+  .heritia-document-sidebar { display: none; }
+  .heritia-document-mobile-nav {
+    display: block;
+    margin-bottom: 2rem;
+    border: 1px solid var(--heritia-blue-line);
+    border-radius: .7rem;
+  }
+  .heritia-document-mobile-nav summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+  .heritia-document-mobile-nav summary::-webkit-details-marker { display: none; }
+  .heritia-document-mobile-nav > div { padding: 0 1rem 1rem; }
+  .heritia-document-mobile-nav .heritia-doc-nav-list { max-height: 35vh; overflow: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heritia-faq__item summary svg { transition: none; }
+}
+@media print {
+  body { background: white !important; }
+  .heritia-document-page .heritia-document-sidebar,
+  .heritia-document-page .heritia-document-toc,
+  .heritia-document-page .heritia-document-mobile-nav,
+  .heritia-document-page .heritia-print,
+  .heritia-document-page .heritia-language,
+  .heritia-document-page .heritia-related,
+  body:has(.heritia-document-page) nav:not(.heritia-document-page nav),
+  body:has(.heritia-document-page) footer { display: none !important; }
+  .heritia-document-hero { padding: 0 0 1rem; background: white; border: 0; }
+  .heritia-document-hero h1 { font-size: 24pt; }
+  .heritia-legal-metadata { color: black; }
+  .heritia-document-layout { display: block; padding: 0; }
+  .heritia-document-main .heritia-document-text { font-size: 10.5pt; line-height: 1.5; }
+  .heritia-document-text h2,
+  .heritia-document-text h3 { break-after: avoid-page; }
+  .heritia-document-text p { orphans: 3; widows: 3; }
+}
